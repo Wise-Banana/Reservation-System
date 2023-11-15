@@ -1,6 +1,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Scanner;
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -16,7 +17,7 @@ import java.io.IOException;
  * @version Nov 13, 2023
  */
 
-public class Seller extends User {
+public class Seller {
     private static final String IMPORT_MSG = "Do you want to import the file? (Y/N)";
 
     private String name;
@@ -64,13 +65,13 @@ public class Seller extends User {
         Customer actualCustomer = customers.get(customerNum-1);
 
         incr1 = 1;
-        for (AppointmentDetails apptdets : actualCustomer.getApprovedAppointments()){
+        for (Appointment apptdets : actualCustomer.getApprovedAppointments()){
             System.out.println("This is appointment #" + incr1 + ": \n" + apptdets.showDetails());
             incr1 += 1;
         }
         System.out.println("Choose the appointment number to move: ");
         int appointmentNum = Integer.parseInt(scanner.nextLine());
-        AppointmentDetails actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum-1);
+        Appointment actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum-1);
         actualCustomer.cancelAppointment(actualAppointment, sellers);
 
         System.out.println("Choose the new appointment");
@@ -85,8 +86,8 @@ public class Seller extends User {
         ArrayList<Calendar> cals;
         cals = actualStore.getCalendars();
         for (Calendar cal : cals) {
-            ArrayList<AppointmentDetails> appDetail = cal.getAppointments();
-            for (AppointmentDetails appDeets: appDetail) {
+            ArrayList<Appointment> appDetail = cal.getAppointments();
+            for (Appointment appDeets: appDetail) {
                 if (appDeets.isTimeSlotAvailable(startTime, endTime, date)){
                     actualCustomer.addAppointment(appDeets);
                     appDeets.addBooking(actualCustomer);
@@ -115,7 +116,7 @@ public class Seller extends User {
                 String date = details[2].trim();
                 String startTime = details[3].trim();
                 String endTime = details[4].trim();
-                AppointmentDetails appointment = new AppointmentDetails(appointmentTitle, maxAttendees, date, startTime, endTime);
+                Appointment appointment = new Appointment(appointmentTitle, maxAttendees, date, startTime, endTime);
                 calendar.addAppointment(appointment);
             }
 
@@ -146,7 +147,7 @@ public class Seller extends User {
     }
 
     // Confirm the appointment
-    public void confirmAppointment(AppointmentDetails appointment) {
+    public void confirmAppointment(Appointment appointment) {
         Scanner s = new Scanner(System.in);
         System.out.println(appointment.showDetails());
         System.out.println("Do you approve this appointment? Yes or No");
@@ -172,8 +173,8 @@ public class Seller extends User {
     public void viewApprovedAppointmentsByStore() {
         for (Store store : stores) {
             System.out.println("Store: " + store.getName());
-            for (Calendar calendar : store.getCalendars()) {
-                for (AppointmentDetails appointment : calendar.getAppointments()) {
+            for (Cal calendar : store.getCalendars()) {
+                for (Appointment appointment : calendar.getAppointments()) {
                     if (approvedAppointments.contains(appointment)) {
                         System.out.println(appointment.showDetails());
                     }
@@ -197,11 +198,11 @@ public class Seller extends User {
         }
     }
 
-    public void editCalendar(Calendar calendar, String newTitle, String newDescription) {
+    public void editCalendar(Cal calendar, String newTitle, String newDescription) {
         boolean temp = false;
 
         for (Store store : stores) {
-            for (Calendar calendar1 : store.getCalendars()) {
+            for (Cal calendar1 : store.getCalendars()) {
                 if (calendar1 == calendar) {
                     calendar.setTitle(newTitle);
                     calendar.setDescription(newDescription);
@@ -232,11 +233,11 @@ public class Seller extends User {
         }
     }
     
-    public Calendar[] getCalendars() {
-        ArrayList<Calendar> calList = new ArrayList<>();
+    public Cal[] getCalendars() {
+        ArrayList<Cal> calList = new ArrayList<>();
         for (Store store : stores) {
-            ArrayList<Calendar> temp = store.getCalendars();
-            for (Calendar cal : temp){
+            ArrayList<Cal> temp = store.getCalendars();
+            for (Cal cal : temp){
                 calList.add(cal);
             }
         }

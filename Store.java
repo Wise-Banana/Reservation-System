@@ -12,7 +12,7 @@ import java.util.ArrayList;
 
 public class Store {
     private String name;
-    private ArrayList<Calendar> calendars;
+    private ArrayList<Cal> calendars;
     private ArrayList<Customer> customers;
 
     public Store(String name) {
@@ -21,15 +21,15 @@ public class Store {
         this.customers = new ArrayList<>();
     }
 
-    public void addCalendar(Calendar calendar) {
+    public void addCalendar(Cal calendar) {
         calendars.add(calendar);
     }
 
-    public ArrayList<Calendar> getCalendars() {
+    public ArrayList<Cal> getCalendars() {
         return calendars;
     }
-    public void deleteCalendar(Calendar calendar) {
-        for (Calendar calendar1 : calendars) {
+    public void deleteCalendar(Cal calendar) {
+        for (Cal calendar1 : calendars) {
             if (calendar1 == calendar) {
                 calendars.remove(calendar);
             }
@@ -51,10 +51,10 @@ public class Store {
     //Display the appointments
     public void displayAppointments(){
         int incr1 = 1;
-        for (Calendar calendar : this.calendars){
+        for (Cal calendar : this.calendars){
             System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());
             int incr2 = 1;
-            for (AppointmentDetails apptdets : calendar.getAppointments()){
+            for (Appointment apptdets : calendar.getAppointments()){
                 System.out.println("This is appointment #" + incr2 + ": " + apptdets.getAppointmentTitle());
                 System.out.println(apptdets.showDetails());
                 incr2 += 1;

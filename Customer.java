@@ -64,8 +64,8 @@ public class Customer extends User {
         cals = actualStore.getCalendars();
         for (Calendar cal : cals) {
             incr1 += 1;
-            ArrayList<AppointmentDetails> appDetail = cal.getAppointments();
-            for (AppointmentDetails appDeets: appDetail) {
+            ArrayList<Appointment> appDetail = cal.getAppointments();
+            for (Appointment appDeets: appDetail) {
                 if (appDeets.isTimeSlotAvailable(startTime, endTime, date)){
                     this.addAppointment(appDeets);
                     appDeets.addBooking(this);
@@ -78,13 +78,13 @@ public class Customer extends User {
     }
 
     // Cancel the appointments
-    public void cancelAppointment(AppointmentDetails appointment, ArrayList<Seller> sellers) {
-        for (AppointmentDetails appt : approvedAppointments){
+    public void cancelAppointment(Appointment appointment, ArrayList<Seller> sellers) {
+        for (Appointment appt : approvedAppointments){
             if (appt.equals(appointment)){
                 approvedAppointments.remove(appointment);
             }
         }
-        for (AppointmentDetails appt : unApprovedAppointments){
+        for (Appointment appt : unApprovedAppointments){
             if (appt.equals(appointment)){
                 unApprovedAppointments.remove(appointment);
             }
@@ -92,7 +92,7 @@ public class Customer extends User {
         for (Seller seller : sellers){
             for (Store store : seller.getStores()){
                 for (Calendar calendar : store.getCalendars()){
-                    for (AppointmentDetails appt : calendar.getAppointments()){
+                    for (Appointment appt : calendar.getAppointments()){
                         if (appt.equals(appointment)){
                             calendar.removeApprovedAppointment(appointment);
                         }
