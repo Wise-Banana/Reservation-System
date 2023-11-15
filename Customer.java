@@ -1,0 +1,192 @@
+import java.io.*;
+import java.util.*;
+import java.util.Scanner;
+
+/**
+ * A class for customer extending User
+ *
+ * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
+ *
+ * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
+ * Shreya Ramamurthy, Charlie Smith
+ * @version Nov 13, 2023
+ */
+
+public class Customer extends User {
+    private String name;
+
+    public Customer(String username, String password, String name) {
+        super(username, password, "Customer");
+        this.name = name;
+    }
+
+    // Make the appointments
+    public void makeAppointment(ArrayList<Seller> sellers) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Prints out the sellers and the stores
+        int incr1 = 1;
+        for (Seller seller : sellers){
+            System.out.println("This is seller #" + incr1 + ": " + seller.getName());
+            int incr2 = 1;
+            for (Store store : seller.getStores()){
+                System.out.println("This is store #" + incr2 + ": " + store.getName());
+                incr2 += 1;
+            }
+            incr1 += 1;
+        }
+
+        System.out.println("Which store? Choose the seller number and store number separated by a comma: (EX: 1,1 or 1,2)");
+        String[] storeNums = scanner.nextLine().split(",");
+
+        Store actualStore = sellers.get(0).getStores().get(0);
+        incr1 = 1;
+        for (Seller seller : sellers){
+            int incr2 = 1;
+            for (Store store : seller.getStores()){
+                if (Integer.parseInt(storeNums[0]) == incr1 && Integer.parseInt(storeNums[1]) == incr2){
+                    actualStore = store;
+                }
+                incr2 += 1;
+            }
+            incr1 += 1;
+        }
+        System.out.println("Enter a start time.");
+        String startTime = scanner.nextLine();
+        System.out.println("Enter a end time.");
+        String endTime = scanner.nextLine();
+
+        System.out.println("Enter the date");
+        String date = scanner.nextLine();
+
+        incr1 = 1;
+        ArrayList<Calendar> cals;
+        cals = actualStore.getCalendars();
+        for (Calendar cal : cals) {
+            incr1 += 1;
+            ArrayList<AppointmentDetails> appDetail = cal.getAppointments();
+            for (AppointmentDetails appDeets: appDetail) {
+                if (appDeets.isTimeSlotAvailable(startTime, endTime, date)){
+                    this.addAppointment(appDeets);
+                    appDeets.addBooking(this);
+                    cal.addAppointment(appDeets);
+                    actualStore.addCustomer(this);
+                }
+            }
+        }
+        scanner.close();
+    }
+
+    // Cancel the appointments
+    public void cancelAppointment(AppointmentDetails appointment, ArrayList<Seller> sellers) {
+        for (AppointmentDetails appt : approvedAppointments){
+            if (appt.equals(appointment)){
+                approvedAppointments.remove(appointment);
+            }
+        }
+        for (AppointmentDetails appt : unApprovedAppointments){
+            if (appt.equals(appointment)){
+                unApprovedAppointments.remove(appointment);
+            }
+        }
+        for (Seller seller : sellers){
+            for (Store store : seller.getStores()){
+                for (Calendar calendar : store.getCalendars()){
+                    for (AppointmentDetails appt : calendar.getAppointments()){
+                        if (appt.equals(appointment)){
+                            calendar.removeApprovedAppointment(appointment);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Reschedule the appointments
+    public void reschedule(ArrayList<Seller> sellers){
+        // Add the sellers arraylist to the menu
+        Scanner scanner = new Scanner(System.in);
+        int incr1 = 1;
+        for (Seller seller : sellers){
+            System.out.println("This is seller #" + incr1 + ": " + seller.getName());
+            int incr2 = 1;
+            for (Store store : seller.getStores()){
+                System.out.println("This is store #" + incr2 + ": " + store.getName());
+                incr2 += 1;
+            }
+            incr1 += 1;
+        }
+
+        System.out.println("Which store? Choose the seller number and store number separated by a comma: (EX: 1,1 or 1,2)");
+        String[] storeNums = scanner.nextLine().split(",");
+
+        Store actualStore = sellers.get(0).getStores().get(0);
+        incr1 = 1;
+        for (Seller seller : sellers){
+            int incr2 = 1;
+            for (Store store : seller.getStores()){
+                if (Integer.parseInt(storeNums[0]) == incr1 && Integer.parseInt(storeNums[1]) == incr2){
+                    actualStore = store;
+                }
+                incr2 += 1;
+            }
+            incr1 += 1;
+        }
+        
+
+        incr1 = 1;
+        for (AppointmentDetails apptdets : approvedAppointments){
+            System.out.println("This is approved appointment #" + incr1 + ": " + apptdets.getAppointmentTitle());
+            incr1 += 1;
+        }
+        System.out.println("Choose which appointment to move by typing the appointment number");
+        int appointmentNum = scanner.nextInt();
+        scanner.nextLine();
+
+        approvedAppointments.remove(appointmentNum-1);
+
+        actualStore.displayAppointments();
+        System.out.println("Choose the calendar number and appointment number separated by a comma for the new appointment. (EX: 1,1 or 2,3)");
+        String newApptNums = scanner.nextLine();
+        AppointmentDetails appointment = actualStore.getCalendars().get(Integer.parseInt(newApptNums.substring(0,1))-1).getAppointments().get(Integer.parseInt(newApptNums.substring(2,3))-1);
+        appointment.addBooking(this);
+        unApprovedAppointments.add(appointment);
+
+        System.out.println("Switched to new appointment!");
+
+        scanner.close();
+    }
+
+    // Export the data if wanted
+    public void exportToCSV(String fileName) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileName))) {
+            bw.write("Title,Description");
+            for (AppointmentDetails appointment : approvedAppointments) {
+                bw.newLine();
+                bw.write(appointment.getAppointmentTitle() + "," + appointment.getMaxAttendees() + "," + appointment.getApprovedBookings() +
+                        "," + appointment.getStartTime() + "," + appointment.getEndTime() + "," + appointment.getLastModified());
+            }
+            System.out.println("Calendars exported to CSV successfully.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void displayApprovedAppointments(){
+        int incr = 1;
+        for (AppointmentDetails apptdets : approvedAppointments) {
+            System.out.println("Appointment " + incr);
+            System.out.println(apptdets.toString());
+            incr += 1;
+        }
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public ArrayList<AppointmentDetails> getApprovedAppointments() {
+        return approvedAppointments;
+    }
+}
+
