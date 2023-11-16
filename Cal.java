@@ -17,7 +17,7 @@ public class Cal {
 
     private String description;
 
-    private ArrayList<AppointmentDetails> appointments;
+    private ArrayList<Appointment> appointments;
 
 
     private LocalDateTime lastModified;
@@ -50,25 +50,25 @@ public class Cal {
         return lastModified;
     }
 
-    public void addAppointment(AppointmentDetails appointment) {
+    public void addAppointment(Appointment appointment) {
         appointments.add(appointment);
         lastModified = LocalDateTime.now();
     }
 
     //Separate the approved and unapproved appointments
-    public ArrayList<AppointmentDetails> getAppointments() {
+    public ArrayList<Appointment> getAppointments() {
         return appointments;
     }
 
     public String showCalendar() {
         StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " + this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n");
-        for (AppointmentDetails appointment : this.appointments) {
+        for (Appointment appointment : this.appointments) {
             details.append(appointment.showDetails());
         }
         return details.toString();
     }
 
-    public void removeApprovedAppointment(AppointmentDetails appointment){
+    public void removeApprovedAppointment(Appointment appointment){
         appointments.remove(appointment);
     }
 

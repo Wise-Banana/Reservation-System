@@ -21,10 +21,13 @@ public class Seller {
     private static final String IMPORT_MSG = "Do you want to import the file? (Y/N)";
 
     private String name;
+    private String username;
+    private String password;
     private ArrayList<Store> stores;
 
     public Seller(String username, String password, String name) {
-        super(username, password, "Seller");
+        this.username = username;
+        this.password = password;
         this.name = name;
         this.stores = new ArrayList<>();
     }
@@ -83,9 +86,9 @@ public class Seller {
         System.out.println("Enter the date");
         String date = scanner.nextLine();
 
-        ArrayList<Calendar> cals;
+        ArrayList<Cal> cals;
         cals = actualStore.getCalendars();
-        for (Calendar cal : cals) {
+        for (Cal cal : cals) {
             ArrayList<Appointment> appDetail = cal.getAppointments();
             for (Appointment appDeets: appDetail) {
                 if (appDeets.isTimeSlotAvailable(startTime, endTime, date)){
@@ -106,7 +109,7 @@ public class Seller {
             String line;
             String title = br.readLine();
             String description = br.readLine();
-            Calendar calendar = new Calendar(title, description);
+            Cal calendar = new Cal(title, description);
 
             while ((line = br.readLine()) != null) {
                 String[] details = line.split(",");
@@ -187,7 +190,7 @@ public class Seller {
         boolean temp = false;
         for (Store store1 : stores) {
             if (store1 == store) {
-                Calendar newCalendar = new Calendar(title, description);
+                Cal newCalendar = new Cal(title, description);
                 store1.addCalendar(newCalendar);
                 System.out.println("Calendar created successfully!");
                 temp = true;
@@ -216,11 +219,11 @@ public class Seller {
         }
     }
 
-    public void deleteCalendar(Calendar calendar) {
+    public void deleteCalendar(Cal calendar) {
         boolean temp = false;
 
         for (Store store : stores) {
-            for (Calendar calendar1 : store.getCalendars()) {
+            for (Cal calendar1 : store.getCalendars()) {
                 if (calendar1 == calendar) {
                     store.deleteCalendar(calendar);
                     System.out.println("Calendar deleted successfully!");

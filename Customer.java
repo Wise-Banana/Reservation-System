@@ -12,11 +12,14 @@ import java.util.Scanner;
  * @version Nov 13, 2023
  */
 
-public class Customer extends User {
+public class Customer {
     private String name;
+    private String username;
+    private String password;
 
     public Customer(String username, String password, String name) {
-        super(username, password, "Customer");
+        this.username = username;
+        this.password = password;
         this.name = name;
     }
 
@@ -135,7 +138,7 @@ public class Customer extends User {
         
 
         incr1 = 1;
-        for (AppointmentDetails apptdets : approvedAppointments){
+        for (Appointment apptdets : approvedAppointments){
             System.out.println("This is approved appointment #" + incr1 + ": " + apptdets.getAppointmentTitle());
             incr1 += 1;
         }
@@ -148,7 +151,7 @@ public class Customer extends User {
         actualStore.displayAppointments();
         System.out.println("Choose the calendar number and appointment number separated by a comma for the new appointment. (EX: 1,1 or 2,3)");
         String newApptNums = scanner.nextLine();
-        AppointmentDetails appointment = actualStore.getCalendars().get(Integer.parseInt(newApptNums.substring(0,1))-1).getAppointments().get(Integer.parseInt(newApptNums.substring(2,3))-1);
+        Appointment appointment = actualStore.getCalendars().get(Integer.parseInt(newApptNums.substring(0,1))-1).getAppointments().get(Integer.parseInt(newApptNums.substring(2,3))-1);
         appointment.addBooking(this);
         unApprovedAppointments.add(appointment);
 
@@ -161,7 +164,7 @@ public class Customer extends User {
     public void exportToCSV(String fileName) {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileName))) {
             bw.write("Title,Description");
-            for (AppointmentDetails appointment : approvedAppointments) {
+            for (Appointment appointment : approvedAppointments) {
                 bw.newLine();
                 bw.write(appointment.getAppointmentTitle() + "," + appointment.getMaxAttendees() + "," + appointment.getApprovedBookings() +
                         "," + appointment.getStartTime() + "," + appointment.getEndTime() + "," + appointment.getLastModified());
@@ -174,7 +177,7 @@ public class Customer extends User {
 
     public void displayApprovedAppointments(){
         int incr = 1;
-        for (AppointmentDetails apptdets : approvedAppointments) {
+        for (Appointment apptdets : approvedAppointments) {
             System.out.println("Appointment " + incr);
             System.out.println(apptdets.toString());
             incr += 1;
@@ -185,7 +188,7 @@ public class Customer extends User {
         return name;
     }
 
-    public ArrayList<AppointmentDetails> getApprovedAppointments() {
+    public ArrayList<Appointment> getApprovedAppointments() {
         return approvedAppointments;
     }
 }
