@@ -92,7 +92,6 @@ public class Seller {
             ArrayList<Appointment> appDetail = cal.getAppointments();
             for (Appointment appDeets: appDetail) {
                 if (appDeets.isTimeSlotAvailable(startTime, endTime, date)){
-                    actualCustomer.addAppointment(appDeets);
                     appDeets.addBooking(actualCustomer);
                     cal.addAppointment(appDeets);
                 }
@@ -244,7 +243,7 @@ public class Seller {
                 calList.add(cal);
             }
         }
-        return (calList.toArray(new Calendar[0]));
+        return (calList.toArray(new Cal[0]));
     }
 }
 

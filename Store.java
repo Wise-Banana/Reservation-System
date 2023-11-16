@@ -14,18 +14,14 @@ public class Store {
     private String name;
     private ArrayList<Cal> calendars;
     private ArrayList<Customer> customers;
-    public ArrayList<Appointment> approvedAppointments;
-    public ArrayList<Appointment> unApprovedAppointments;
-    public ArrayList<Appointment> declinedAppointments;
+    public ArrayList<Appointment> approvedAppointments = new ArrayList<>();
+    public ArrayList<Appointment> unApprovedAppointments = new ArrayList<>();
+    public ArrayList<Appointment> declinedAppointments = new ArrayList<>();
 
     public Store(String name) {
         this.name = name;
         this.calendars = new ArrayList<>();
         this.customers = new ArrayList<>();
-
-        this.approvedAppointments = new ArrayList<>();
-        this.unApprovedAppointments = new ArrayList<>();
-        this.declinedAppointments = new ArrayList<>();
 
     }
 

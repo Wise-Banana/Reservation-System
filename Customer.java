@@ -63,14 +63,13 @@ public class Customer {
         String date = scanner.nextLine();
 
         incr1 = 1;
-        ArrayList<Calendar> cals;
+        ArrayList<Cal> cals;
         cals = actualStore.getCalendars();
-        for (Calendar cal : cals) {
+        for (Cal cal : cals) {
             incr1 += 1;
             ArrayList<Appointment> appDetail = cal.getAppointments();
             for (Appointment appDeets: appDetail) {
                 if (appDeets.isTimeSlotAvailable(startTime, endTime, date)){
-                    this.addAppointment(appDeets);
                     appDeets.addBooking(this);
                     cal.addAppointment(appDeets);
                     actualStore.addCustomer(this);
@@ -94,7 +93,7 @@ public class Customer {
         }
         for (Seller seller : sellers){
             for (Store store : seller.getStores()){
-                for (Calendar calendar : store.getCalendars()){
+                for (Cal calendar : store.getCalendars()){
                     for (Appointment appt : calendar.getAppointments()){
                         if (appt.equals(appointment)){
                             calendar.removeApprovedAppointment(appointment);
