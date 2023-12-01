@@ -91,4 +91,6 @@ public class Appointment {
     public void addBooking(Customer customer){
         unapprovedBookings.add(customer);
     }
+
+    public void removeBooking(Customer customer){unapprovedBookings.remove(customer);}
 }

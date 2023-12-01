@@ -1,4 +1,5 @@
 import java.io.*;
+import java.lang.reflect.Array;
 import java.util.*;
 import java.util.Scanner;
 
@@ -16,6 +17,8 @@ public class Customer {
     private String name;
     private String username;
     private String password;
+    private ArrayList<Appointment> unApprovedAppointments;
+    private ArrayList<Appointment> approvedAppointments;
 
     public Customer(String username, String password, String name) {
         this.username = username;

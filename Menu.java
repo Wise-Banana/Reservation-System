@@ -51,12 +51,12 @@ public class Menu {
             for (Customer customer: customers){
                 BufferedWriter bw = new BufferedWriter(new FileWriter(customer.getName() + "-customer.csv"));
                 bw.write("Approved Appointments");
-                for (AppointmentDetails appt : customer.getApprovedAppointments()){
+                for (Appointment appt : customer.getApprovedAppointments()){
                     bw.write(appt.getAppointmentTitle() + "," + appt.getMaxAttendees() + "," + appt.getDate() + "," + appt.getStartTime() + "," + appt.getEndTime());
                     bw.newLine();
                 }
                 bw.write("Unapproved Appointments");
-                for (AppointmentDetails appt : customer.getUnApprovedAppointments()){
+                for (Appointment appt : customer.getUnApprovedAppointments()){
                     bw.write(appt.getAppointmentTitle() + "," + appt.getMaxAttendees() + "," + appt.getDate() + "," + appt.getStartTime() + "," + appt.getEndTime());
                     bw.newLine();
                 }
@@ -67,8 +67,8 @@ public class Menu {
             for (Seller seller : sellers){
                 BufferedWriter bw = new BufferedWriter(new FileWriter(seller.getName() + "-seller.csv"));
                 for (Store store : seller.getStores()){
-                    for (Calendar cal : store.getCalendars()){
-                        for (AppointmentDetails appt : cal.getAppointments()){
+                    for (Cal cal : store.getCalendars()){
+                        for (Appointment appt : cal.getAppointments()){
                             bw.write(store.getName() + ","  + cal.getTitle() + "," + cal.getDescription() + "," + appt.getAppointmentTitle() + "," + appt.getMaxAttendees() + "," + appt.getDate() + "," + appt.getStartTime() + "," + appt.getEndTime());
                             bw.newLine();
                         }
@@ -97,14 +97,14 @@ public class Menu {
                     line2 = br2.readLine();
                     while (!(line2.equals("Unapproved Appointments"))) {
                         String[] splitList2 = line2.split(",");
-                        AppointmentDetails newAppointment = new AppointmentDetails(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
+                        Appointment newAppointment = new Appointment(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
                         newCustomer.addAppointment(newAppointment);
                         line2 = br2.readLine();
                     }
                     line2 = br2.readLine();
                     while (line2 != null) {
                         String[] splitList2 = line2.split(",");
-                        AppointmentDetails newAppointment = new AppointmentDetails(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
+                        Appointment newAppointment = new Appointment(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
                         newCustomer.addUnapprovedAppointment(newAppointment);
                         line2 = br2.readLine();
                     }
@@ -118,7 +118,7 @@ public class Menu {
                     String currStore = "";
                     String currCalendar = "";
                     Store store = new Store("Placeholder");
-                    Calendar calendar = new Calendar("Placeholder", "Placeholder");
+                    Cal calendar = new Cal("Placeholder", "Placeholder");
                     while (line2 != null) {
                         String[] splitList2 = line2.split(",");
                         if (currStore.equals("")) {
@@ -126,12 +126,12 @@ public class Menu {
                             currStore = splitList2[0];
                         }
                         if (currCalendar.equals("")) {
-                            calendar = new Calendar(splitList2[1], splitList2[2]);
+                            calendar = new Cal(splitList2[1], splitList2[2]);
                             currCalendar = splitList2[1];
                         }
                         if (splitList2[1] != currCalendar) {
                             store.addCalendar(calendar);
-                            calendar = new Calendar(splitList2[1], splitList2[2]);
+                            calendar = new Cal(splitList2[1], splitList2[2]);
                             currCalendar = splitList2[1];
                         }
                         if (splitList2[0] != currStore) {
@@ -139,7 +139,7 @@ public class Menu {
                             store = new Store(splitList2[0]);
                             currStore = splitList2[0];
                         }
-                        calendar.addAppointment(new AppointmentDetails(splitList2[3], splitList2[4], splitList2[5], splitList2[6], splitList2[7]));
+                        calendar.addAppointment(new Appointment(splitList2[3], splitList2[4], splitList2[5], splitList2[6], splitList2[7]));
                         line2 = br2.readLine();
 
                     }
@@ -342,8 +342,8 @@ public class Menu {
                 for (int x : customerApptTotal){
                     customerApptTotal[x] = 0;
                 }
-                for (Calendar cal : actualStore.getCalendars()){
-                    for (AppointmentDetails appt : cal.getAppointments()){
+                for (Cal cal : actualStore.getCalendars()){
+                    for (Appointment appt : cal.getAppointments()){
                         for (Customer customer : customers){
                             for (Customer customer1 : appt.getApprovedBookings()){
                                 if (customer.equals(customer1)){
@@ -360,10 +360,10 @@ public class Menu {
                     incr1 += 1;
                 }
 
-                ArrayList<AppointmentDetails> appointments = new ArrayList<>();
+                ArrayList<Appointment> appointments = new ArrayList<>();
                 ArrayList<Integer> apptFrequency = new ArrayList<>();
-                for (Calendar cal : actualStore.getCalendars()){
-                    for (AppointmentDetails appt : cal.getAppointments()){
+                for (Cal cal : actualStore.getCalendars()){
+                    for (Appointment appt : cal.getAppointments()){
                         appointments.add(appt);
                         int approvedBookings = appt.getApprovedBookings().size();
                         int unapprovedBookings = appt.getUnapprovedBookings().size();
@@ -372,7 +372,7 @@ public class Menu {
                 }
 
                 incr1 = 0;
-                for (AppointmentDetails appt : appointments){
+                for (Appointment appt : appointments){
                     System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of approved appointments: " + apptFrequency.get(incr1));
                     incr1++;
                 }
@@ -520,10 +520,10 @@ public class Menu {
 
                 Store actualStore = seller.getStores().get(storeNum-1);
                 
-                ArrayList<AppointmentDetails> appointments = new ArrayList<>();
+                ArrayList<Appointment> appointments = new ArrayList<>();
                 ArrayList<Integer> apptFrequency = new ArrayList<>();
-                for (Calendar cal : actualStore.getCalendars()){
-                    for (AppointmentDetails appt : cal.getAppointments()){
+                for (Cal cal : actualStore.getCalendars()){
+                    for (Appointment appt : cal.getAppointments()){
                         appointments.add(appt);
                         int approvedBookings = appt.getApprovedBookings().size();
                         int unapprovedBookings = appt.getUnapprovedBookings().size();
@@ -532,7 +532,7 @@ public class Menu {
                 }
 
                 incr1 = 0;
-                for (AppointmentDetails appt : appointments){
+                for (Appointment appt : appointments){
                     System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of bookings: " + apptFrequency.get(incr1));
                     incr1++;
                 }
@@ -665,12 +665,12 @@ public class Menu {
                         scanner.nextLine();
 
                         incr1 = 1;
-                        for (Calendar calendar : store.getCalendars()){
+                        for (Cal calendar : store.getCalendars()){
                             System.out.println("Calendar #" + incr1 + ": " + calendar.getTitle());
                         }
                         System.out.println("Choose the calendar:");
                         int calendarNum = scanner.nextInt();
-                        Calendar calendar = store.getCalendars().get(calendarNum-1);
+                        Cal calendar = store.getCalendars().get(calendarNum-1);
                         scanner.nextLine();
 
                         System.out.println(calendar.showCalendar());
@@ -793,14 +793,14 @@ public class Menu {
 
                         System.out.println("These are your calendars: ");
                         incr1 = 1;
-                        for (Calendar calendar : store.getCalendars()){
+                        for (Cal calendar : store.getCalendars()){
                             System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());
                             incr1 += 1;
                         }   
                         System.out.println("Choose a calendar number:");
                         int calendarNum = scanner.nextInt();
                         scanner.nextLine();
-                        Calendar calendar = store.getCalendars().get(calendarNum-1);
+                        Cal calendar = store.getCalendars().get(calendarNum-1);
 
                         System.out.println("What is the new calendar name: ");
                         String name = scanner.nextLine();
@@ -823,14 +823,14 @@ public class Menu {
 
                         System.out.println("These are your calendars: ");
                         incr1 = 1;
-                        for (Calendar calendar : store.getCalendars()){
+                        for (Cal calendar : store.getCalendars()){
                             System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());
                             incr1 += 1;
                         }   
                         System.out.println("Choose a calendar number:");
                         int calendarNum = scanner.nextInt();
                         scanner.nextLine();
-                        Calendar calendar = store.getCalendars().get(calendarNum-1);
+                        Cal calendar = store.getCalendars().get(calendarNum-1);
 
                         currentUser.deleteCalendar(calendar);
                         menu.writeFiles();
@@ -849,7 +849,7 @@ public class Menu {
                         int incr1 = 1;
                         for (Store store : currentUser.getStores()){
                             System.out.println("This is store #" + incr1 + ": " + store.getName());
-                            for (Calendar calendar : store.getCalendars()){
+                            for (Cal calendar : store.getCalendars()){
                                 System.out.println(calendar.showCalendar() + "\n");
                             }
                         }
