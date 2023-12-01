@@ -1,0 +1,909 @@
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.io.FileWriter;
+import java.io.IOException;
+
+/**
+ * A class for the menu selection
+ *
+ * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
+ *
+ * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
+ * Shreya Ramamurthy, Charlie Smith
+ * @version Nov 13, 2023
+ */
+
+public class Menu {
+    // Static Strings
+
+    private static final String USER_FILE = "User.csv";
+    private static final String THANKS_MSG = "Thank you for using our system!";
+    private static final String INVALID_MSG = "Please type a valid answer!";
+    private static final String WELCOME_MSG = "Welcome to the Reservation System!";
+    private static final String HAVE_ACCOUNT_MSG = "Do you have an account? (Y/N)";
+    private static final String CREATE_ACCOUNT_MSG = "Do you want to create an account? (Y/N)";
+    private static final String USERNAME_MSG = "Please enter your username: ";
+    private static final String PASSWORD_MSG = "Please enter your password: ";
+    private static final String ROLE_MSG = "Please enter your role(Seller/Customer) ";
+    private static final String EXIST_MSG = "The username already exists!";
+    private static final String WRONG_MSG = "Your password is wrong!";
+    private static final String FOUND_MSG = "Username not found!";
+    private static final String SUCCESS_MSG = "Log in successfully!";
+    private static final String SELLER_MSG = "Welcome to the Seller System!";
+    private static final String SORT_MSG = "Do you want to sort the dashboard?";
+    private static final String CUSTOMER_MSG = "Welcome to the Customer System!";
+    private static final String EXIT_MSG = "Do you want to log out now? (Y/N)";
+
+    private static ArrayList<User> users = new ArrayList<>();
+    private static ArrayList<Customer> customers = new ArrayList<>();
+    private static ArrayList<Seller> sellers = new ArrayList<>();
+    private Customer customer;
+    private Seller seller;
+
+     // Write files for sellers and customers
+    public void writeFiles(){
+        try{
+            // appointmentTitle,maxAttendees,date,startTime,endTime
+            for (Customer customer: customers){
+                BufferedWriter bw = new BufferedWriter(new FileWriter(customer.getName() + "-customer.csv"));
+                bw.write("Approved Appointments");
+                for (AppointmentDetails appt : customer.getApprovedAppointments()){
+                    bw.write(appt.getAppointmentTitle() + "," + appt.getMaxAttendees() + "," + appt.getDate() + "," + appt.getStartTime() + "," + appt.getEndTime());
+                    bw.newLine();
+                }
+                bw.write("Unapproved Appointments");
+                for (AppointmentDetails appt : customer.getUnApprovedAppointments()){
+                    bw.write(appt.getAppointmentTitle() + "," + appt.getMaxAttendees() + "," + appt.getDate() + "," + appt.getStartTime() + "," + appt.getEndTime());
+                    bw.newLine();
+                }
+                bw.flush();
+                bw.close();
+            }
+            // store,calendar,description,appointmentTitle,maxAttendees,date,startTime,endTime,approved
+            for (Seller seller : sellers){
+                BufferedWriter bw = new BufferedWriter(new FileWriter(seller.getName() + "-seller.csv"));
+                for (Store store : seller.getStores()){
+                    for (Calendar cal : store.getCalendars()){
+                        for (AppointmentDetails appt : cal.getAppointments()){
+                            bw.write(store.getName() + ","  + cal.getTitle() + "," + cal.getDescription() + "," + appt.getAppointmentTitle() + "," + appt.getMaxAttendees() + "," + appt.getDate() + "," + appt.getStartTime() + "," + appt.getEndTime());
+                            bw.newLine();
+                        }
+                    }
+                }
+                bw.flush();
+                bw.close();
+            }
+        } catch (IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    // Read files for sellers and customers
+    public void readFiles() {
+        String line = "";
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(USER_FILE));
+            //line = br.readLine();
+            while ((line = br.readLine()) != null) {
+                String[] splitList = line.split(",");
+                if (splitList[2].equals("Customer")) {
+                    Customer newCustomer = new Customer(splitList[0], splitList[1], splitList[2]);
+                    BufferedReader br2 = new BufferedReader(new FileReader(splitList[0] + "-customer.csv"));
+                    String line2 = br2.readLine();
+                    line2 = br2.readLine();
+                    while (!(line2.equals("Unapproved Appointments"))) {
+                        String[] splitList2 = line2.split(",");
+                        AppointmentDetails newAppointment = new AppointmentDetails(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
+                        newCustomer.addAppointment(newAppointment);
+                        line2 = br2.readLine();
+                    }
+                    line2 = br2.readLine();
+                    while (line2 != null) {
+                        String[] splitList2 = line2.split(",");
+                        AppointmentDetails newAppointment = new AppointmentDetails(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
+                        newCustomer.addUnapprovedAppointment(newAppointment);
+                        line2 = br2.readLine();
+                    }
+                    customers.add(newCustomer);
+                    br2.close();
+
+                } else if (splitList[2] == "Seller") {
+                    Seller newSeller = new Seller(splitList[0], splitList[1], splitList[2]);
+                    BufferedReader br2 = new BufferedReader(new FileReader(splitList[0] + "-seller.csv"));
+                    String line2 = br2.readLine();
+                    String currStore = "";
+                    String currCalendar = "";
+                    Store store = new Store("Placeholder");
+                    Calendar calendar = new Calendar("Placeholder", "Placeholder");
+                    while (line2 != null) {
+                        String[] splitList2 = line2.split(",");
+                        if (currStore.equals("")) {
+                            store = new Store(splitList2[0]);
+                            currStore = splitList2[0];
+                        }
+                        if (currCalendar.equals("")) {
+                            calendar = new Calendar(splitList2[1], splitList2[2]);
+                            currCalendar = splitList2[1];
+                        }
+                        if (splitList2[1] != currCalendar) {
+                            store.addCalendar(calendar);
+                            calendar = new Calendar(splitList2[1], splitList2[2]);
+                            currCalendar = splitList2[1];
+                        }
+                        if (splitList2[0] != currStore) {
+                            newSeller.addStore(store);
+                            store = new Store(splitList2[0]);
+                            currStore = splitList2[0];
+                        }
+                        calendar.addAppointment(new AppointmentDetails(splitList2[3], splitList2[4], splitList2[5], splitList2[6], splitList2[7]));
+                        line2 = br2.readLine();
+
+                    }
+                    store.addCalendar(calendar);
+                    newSeller.addStore(store);
+                    sellers.add(newSeller);
+                    br2.close();
+                }
+            }
+            br.readLine();
+            br.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Store users' information
+    public void storeUserInfo(ArrayList<User> users) {
+        try {
+            BufferedWriter bw = new BufferedWriter(new FileWriter(USER_FILE));
+            for (Customer customer : customers){
+                bw.write(customer.getUsername() + "," + customer.getPassword() + "," + customer.getRole() + "," + customer.getName());
+                bw.newLine();
+            }
+            for (Seller seller : sellers){
+                bw.write(seller.getUsername() + "," + seller.getPassword() + "," + seller.getRole() + "," + seller.getName());
+            }
+            bw.flush();
+            bw.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    // Read user information
+    public void readUserInfo() {
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(USER_FILE));
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] userDetail = line.split(",");
+                if (userDetail.length == 3) {
+                    users.add(new User(userDetail[0], userDetail[1], userDetail[2]));
+                }
+            }
+            br.close();
+        } catch (IOException e) {
+            System.out.println("Cannot from User.csv");
+        }
+    }
+    
+    // Add user information
+    public boolean addUser(String username, String password, String role) {
+        if (username == null || password == null || role == null) {
+            return false;
+        }
+
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
+                System.out.println(EXIST_MSG);
+                return false;
+            }
+        }
+
+        if(role == "Customer"){
+            Customer user = new Customer(username, password, role);
+            customers.add(user);
+            users.add(user);
+        }
+        else if (role == "Seller"){
+            Seller user = new Seller(username, password, role);
+            sellers.add(user);
+            sellers.add(user);
+        }
+
+        storeUserInfo(users);
+        return true;
+
+    }
+
+    // Check if users are logged in
+    public boolean logIn(String username, String password) {
+
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
+                if (user.getPassword().equals(password)) {
+                    System.out.println(SUCCESS_MSG);
+                    return true;
+                } else {
+                    System.out.println(WRONG_MSG);
+                    return false;
+                }
+            }
+        }
+        System.out.println(FOUND_MSG);
+        return false;
+    }
+
+    // Separate the user
+    public boolean initiateUser(String username, String password, String role){
+        if (role.equals("Customer")){
+            for (Customer customer : customers) {
+                if (customer.getUsername().equals(username)) {
+                    this.customer = customer;
+                    return true;
+                }
+            }
+        }
+        else if (role.equals("Seller")){
+            for (Seller seller : sellers) {
+                if (seller.getUsername().equals(username)) {
+                    this.seller = seller;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+
+    // Edit the account if needed
+    public boolean editAccount(String oldUsername, String newUsername, String newPassword) {
+
+        for (User user : users) {
+            if (user.getUsername().equals(oldUsername)) {
+                if (newUsername != null && !newUsername.trim().isEmpty() && !newUsername.contains(" ") && !usernameExists(newUsername)) {
+                    user.setUsername(newUsername);
+                }
+                if (newPassword != null && !newPassword.trim().isEmpty() && !newPassword.contains(" ")) {
+                    user.setPassword(newPassword);
+                }
+                storeUserInfo(users);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Delete the account if needed
+    public boolean deleteAccount(String removedUsername) {
+        if (removedUsername == null || removedUsername.trim().isEmpty()) {
+            return false;
+        }
+
+        User removedUser = null;
+        for (User user : users) {
+            if (user.getUsername().equals(removedUsername)) {
+                removedUser = user;
+                break;
+            }
+        }
+        if (removedUser != null) {
+            users.remove(removedUser);
+            storeUserInfo(users);
+            return true;
+        }
+        return false;
+    }
+
+    // Check the username
+    private boolean usernameExists(String username) {
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private Customer getCurrentCustomer(){
+        return customer;
+    }
+
+    private Seller getCurrentSeller(){
+        return seller;
+    }
+
+    // List the seller statistics
+    public void listStatisticsSeller(Seller seller) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Do you want to sort the dashboard: (Y/N) ");
+        String sort = scanner.nextLine();
+        if (sort.equals("N")){
+            while(true){
+                System.out.println("Here are your stores:");
+                int incr1 = 1;
+                for (Store store : seller.getStores()){
+                    System.out.println("Store #" + incr1 + ": " + store.getName());
+                    incr1 += 1;
+                }
+                System.out.println("Choose a store number: ");
+                int storeNum = scanner.nextInt();
+                scanner.nextLine();
+
+                Store actualStore = seller.getStores().get(storeNum-1);
+
+                ArrayList<Customer> customers = actualStore.getCustomers();
+                int[] customerApptTotal = new int[customers.size()];
+                for (int x : customerApptTotal){
+                    customerApptTotal[x] = 0;
+                }
+                for (Calendar cal : actualStore.getCalendars()){
+                    for (AppointmentDetails appt : cal.getAppointments()){
+                        for (Customer customer : customers){
+                            for (Customer customer1 : appt.getApprovedBookings()){
+                                if (customer.equals(customer1)){
+                                    customerApptTotal[customers.indexOf(customer)] += 1;
+                                }
+                            }
+                        }
+                    }
+                }
+                
+                incr1 = 0;
+                for (Customer customer : customers){
+                    System.out.println("Customer Name: " + customer.getName() + " | Number of Appointments: " + customerApptTotal[incr1]);
+                    incr1 += 1;
+                }
+
+                ArrayList<AppointmentDetails> appointments = new ArrayList<>();
+                ArrayList<Integer> apptFrequency = new ArrayList<>();
+                for (Calendar cal : actualStore.getCalendars()){
+                    for (AppointmentDetails appt : cal.getAppointments()){
+                        appointments.add(appt);
+                        int approvedBookings = appt.getApprovedBookings().size();
+                        int unapprovedBookings = appt.getUnapprovedBookings().size();
+                        apptFrequency.add(approvedBookings + unapprovedBookings);
+                    }
+                }
+
+                incr1 = 0;
+                for (AppointmentDetails appt : appointments){
+                    System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of approved appointments: " + apptFrequency.get(incr1));
+                    incr1++;
+                }
+
+                System.out.println("Do you want to choose another store: (Y/N)");
+                String cont = scanner.nextLine();
+                if (cont.equals("N")){
+                    break;
+                }
+            }
+        }
+        // Need to finish the sorting of the statistics dashboard
+        /* 
+        else if (sort.equals("Y")){
+            while(true){
+                System.out.println("Here are your stores:");
+                int incr1 = 1;
+                for (Store store : seller.getStores()){
+                    System.out.println("Store #" + incr1 + ": " + store.getName());
+                    incr1 += 1;
+                }
+                System.out.println("Choose a store number: ");
+                int storeNum = scanner.nextInt();
+                scanner.nextLine();
+
+                Store actualStore = seller.getStores().get(storeNum-1);
+
+                ArrayList<Customer> customers = actualStore.getCustomers();
+                int[] customerApptTotal = new int[customers.size()];
+                for (int x : customerApptTotal){
+                    customerApptTotal[x] = 0;
+                }
+                for (Calendar cal : actualStore.getCalendars()){
+                    for (AppointmentDetails appt : cal.getAppointments()){
+                        for (Customer customer : customers){
+                            for (Customer customer1 : appt.getApprovedBookings()){
+                                if (customer.equals(customer1)){
+                                    customerApptTotal[customers.indexOf(customer)] += 1;
+                                }
+                            }
+                        }
+                    }
+                }
+                
+                incr1 = 0;
+                for (Customer customer : customers){
+                    System.out.println("Customer Name: " + customer.getName() + " | Number of Appointments: " + customerApptTotal[incr1]);
+                    incr1 += 1;
+                }
+
+
+                ArrayList<AppointmentDetails> appointments = new ArrayList<>();
+                ArrayList<Integer> apptFrequency = new ArrayList<>();
+                for (Calendar cal : actualStore.getCalendars()){
+                    for (AppointmentDetails appt : cal.getAppointments()){
+                        appointments.add(appt);
+                        int approvedBookings = appt.getApprovedBookings().size();
+                        int unapprovedBookings = appt.getUnapprovedBookings().size();
+                        apptFrequency.add(approvedBookings + unapprovedBookings);
+                    }
+                }
+
+                incr1 = 0;
+                for (AppointmentDetails appt : appointments){
+                    System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of bookings: " + apptFrequency.get(incr1));
+                    incr1++;
+                }
+            }
+        }*/
+        scanner.close();
+    }
+        /* } 
+         for (int i = 0; i < customers.size() - 1; i++) {
+                for (int j = i + 1; j < customers.size(); j++) {
+                    int appointmentsI = customers.get(i).getApprovedAppointments().size();
+                    int appointmentsJ = customers.get(j).getApprovedAppointments().size();
+
+                    if (appointmentsI < appointmentsJ) {
+                        int tempAppointments = appointmentsI;
+
+                        customers.get(i).getApprovedAppointments().clear();
+                        customers.get(i).getApprovedAppointments().addAll(customers.get(j).getApprovedAppointments());
+
+
+                        customers.get(j).getApprovedAppointments().clear();
+                        customers.get(j).getApprovedAppointments().addAll(tempAppointments);
+
+                        Customer tempCustomer = customers.get(i);
+                        customers.set(i, customers.get(j));
+                        customers.set(j, tempCustomer);
+                    }
+                }
+            }
+
+            for (Customer customer : customers) {
+                System.out.println("Customer Name: " + customer.getName() + " | Number of Approved Appointments: " + customer.getApprovedAppointments().size());
+            }
+        }
+    } 
+        for (int i = 0; i < customers.size() - 1; i++) {
+            for (int j = i + 1; j < customers.size(); j++) {
+                int appointmentsI = customers.get(i).getApprovedAppointments().size();
+                int appointmentsJ = customers.get(j).getApprovedAppointments().size();
+
+                if (appointmentsI < appointmentsJ) {
+                    int tempAppointments = appointmentsI;
+
+                    customers.get(i).getApprovedAppointments().clear();
+                    customers.get(i).getApprovedAppointments().addAll(customers.get(j).getApprovedAppointments());
+
+
+                    customers.get(j).getApprovedAppointments().clear();
+                    customers.get(j).getApprovedAppointments().addAll(tempAppointments);
+
+                    Customer tempCustomer = customers.get(i);
+                    customers.set(i, customers.get(j));
+                    customers.set(j, tempCustomer);
+                }
+            }
+        }
+
+        for (Customer customer : customers) {
+            System.out.println("Customer Name: " + customer.getName() + " | Number of Approved Appointments: " + customer.getApprovedAppointments().size());
+        }
+        }
+        } */
+
+    // List the customer statistics
+    public void listStatisticsCustomer(Customer customer) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Do you want to sort the dashboard: (Y/N) ");
+        String sort = scanner.nextLine();
+        if (sort.equals("N")){
+            while(true){
+                System.out.println("Here are your stores:");
+                int incr1 = 1;
+                for (Seller seller : sellers){
+                    for (Store store : seller.getStores()){
+                        System.out.println("Store Number: " + incr1 + " | Store Name: " + store.getName() + " | Number of customers: " + store.getCustomers().size());
+                    }
+                }
+                System.out.println("Choose a store number: ");
+                int storeNum = scanner.nextInt();
+                scanner.nextLine();
+
+                Store actualStore = seller.getStores().get(storeNum-1);
+                
+                ArrayList<AppointmentDetails> appointments = new ArrayList<>();
+                ArrayList<Integer> apptFrequency = new ArrayList<>();
+                for (Calendar cal : actualStore.getCalendars()){
+                    for (AppointmentDetails appt : cal.getAppointments()){
+                        appointments.add(appt);
+                        int approvedBookings = appt.getApprovedBookings().size();
+                        int unapprovedBookings = appt.getUnapprovedBookings().size();
+                        apptFrequency.add(approvedBookings + unapprovedBookings);
+                    }
+                }
+
+                incr1 = 0;
+                for (AppointmentDetails appt : appointments){
+                    System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of bookings: " + apptFrequency.get(incr1));
+                    incr1++;
+                }
+            }
+        }
+        scanner.close();
+    }
+
+    public static void main(String[] args) {
+
+        boolean exit = true;
+        Scanner scanner = new Scanner(System.in);
+        Menu menu = new Menu();
+        menu.readUserInfo();
+        String role = "";
+        menu.readFiles();
+
+        for (Customer customer : customers){
+            System.out.print(customer.getName());
+        }
+        for (Seller seller : sellers){
+            System.out.print(seller.getName());
+        }
+        System.out.println();
+
+        System.out.println(WELCOME_MSG);
+
+        while(exit){
+            System.out.println(ROLE_MSG);
+            role = scanner.nextLine();
+
+            System.out.println(HAVE_ACCOUNT_MSG);
+            String haveAccount = scanner.nextLine();
+
+            //log in an account
+            if (haveAccount.equalsIgnoreCase("Y")) {
+                System.out.println(USERNAME_MSG);
+                String username = scanner.nextLine();
+                System.out.println(PASSWORD_MSG);
+                String password = scanner.nextLine();
+
+                // create account
+                if (menu.logIn(username, password)) {
+
+                    menu.initiateUser(username, password, role);
+                }
+                else{
+                    System.out.println("Account log in failed");
+                    continue;
+                }
+                exit = false;
+            }
+
+            else if (haveAccount.equalsIgnoreCase("N")) {
+                System.out.println(CREATE_ACCOUNT_MSG);
+                String createAccount = scanner.nextLine();
+
+                if (createAccount.equalsIgnoreCase("Y")) {
+                    //create an account
+                    System.out.println(USERNAME_MSG);
+                    String username = scanner.nextLine();
+                    System.out.println(PASSWORD_MSG);
+                    String password = scanner.nextLine();
+
+                    if (menu.addUser(username, password, role)) {
+                        System.out.println("Added user!");
+                        //store the user information
+                        menu.storeUserInfo(users);
+                        menu.initiateUser(username, password, role);
+                    }
+                    else{
+                        System.out.println("Account creation failed!");
+                        continue;
+                    }
+                }
+                else if (createAccount.equalsIgnoreCase("N")) {
+                    System.out.println(THANKS_MSG);
+                } else {
+                    System.out.println(INVALID_MSG);
+                    continue;
+                }
+                exit = false;
+            }
+            else{
+                System.out.println(INVALID_MSG);
+            }
+        }
+
+
+
+        exit = true;
+        while (exit) {
+            if (role.equalsIgnoreCase("Customer")) {
+                Customer currentUser = menu.getCurrentCustomer();
+                System.out.println(currentUser.getName());
+                // Where the customer menu starts 
+                System.out.println(CUSTOMER_MSG);
+                boolean contCustomerMenu = true;
+                while (contCustomerMenu){
+                    System.out.println("Choose one of the following options: ");
+                    System.out.println("1 - View a calendar for a store");
+                    System.out.println("2 - Make an appointment request");
+                    System.out.println("3 - Cancel an appointment request");
+                    System.out.println("4 - View currently approved appointments");
+                    System.out.println("5 - Reschedule an appointment");
+                    System.out.println("6 - View store and seller information dashboard");
+                    System.out.println("7 - Export a file with currently approved appointments");
+                    System.out.println("8 - Edit your account");
+                    System.out.println("9 - Delete your account");
+                    System.out.println("10 - Exit the menu");
+                    String selection = scanner.nextLine();
+                    if (selection.equals("1")){ // View a calendar for a store
+                        int incr1 = 0;
+                        for (Seller seller : sellers){
+                            System.out.println("Seller #" + incr1 + ": " + seller.getName());
+                            incr1++;
+                        }
+                        System.out.println("Choose the seller:");
+                        int sellerNum = scanner.nextInt();
+                        Seller seller = sellers.get(sellerNum-1);
+                        scanner.nextLine();
+
+                        incr1 = 1;
+                        for (Store store : seller.getStores()){
+                            System.out.println("Store #" + incr1 + ": " + store.getName());
+                        }
+                        System.out.println("Choose the store:");
+                        int storeNum = scanner.nextInt();
+                        Store store = seller.getStores().get(storeNum-1);
+                        scanner.nextLine();
+
+                        incr1 = 1;
+                        for (Calendar calendar : store.getCalendars()){
+                            System.out.println("Calendar #" + incr1 + ": " + calendar.getTitle());
+                        }
+                        System.out.println("Choose the calendar:");
+                        int calendarNum = scanner.nextInt();
+                        Calendar calendar = store.getCalendars().get(calendarNum-1);
+                        scanner.nextLine();
+
+                        System.out.println(calendar.showCalendar());
+                    }
+                    else if (selection.equals("2")){ // Make an appointment request
+                        currentUser.makeAppointment(sellers);
+                        menu.writeFiles();
+                    }
+                    else if (selection.equals("3")){ // Cancel an appointment request
+                        currentUser.displayApprovedAppointments();
+                        System.out.println("Choose an appointment to cancel: ");
+                        int appointmentNum = scanner.nextInt();
+                        scanner.nextLine();
+                        currentUser.cancelAppointment(currentUser.getApprovedAppointments().get(appointmentNum-1), sellers);
+                        System.out.println("Cancelled appointment!");
+                        menu.writeFiles();
+                    }
+                    else if (selection.equals("4")){ // View currently approved appointments
+                        System.out.println("Currently approved appointments");
+                        System.out.println(currentUser.getApprovedAppointments());
+                    }
+                    else if (selection.equals("5")){ // Reschedule an appointment
+                        currentUser.reschedule(sellers);
+                        menu.writeFiles();
+                    }
+                    else if (selection.equals("6")){ // View store and seller information dashboard
+                        menu.listStatisticsCustomer(currentUser);
+                    }
+                    else if (selection.equals("7")){ // Export a file with currently approved appointments
+                        System.out.println("What's the file name: ");
+                        String fileName = scanner.nextLine();
+                        currentUser.exportToCSV(fileName);
+                    }
+
+                    else if (selection.equals("8")){ // Edit the account
+                        System.out.println("Enter your old username:");
+                        String oldUsername = scanner.nextLine();
+                        System.out.println("Enter your new username: ");
+                        String newUsername = scanner.nextLine();
+                        System.out.println("Enter your new password: ");
+                        String newPassword = scanner.nextLine();
+
+                        if (menu.editAccount(oldUsername, newUsername, newPassword)) {
+                            System.out.println("Account edited successfully!");
+                        } else {
+                            System.out.println("Failed to edit account");
+                        }
+                        menu.writeFiles();
+                    }
+
+                    else if (selection.equals("9")){ // Delete the account
+                        System.out.println("Enter your username: ");
+                        String username = scanner.nextLine();
+                        if (menu.deleteAccount(username)) {
+                            System.out.println("Account deleted successfully");
+                        } else {
+                            System.out.println("Failed to delete account");
+                        }
+                        menu.writeFiles();
+                        break;
+                    }
+
+                    else if (selection.equals("10")){ // Exit the menu
+                        contCustomerMenu = false;
+                        exit = false;
+                    }
+                    else{
+                        System.out.println(INVALID_MSG);
+                        continue;
+                    }
+                }
+
+            } else if (role.equalsIgnoreCase("Seller")) {
+                // Where the seller menu starts 
+                Seller currentUser = menu.getCurrentSeller();
+                System.out.println(currentUser.getName());
+                System.out.println(SELLER_MSG);
+                boolean contSellerMenu = true;
+                while (contSellerMenu){
+                    System.out.println("Choose one of the following options: ");
+                    System.out.println("1 - Create a calendar for a store");
+                    System.out.println("2 - Edit a calendar for a store");
+                    System.out.println("3 - Delete a calendar for a store");
+                    System.out.println("4 - Approve/Decline customer requests");
+                    System.out.println("5 - View list of approved appointments by store");
+                    System.out.println("6 - View an information dashboard by store");
+                    System.out.println("7 - Move a customers appointment to a different slot in the same store");
+                    System.out.println("8 - Edit your account");
+                    System.out.println("9 - Delete your account");
+                    System.out.println("10 - Exit the menu");
+                    String selection = scanner.nextLine();
+
+                    if (selection.equals("1")){ // Create a calendar for a store
+                        System.out.println("These are your stores:");
+                        int incr1 = 1;
+                        for(Store store : currentUser.getStores()){
+                            System.out.println("This is store #" + incr1 + ": " + store.getName());
+                        }   
+                        System.out.println("Choose a store number:");
+                        int storeNum = scanner.nextInt();
+                        scanner.nextLine();
+                        System.out.println("What is the calendar name: ");
+                        String name = scanner.nextLine();
+                        System.out.println("What is the calendar description");
+                        String description = scanner.nextLine();
+                        currentUser.createCalendar(currentUser.getStores().get(storeNum-1), name, description);
+                        menu.writeFiles();
+                    }
+                    else if (selection.equals("2")){ // Edit a calendar for a store
+                        System.out.println("These are your stores:");
+                        int incr1 = 1;
+                        for(Store store : currentUser.getStores()){
+                            System.out.println("This is store #" + incr1 + ": " + store.getName());
+                            incr1 += 1;
+                        }   
+                        System.out.println("Choose a store number:");
+                        int storeNum = scanner.nextInt();
+                        scanner.nextLine();
+                        Store store = currentUser.getStores().get(storeNum-1);
+
+                        System.out.println("These are your calendars: ");
+                        incr1 = 1;
+                        for (Calendar calendar : store.getCalendars()){
+                            System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());
+                            incr1 += 1;
+                        }   
+                        System.out.println("Choose a calendar number:");
+                        int calendarNum = scanner.nextInt();
+                        scanner.nextLine();
+                        Calendar calendar = store.getCalendars().get(calendarNum-1);
+
+                        System.out.println("What is the new calendar name: ");
+                        String name = scanner.nextLine();
+                        System.out.println("What is the new calendar description");
+                        String description = scanner.nextLine();
+                        currentUser.editCalendar(calendar, name, description);
+                        menu.writeFiles();
+                    }
+                    else if (selection.equals("3")){ // Delete a calendar for a store
+                        System.out.println("These are your stores:");
+                        int incr1 = 1;
+                        for(Store store : currentUser.getStores()){
+                            System.out.println("This is store #" + incr1 + ": " + store.getName());
+                            incr1 += 1;
+                        }   
+                        System.out.println("Choose a store number:");
+                        int storeNum = scanner.nextInt();
+                        scanner.nextLine();
+                        Store store = currentUser.getStores().get(storeNum-1);
+
+                        System.out.println("These are your calendars: ");
+                        incr1 = 1;
+                        for (Calendar calendar : store.getCalendars()){
+                            System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());
+                            incr1 += 1;
+                        }   
+                        System.out.println("Choose a calendar number:");
+                        int calendarNum = scanner.nextInt();
+                        scanner.nextLine();
+                        Calendar calendar = store.getCalendars().get(calendarNum-1);
+
+                        currentUser.deleteCalendar(calendar);
+                        menu.writeFiles();
+                    }
+                    else if (selection.equals("4")){ // Approve/Decline customer requests
+                        /*for (Store store : currentUser.getStores()){
+                            for (Calendar calendar: store.getCalendars()){
+                                for (AppointmentDetails apptdets : calendar.getUnapprovedAppointments()){
+                                    currentUser.confirmAppointment(apptdets);
+                                }
+                            }
+                        }*/
+                        menu.writeFiles();
+                    }
+                    else if (selection.equals("5")){ // View list of approved appointments by store
+                        int incr1 = 1;
+                        for (Store store : currentUser.getStores()){
+                            System.out.println("This is store #" + incr1 + ": " + store.getName());
+                            for (Calendar calendar : store.getCalendars()){
+                                System.out.println(calendar.showCalendar() + "\n");
+                            }
+                        }
+                    }
+                    else if (selection.equals("6")){ // View an information dashboard by store
+                        menu.listStatisticsSeller(currentUser);
+                    }
+                    else if (selection.equals("7")){ // Move a customers appointment to a different slot in the same store
+                        currentUser.reschedule(customers, sellers);
+                    }
+
+                    else if (selection.equals("8")){ // Edit the account
+
+                        System.out.println("Enter your old username: ");
+                        String oldUsername = scanner.nextLine();
+                        System.out.println("Enter your new username: ");
+                        String newUsername = scanner.nextLine();
+                        System.out.println("Enter your new password: ");
+                        String newPassword = scanner.nextLine();
+
+                        if (menu.editAccount(oldUsername, newUsername, newPassword)) {
+                            System.out.println("Account edited successfully!");
+                        } else {
+                            System.out.println("Failed to edit account");
+                        }
+
+                    }
+
+                    else if (selection.equals("9")){ // Delete the account
+                        System.out.println("Enter your username: ");
+                        String username = scanner.nextLine();
+                        if (menu.deleteAccount(username)) {
+                            System.out.println("Account deleted successfully");
+                        } else {
+                            System.out.println("Failed to delete account");
+                        }
+                        menu.writeFiles();
+                        break;
+                    }
+
+                    else if (selection.equals("10")){ // Exit the menu
+                        contSellerMenu = false;
+                        exit = false;
+                    }
+
+                    else{
+                        System.out.println(INVALID_MSG);
+                        continue;
+                    }
+                }
+
+            }
+            System.out.println(THANKS_MSG);
+        }
+        scanner.close();
+    }
+}
