@@ -877,8 +877,14 @@ public class Menu extends Thread {
         }
             scanner.close();
         } // End of run method
-    
+
     public static void main(String[] args){
+
+
+        Customer cust1 = new Customer("username1", "password", "cust1");
+        Customer cust2 = new Customer("username2", "password", "cust2");;
+        Seller sel1 = new Seller("username3", "password", "sel1");;
+        Seller sel2 = new Seller("username4", "password", "sel2");;
 
 
 
