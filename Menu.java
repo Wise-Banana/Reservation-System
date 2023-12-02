@@ -54,8 +54,11 @@ public class Menu extends Thread {
     // Write files for sellers and customers
     public synchronized void writeFiles() {
         try {
+            BufferedWriter bwUser = new BufferedWriter(new FileWriter("User.csv"));
             // appointmentTitle,maxAttendees,date,startTime,endTime
+            bwUser.write("Username,Password,Role");
             for (Customer customer : customers) {
+                bwUser.write(customer.getUsername() + "," + customer.getPassword() + "," + "Customer");
                 BufferedWriter bw = new BufferedWriter(new FileWriter(customer.getName() + "-customer.csv"));
                 bw.write("Approved Appointments");
                 for (Appointment appt : customer.getApprovedAppointments()) {
@@ -72,6 +75,7 @@ public class Menu extends Thread {
             }
             // store,calendar,description,appointmentTitle,maxAttendees,date,startTime,endTime,approved
             for (Seller seller : sellers) {
+                bwUser.write(seller.getUsername() + "," + seller.getPassword() + "," + "Seller");
                 BufferedWriter bw = new BufferedWriter(new FileWriter(seller.getName() + "-seller.csv"));
                 for (Store store : seller.getStores()) {
                     for (Cal cal : store.getCalendars()) {
