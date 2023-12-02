@@ -14,6 +14,7 @@ import java.util.Scanner;
  */
 
 public class Customer {
+    private String role = "Customer";
     private String name;
     private String username;
     private String password;
@@ -24,6 +25,42 @@ public class Customer {
         this.username = username;
         this.password = password;
         this.name = name;
+    }
+
+    public String getRole(){
+        return role;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public ArrayList<Appointment> getUnApprovedAppointments() {
+        return unApprovedAppointments;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void addAppointment(Appointment appointment){
+        approvedAppointments.add(appointment);
+    }
+
+    public void addUnapprovedAppointment(Appointment appointment){
+        unApprovedAppointments.add(appointment);
     }
 
     // Make the appointments
