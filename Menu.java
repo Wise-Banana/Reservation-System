@@ -38,7 +38,6 @@ public class Menu {
     private static final String CUSTOMER_MSG = "Welcome to the Customer System!";
     private static final String EXIT_MSG = "Do you want to log out now? (Y/N)";
 
-    private static ArrayList<User> users = new ArrayList<>();
     private static ArrayList<Customer> customers = new ArrayList<>();
     private static ArrayList<Seller> sellers = new ArrayList<>();
     private Customer customer;

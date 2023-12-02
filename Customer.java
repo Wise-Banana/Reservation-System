@@ -26,6 +26,34 @@ public class Customer {
         this.name = name;
     }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void addAppointment(Appointment appointment){
+        approvedAppointments.add(appointment);
+    }
+
+    public void addUnapprovedAppointment(Appointment appointment){
+        unApprovedAppointments.add(appointment);
+    }
+
     // Make the appointments
     public void makeAppointment(ArrayList<Seller> sellers) {
         Scanner scanner = new Scanner(System.in);
