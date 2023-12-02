@@ -14,7 +14,7 @@ public class runTestCases {
         // Runs the program with the input values
         // Replace MenuClass with the name of the class with the main method
         receiveInput(input);
-        MenuClass.main(new String[0]);
+        Menu.main(new String[0]);
 
         // Retrieves the output from the program
         String stuOut = getOutput();

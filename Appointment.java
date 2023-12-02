@@ -22,6 +22,7 @@ public class Appointment {
     private ArrayList<Customer> approvedBookings;
     private String lastModified;
 
+
     // Initialize the appointment details
     public Appointment(String appointmentTitle, String maxAttendees, String date, String startTime, String endTime) {
         this.appointmentTitle = appointmentTitle;
@@ -35,14 +36,15 @@ public class Appointment {
 
     }
 
-    public String showDetails() {
-        return "Appointment Title: " + appointmentTitle + "\n" +
-                "Max Attendees: " + maxAttendees + "\n" +
-                "Approved Bookings: " + approvedBookings.size() + "\n" +
-                "Date: " + date + "\n" +
-                "Start Time: " + startTime + "\n" +
-                "End Time: " + endTime + "\n" +
-                "Last Modified: " + lastModified + "\n";
+    public synchronized String showDetails() {
+            return "Appointment Title: " + appointmentTitle + "\n" +
+                    "Max Attendees: " + maxAttendees + "\n" +
+                    "Approved Bookings: " + approvedBookings.size() + "\n" +
+                    "Date: " + date + "\n" +
+                    "Start Time: " + startTime + "\n" +
+                    "End Time: " + endTime + "\n" +
+                    "Last Modified: " + lastModified + "\n";
+
     }
 
     // Check the time availability
