@@ -1,1 +1,4 @@
-Username,Password,RoleMonish,123,CustomerTest-Customer,123,CustomerSeller1,123,Seller
+Username,Password,Role
+Monish,123,Customer
+Test-Customer,123,Customer
+Seller1,123,Seller
