@@ -224,9 +224,11 @@ public class Menu extends Thread {
         if (role == "Customer") {
             Customer user = new Customer(username, password, role);
             customers.add(user);
+            customer = user;
         } else if (role == "Seller") {
             Seller user = new Seller(username, password, role);
             sellers.add(user);
+            seller = user;
         }
 
         writeFiles();
@@ -237,9 +239,22 @@ public class Menu extends Thread {
     // Check if users are logged in
     public boolean logIn(String username, String password) {
 
-        for (User user : users) {
+        for (Seller user : sellers) {
             if (user.getUsername().equals(username)) {
                 if (user.getPassword().equals(password)) {
+                    seller = user;
+                    System.out.println(SUCCESS_MSG);
+                    return true;
+                } else {
+                    System.out.println(WRONG_MSG);
+                    return false;
+                }
+            }
+        }
+        for (Customer user : customers) {
+            if (user.getUsername().equals(username)) {
+                if (user.getPassword().equals(password)) {
+                    customer = user;
                     System.out.println(SUCCESS_MSG);
                     return true;
                 } else {
@@ -309,28 +324,28 @@ public class Menu extends Thread {
             return false;
         }
 
-        Seller removedUser = null;
+        Seller removedSeller = null;
         for (Seller user : sellers) {
             if (user.getUsername().equals(removedUsername)) {
-                removedUser = user;
+                removedSeller = user;
                 break;
             }
         }
-        if (removedUser != null) {
-            sellers.remove(removedUser);
+        if (removedSeller != null) {
+            sellers.remove(removedSeller);
             writeFiles();
             return true;
         }
 
-        Customer removedUser = null;
+        Customer removedCustomer = null;
         for (Customer user : customers) {
             if (user.getUsername().equals(removedUsername)) {
-                removedUser = user;
+                removedCustomer = user;
                 break;
             }
         }
-        if (removedUser != null) {
-            customers.remove(removedUser);
+        if (removedCustomer != null) {
+            customers.remove(removedCustomer);
             writeFiles();
             return true;
         }
@@ -641,8 +656,7 @@ public class Menu extends Thread {
                         if (menu.addUser(username, password, role)) {
                             System.out.println("Added user!");
                             //store the user information
-                            menu.storeUserInfo(users);
-                            menu.initiateUser(username, password, role);
+                            menu.writeFiles();
                         } else {
                             System.out.println("Account creation failed!");
                             continue;
@@ -919,10 +933,6 @@ public class Menu extends Thread {
         } // End of run method
     
     public static void main(String[] args){
-
-
-
-
 
     } // End of main method
 } // End of class
