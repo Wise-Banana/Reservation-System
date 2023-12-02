@@ -123,7 +123,7 @@ public class Menu extends Thread {
                     customers.add(newCustomer);
                     br2.close();
 
-                } else if (splitList[2] == "Seller") {
+                } else if (splitList[2].equals("Seller")) {
                     Seller newSeller = new Seller(splitList[0], splitList[1], splitList[2]);
                     BufferedReader br2 = new BufferedReader(new FileReader(splitList[0] + "-seller.csv"));
                     String line2 = br2.readLine();
@@ -616,11 +616,12 @@ public class Menu extends Thread {
         String role = "";
         menu.readFiles();
 
+        System.out.println("Printing users");
         for (Customer customer : customers) {
-            System.out.print(customer.getName());
+            System.out.print(customer.getUsername() + customer.getPassword());
         }
         for (Seller seller : sellers) {
-            System.out.print(seller.getName());
+            System.out.print(seller.getUsername() + seller.getPassword());
         }
         System.out.println();
 
