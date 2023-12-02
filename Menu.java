@@ -88,6 +88,7 @@ public class Menu extends Thread {
                 bw.flush();
                 bw.close();
             }
+            bwUser.close();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -98,7 +99,7 @@ public class Menu extends Thread {
         String line = "";
         try {
             BufferedReader br = new BufferedReader(new FileReader(USER_FILE));
-            //line = br.readLine();
+            line = br.readLine();
             while ((line = br.readLine()) != null) {
                 String[] splitList = line.split(",");
                 if (splitList[2].equals("Customer")) {
