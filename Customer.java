@@ -14,6 +14,7 @@ import java.util.Scanner;
  */
 
 public class Customer {
+    private String role = "Customer";
     private String name;
     private String username;
     private String password;
@@ -26,12 +27,20 @@ public class Customer {
         this.name = name;
     }
 
+    public String getRole(){
+        return role;
+    }
+
     public String getUsername() {
         return username;
     }
 
     public String getPassword() {
         return password;
+    }
+
+    public ArrayList<Appointment> getUnApprovedAppointments() {
+        return unApprovedAppointments;
     }
 
     public void setName(String name) {

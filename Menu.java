@@ -159,8 +159,9 @@ public class Menu extends Thread {
         }
     }
 
+    /* write files method does this
     // Store users' information
-    public synchronized void storeUserInfo(ArrayList<User> users) {
+    public synchronized void storeUserInfo() {
         try {
             BufferedWriter bw = new BufferedWriter(new FileWriter(USER_FILE));
             for (Customer customer : customers) {
@@ -177,7 +178,10 @@ public class Menu extends Thread {
         }
 
     }
+    */
 
+    // I think read files does the same thing but all together
+    /*
     // Read user information
     public synchronized void readUserInfo() {
         try {
@@ -194,6 +198,8 @@ public class Menu extends Thread {
             System.out.println("Cannot from User.csv");
         }
     }
+    */
+
 
     // Add user information
     public synchronized boolean addUser(String username, String password, String role) {
@@ -201,8 +207,15 @@ public class Menu extends Thread {
             return false;
         }
 
-        for (User user : users) {
-            if (user.getUsername().equals(username)) {
+        for (Customer customer : customers){
+            if (customer.getUsername().equals(username)){
+                System.out.println(EXIST_MSG);
+                return false;
+            }
+        }
+
+        for (Seller seller : sellers){
+            if (seller.getUsername().equals(username)){
                 System.out.println(EXIST_MSG);
                 return false;
             }
@@ -211,14 +224,12 @@ public class Menu extends Thread {
         if (role == "Customer") {
             Customer user = new Customer(username, password, role);
             customers.add(user);
-            users.add(user);
         } else if (role == "Seller") {
             Seller user = new Seller(username, password, role);
             sellers.add(user);
-            sellers.add(user);
         }
 
-        storeUserInfo(users);
+        writeFiles();
         return true;
 
     }
@@ -265,7 +276,7 @@ public class Menu extends Thread {
     // Edit the account if needed
     public boolean editAccount(String oldUsername, String newUsername, String newPassword) {
 
-        for (User user : users) {
+        for (Customer user : customers) {
             if (user.getUsername().equals(oldUsername)) {
                 if (newUsername != null && !newUsername.trim().isEmpty() && !newUsername.contains(" ") && !usernameExists(newUsername)) {
                     user.setUsername(newUsername);
@@ -273,7 +284,19 @@ public class Menu extends Thread {
                 if (newPassword != null && !newPassword.trim().isEmpty() && !newPassword.contains(" ")) {
                     user.setPassword(newPassword);
                 }
-                storeUserInfo(users);
+                writeFiles();
+                return true;
+            }
+        }
+        for (Seller user : sellers) {
+            if (user.getUsername().equals(oldUsername)) {
+                if (newUsername != null && !newUsername.trim().isEmpty() && !newUsername.contains(" ") && !usernameExists(newUsername)) {
+                    user.setUsername(newUsername);
+                }
+                if (newPassword != null && !newPassword.trim().isEmpty() && !newPassword.contains(" ")) {
+                    user.setPassword(newPassword);
+                }
+                writeFiles();
                 return true;
             }
         }
@@ -286,16 +309,29 @@ public class Menu extends Thread {
             return false;
         }
 
-        User removedUser = null;
-        for (User user : users) {
+        Seller removedUser = null;
+        for (Seller user : sellers) {
             if (user.getUsername().equals(removedUsername)) {
                 removedUser = user;
                 break;
             }
         }
         if (removedUser != null) {
-            users.remove(removedUser);
-            storeUserInfo(users);
+            sellers.remove(removedUser);
+            writeFiles();
+            return true;
+        }
+
+        Customer removedUser = null;
+        for (Customer user : customers) {
+            if (user.getUsername().equals(removedUsername)) {
+                removedUser = user;
+                break;
+            }
+        }
+        if (removedUser != null) {
+            customers.remove(removedUser);
+            writeFiles();
             return true;
         }
         return false;
@@ -303,7 +339,12 @@ public class Menu extends Thread {
 
     // Check the username
     private synchronized boolean usernameExists(String username) {
-        for (User user : users) {
+        for (Customer user : customers) {
+            if (user.getUsername().equals(username)) {
+                return true;
+            }
+        }
+        for (Seller user : sellers) {
             if (user.getUsername().equals(username)) {
                 return true;
             }
@@ -547,7 +588,7 @@ public class Menu extends Thread {
         boolean exit = true;
         Scanner scanner = new Scanner(System.in);
         Menu menu = new Menu();
-        menu.readUserInfo();
+        //menu.readUserInfo(); //menu.readFiles() does the same thing
         String role = "";
         menu.readFiles();
 
