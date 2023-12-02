@@ -47,6 +47,12 @@ public class Menu extends Thread {
     private Customer customer;
     private Seller seller;
 
+    public Menu () {
+
+
+
+    }
+
     // Write files for sellers and customers
     public synchronized void writeFiles() {
         try {
@@ -933,6 +939,23 @@ public class Menu extends Thread {
         } // End of run method
     
     public static void main(String[] args){
+        /**            try {
 
-    } // End of main method
+                Menu[] menus = {};
+
+                for (int i = 0; i < customers.length; i++) {
+                    customers[i].start();
+                    sellers[i].start();
+                }
+                for (int i = 0; i < mapNavigators.length; i++) {
+                    customers[i].join();
+                    sellers[i].join();
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                return;
+            }
+*/
+        } // End of main method
+
 } // End of class
