@@ -9,7 +9,7 @@ import java.io.IOException;
 
 /**
  * A class for the menu selection
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
@@ -47,7 +47,7 @@ public class Menu extends Thread {
     private Customer customer;
     private Seller seller;
 
-    public Menu () {
+    public Menu() {
         System.out.println("This does nothing");
     }
 
@@ -215,15 +215,15 @@ public class Menu extends Thread {
             return false;
         }
 
-        for (Customer customer : customers){
-            if (customer.getUsername().equals(username)){
+        for (Customer customer : customers) {
+            if (customer.getUsername().equals(username)) {
                 System.out.println(EXIST_MSG);
                 return false;
             }
         }
 
-        for (Seller seller : sellers){
-            if (seller.getUsername().equals(username)){
+        for (Seller seller : sellers) {
+            if (seller.getUsername().equals(username)) {
                 System.out.println(EXIST_MSG);
                 return false;
             }
@@ -671,6 +671,7 @@ public class Menu extends Thread {
                         }
                     } else if (createAccount.equalsIgnoreCase("N")) {
                         System.out.println(THANKS_MSG);
+                        break;
                     } else {
                         System.out.println(INVALID_MSG);
                         continue;
@@ -937,25 +938,25 @@ public class Menu extends Thread {
                 System.out.println(THANKS_MSG);
             }
         }
-            scanner.close();
-        } // End of run method
-    
-    public static void main(String[] args){
+        scanner.close();
+    } // End of run method
+
+    public static void main(String[] args) {
         try {
 
-                Menu[] menus = {new Menu()};
+            Menu[] menus = {new Menu()};
 
-                for (int i = 0; i < menus.length; i++) {
-                    menus[i].start();
-                }
-                for (int i = 0; i < menus.length; i++) {
-                    menus[i].join();
-                }
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                return;
+            for (int i = 0; i < menus.length; i++) {
+                menus[i].start();
             }
+            for (int i = 0; i < menus.length; i++) {
+                menus[i].join();
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return;
+        }
 
-        } // End of main method
+    } // End of main method
 
 } // End of class
