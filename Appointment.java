@@ -18,8 +18,8 @@ public class Appointment {
     private String date; // MM-DD-YYYY (10-12-23)
     private String startTime; // HH:MM (03:00)
     private String endTime; // HH:MM (04:00)
-    private ArrayList<Customer> unapprovedBookings;
-    private ArrayList<Customer> approvedBookings;
+    private ArrayList<Customer> unapprovedBookings = new ArrayList<>();
+    private ArrayList<Customer> approvedBookings = new ArrayList<>();
     private String lastModified;
 
 

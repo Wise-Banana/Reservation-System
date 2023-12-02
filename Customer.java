@@ -18,8 +18,8 @@ public class Customer {
     private String name;
     private String username;
     private String password;
-    private ArrayList<Appointment> unApprovedAppointments;
-    private ArrayList<Appointment> approvedAppointments;
+    private ArrayList<Appointment> unApprovedAppointments = new ArrayList<>();
+    private ArrayList<Appointment> approvedAppointments = new ArrayList<>();
 
     public Customer(String username, String password, String name) {
         this.username = username;
