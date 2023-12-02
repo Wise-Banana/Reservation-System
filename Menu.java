@@ -48,9 +48,7 @@ public class Menu extends Thread {
     private Seller seller;
 
     public Menu () {
-
-
-
+        System.out.println("This does nothing");
     }
 
     // Write files for sellers and customers
@@ -939,23 +937,21 @@ public class Menu extends Thread {
         } // End of run method
     
     public static void main(String[] args){
-        /**            try {
+        try {
 
-                Menu[] menus = {};
+                Menu[] menus = {new Menu()};
 
-                for (int i = 0; i < customers.length; i++) {
-                    customers[i].start();
-                    sellers[i].start();
+                for (int i = 0; i < menus.length; i++) {
+                    menus[i].start();
                 }
-                for (int i = 0; i < mapNavigators.length; i++) {
-                    customers[i].join();
-                    sellers[i].join();
+                for (int i = 0; i < menus.length; i++) {
+                    menus[i].join();
                 }
             } catch (Exception ex) {
                 ex.printStackTrace();
                 return;
             }
-*/
+
         } // End of main method
 
 } // End of class
