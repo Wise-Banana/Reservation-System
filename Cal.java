@@ -49,7 +49,7 @@ public class Cal {
         return lastModified;
     }
 
-    public void addAppointment(Appointment appointment) {
+    public synchronized void addAppointment(Appointment appointment) {
         appointments.add(appointment);
         lastModified = LocalDateTime.now();
     }
@@ -59,12 +59,13 @@ public class Cal {
         return appointments;
     }
 
-    public String showCalendar() {
-        StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " + this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n");
-        for (Appointment appointment : this.appointments) {
-            details.append(appointment.showDetails());
-        }
-        return details.toString();
+    public synchronized String showCalendar() {
+            StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " + this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n");
+            for (Appointment appointment : this.appointments) {
+                details.append(appointment.showDetails());
+            }
+            return details.toString();
+
     }
 
     public void removeApprovedAppointment(Appointment appointment){

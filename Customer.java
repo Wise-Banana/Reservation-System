@@ -27,7 +27,7 @@ public class Customer {
     }
 
     // Make the appointments
-    public void makeAppointment(ArrayList<Seller> sellers) {
+    public synchronized void makeAppointment(ArrayList<Seller> sellers) {
         Scanner scanner = new Scanner(System.in);
 
         // Prints out the sellers and the stores
@@ -108,7 +108,7 @@ public class Customer {
     }
 
     // Reschedule the appointments
-    public void reschedule(ArrayList<Seller> sellers){
+    public synchronized void reschedule(ArrayList<Seller> sellers){
         // Add the sellers arraylist to the menu
         Scanner scanner = new Scanner(System.in);
         int incr1 = 1;
@@ -163,7 +163,7 @@ public class Customer {
     }
 
     // Export the data if wanted
-    public void exportToCSV(String fileName) {
+    public synchronized void exportToCSV(String fileName) {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(fileName))) {
             bw.write("Title,Description");
             for (Appointment appointment : approvedAppointments) {
@@ -177,7 +177,7 @@ public class Customer {
         }
     }
 
-    public void displayApprovedAppointments(){
+    public synchronized void displayApprovedAppointments(){
         int incr = 1;
         for (Appointment apptdets : approvedAppointments) {
             System.out.println("Appointment " + incr);

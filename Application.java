@@ -31,6 +31,7 @@ public class Application {
     }
 
 
+
     public void createSeller(String name, String username, String password) {
         Seller seller = new Seller(username, password, name);
         sellers.add(seller);

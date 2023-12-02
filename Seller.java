@@ -45,7 +45,7 @@ public class Seller {
     }
 
     // Reschedule for sellers
-    public void reschedule(ArrayList<Customer> customers, ArrayList<Seller> sellers){
+    public synchronized void reschedule(ArrayList<Customer> customers, ArrayList<Seller> sellers){
         Scanner scanner = new Scanner(System.in);
         int incr1 = 1;
         int incr2 = 1;
@@ -103,7 +103,7 @@ public class Seller {
     }
 
     // Import the file if needed
-    public void importFile(String filePath) {
+    public synchronized void importFile(String filePath) {
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
             String title = br.readLine();
@@ -173,7 +173,7 @@ public class Seller {
     }
     */
 
-    public void viewApprovedAppointmentsByStore() {
+    public synchronized void viewApprovedAppointmentsByStore() {
         for (Store store : stores) {
             System.out.println("Store: " + store.getName());
             for (Cal calendar : store.getCalendars()) {
@@ -234,7 +234,7 @@ public class Seller {
         }
     }
     
-    public Cal[] getCalendars() {
+    public synchronized Cal[] getCalendars() {
         ArrayList<Cal> calList = new ArrayList<>();
         for (Store store : stores) {
             ArrayList<Cal> temp = store.getCalendars();

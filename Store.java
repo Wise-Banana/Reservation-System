@@ -53,7 +53,7 @@ public class Store {
     }
 
     //Display the appointments
-    public void displayAppointments(){
+    public synchronized void displayAppointments(){
         int incr1 = 1;
         for (Cal calendar : this.calendars){
             System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());

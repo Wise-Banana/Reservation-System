@@ -18,6 +18,9 @@ import java.io.IOException;
  */
 
 public class Menu {
+
+    private static Object checker = new Object();
+
     // Static Strings
 
     private static final String USER_FILE = "User.csv";
@@ -45,7 +48,7 @@ public class Menu {
     private Seller seller;
 
      // Write files for sellers and customers
-    public void writeFiles(){
+    public synchronized void writeFiles(){
         try{
             // appointmentTitle,maxAttendees,date,startTime,endTime
             for (Customer customer: customers){
@@ -83,7 +86,7 @@ public class Menu {
     }
 
     // Read files for sellers and customers
-    public void readFiles() {
+    public synchronized void readFiles() {
         String line = "";
         try {
             BufferedReader br = new BufferedReader(new FileReader(USER_FILE));
@@ -157,7 +160,7 @@ public class Menu {
     }
 
     // Store users' information
-    public void storeUserInfo(ArrayList<User> users) {
+    public synchronized void storeUserInfo(ArrayList<User> users) {
         try {
             BufferedWriter bw = new BufferedWriter(new FileWriter(USER_FILE));
             for (Customer customer : customers){
@@ -176,7 +179,7 @@ public class Menu {
     }
 
     // Read user information
-    public void readUserInfo() {
+    public synchronized void readUserInfo() {
         try {
             BufferedReader br = new BufferedReader(new FileReader(USER_FILE));
             String line;
@@ -193,7 +196,7 @@ public class Menu {
     }
     
     // Add user information
-    public boolean addUser(String username, String password, String role) {
+    public synchronized boolean addUser(String username, String password, String role) {
         if (username == null || password == null || role == null) {
             return false;
         }
@@ -301,7 +304,7 @@ public class Menu {
     }
 
     // Check the username
-    private boolean usernameExists(String username) {
+    private synchronized boolean usernameExists(String username) {
         for (User user : users) {
             if (user.getUsername().equals(username)) {
                 return true;
@@ -319,7 +322,7 @@ public class Menu {
     }
 
     // List the seller statistics
-    public void listStatisticsSeller(Seller seller) {
+    public synchronized void listStatisticsSeller(Seller seller) {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Do you want to sort the dashboard: (Y/N) ");
         String sort = scanner.nextLine();
@@ -501,7 +504,7 @@ public class Menu {
         } */
 
     // List the customer statistics
-    public void listStatisticsCustomer(Customer customer) {
+    public synchronized void listStatisticsCustomer(Customer customer) {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Do you want to sort the dashboard: (Y/N) ");
         String sort = scanner.nextLine();
@@ -905,5 +908,5 @@ public class Menu {
             System.out.println(THANKS_MSG);
         }
         scanner.close();
-    }
-}
+    } // End of main method
+} // End of class
