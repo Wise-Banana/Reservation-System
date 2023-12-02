@@ -19,7 +19,6 @@ public class Cal {
 
     private ArrayList<Appointment> appointments;
 
-
     private LocalDateTime lastModified;
 
     //Initialize the calendar
@@ -71,5 +70,8 @@ public class Cal {
     public void removeApprovedAppointment(Appointment appointment){
         appointments.remove(appointment);
     }
+
+    //write a hello world method
+    
 
 }

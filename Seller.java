@@ -148,6 +148,7 @@ public class Seller {
         }
     }
 
+    /* 
     // Confirm the appointment
     public void confirmAppointment(Appointment appointment) {
         Scanner s = new Scanner(System.in);
@@ -170,16 +171,14 @@ public class Seller {
         }
         s.close();
     }
-
+    */
 
     public void viewApprovedAppointmentsByStore() {
         for (Store store : stores) {
             System.out.println("Store: " + store.getName());
             for (Cal calendar : store.getCalendars()) {
                 for (Appointment appointment : calendar.getAppointments()) {
-                    if (approvedAppointments.contains(appointment)) {
-                        System.out.println(appointment.showDetails());
-                    }
+                    System.out.println(appointment.showDetails());
                 }
             }
         }
