@@ -210,8 +210,8 @@ public class Menu extends Thread {
 
 
     // Add user information
-    public synchronized boolean addUser(String username, String password, String role) {
-        if (username == null || password == null || role == null) {
+    public synchronized boolean addUser(String username, String password, String role, String name) {
+        if (username == null || password == null || role == null || name == null) {
             return false;
         }
 
@@ -229,12 +229,12 @@ public class Menu extends Thread {
             }
         }
 
-        if (role == "Customer") {
-            Customer user = new Customer(username, password, role);
+        if (role.equalsIgnoreCase("Customer")) {
+            Customer user = new Customer(username, password, name);
             customers.add(user);
             customer = user;
-        } else if (role == "Seller") {
-            Seller user = new Seller(username, password, role);
+        } else if (role.equalsIgnoreCase("Seller")) {
+            Seller user = new Seller(username, password, name);
             sellers.add(user);
             seller = user;
         }
@@ -661,7 +661,7 @@ public class Menu extends Thread {
                         System.out.println(PASSWORD_MSG);
                         String password = scanner.nextLine();
 
-                        if (menu.addUser(username, password, role)) {
+                        if (menu.addUser(username, password, role, username)) {
                             System.out.println("Added user!");
                             //store the user information
                             menu.writeFiles();
