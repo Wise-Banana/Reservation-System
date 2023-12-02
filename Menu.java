@@ -17,7 +17,7 @@ import java.io.IOException;
  * @version Nov 13, 2023
  */
 
-public class Menu {
+public class Menu extends Thread{
 
     private static Object checker = new Object();
 
