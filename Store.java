@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.util.ArrayList;
 
 /**
@@ -54,16 +55,35 @@ public class Store {
 
     //Display the appointments
     public synchronized void displayAppointments(){
+        ArrayList<String> cals = new ArrayList<String>();
+        ArrayList<ArrayList<String>> listOfApps = new ArrayList<>();
+
         int incr1 = 1;
         for (Cal calendar : this.calendars){
-            System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());
+            cals.add(incr1 + ": " + calendar.getTitle());
+
             int incr2 = 1;
+            ArrayList<String> temp = new ArrayList<String>();
+
             for (Appointment apptdets : calendar.getAppointments()){
-                System.out.println("This is appointment #" + incr2 + ": " + apptdets.getAppointmentTitle());
-                System.out.println(apptdets.showDetails());
+                temp.add(incr2 + ": " + apptdets.getAppointmentTitle() + "\n" + apptdets.showDetails());
                 incr2 += 1;
             }
             incr1 += 1;
         }
+
+        String[] calsArray = cals.toArray(new String[0]);
+
+        String chosenCal = (String) JOptionPane.showInputDialog(null,
+                "Select the calendar you want", "Calendars",
+                JOptionPane.PLAIN_MESSAGE, null, calsArray, null);
+
+        int indexOfCal = cals.indexOf(chosenCal);
+        ArrayList<String> chosenApp = listOfApps.get(indexOfCal);
+
+        JOptionPane.showMessageDialog(null, chosenApp, "Appointment Details",
+                JOptionPane.INFORMATION_MESSAGE);
+
+
     }
 }

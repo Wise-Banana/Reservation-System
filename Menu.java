@@ -50,7 +50,7 @@ public class Menu extends Thread {
     private Seller seller;
 
     public Menu() {
-        System.out.println("This does nothing");
+        System.out.println("Starting the system");
     }
 
     // Write files for sellers and customers
@@ -615,6 +615,7 @@ public class Menu extends Thread {
     public void run() {
 
         boolean exit = true;
+        boolean wantAccount = true;
         Scanner scanner = new Scanner(System.in);
         Menu menu = new Menu();
         //menu.readUserInfo(); //menu.readFiles() does the same thing
@@ -684,6 +685,7 @@ public class Menu extends Thread {
                         JOptionPane.showMessageDialog(null, THANKS_MSG, "Thanks",
                                 JOptionPane.INFORMATION_MESSAGE);
                         exit = false;
+                        wantAccount = false;
                         break;
                     } else {
                         JOptionPane.showMessageDialog(null, INVALID_MSG, "Error",
@@ -697,7 +699,7 @@ public class Menu extends Thread {
                 }
             }
 
-            if (!exit) {
+            if (wantAccount) {
                 exit = true;
                 while (exit) {
                     if (role.equalsIgnoreCase("Customer")) {
