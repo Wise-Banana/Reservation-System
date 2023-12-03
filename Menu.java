@@ -110,26 +110,18 @@ public class Menu extends Thread {
                     BufferedReader br2 = new BufferedReader(new FileReader(splitList[0] + "-customer.csv"));
                     String line2 = br2.readLine();
                     line2 = br2.readLine();
-                    if (line2 != null) {
-                        while (!(line2.equals("Unapproved Appointments"))) {
-                            String[] splitList2 = line2.split(",");
-                            Appointment newAppointment = new Appointment(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
-                            newCustomer.addAppointment(newAppointment);
-                            line2 = br2.readLine();
-                        }
-                    } else {
-                        break;
+                    while (!(line2.equals("Unapproved Appointments")) && (line2 != null)) {
+                        String[] splitList2 = line2.split(",");
+                        Appointment newAppointment = new Appointment(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
+                        newCustomer.addAppointment(newAppointment);
+                        line2 = br2.readLine();
                     }
                     line2 = br2.readLine();
-                    if (line2 != null) {
-                        while (line2 != null) {
-                            String[] splitList2 = line2.split(",");
-                            Appointment newAppointment = new Appointment(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
-                            newCustomer.addUnapprovedAppointment(newAppointment);
-                            line2 = br2.readLine();
-                        }
-                    } else {
-                        break;
+                    while (line2 != null) {
+                        String[] splitList2 = line2.split(",");
+                        Appointment newAppointment = new Appointment(splitList2[0], splitList2[1], splitList2[2], splitList2[3], splitList2[4]);
+                        newCustomer.addUnapprovedAppointment(newAppointment);
+                        line2 = br2.readLine();
                     }
                     customers.add(newCustomer);
                     br2.close();
@@ -656,8 +648,8 @@ public class Menu extends Thread {
 
                     // create account
                     if (menu.logIn(username, password)) {
-                        menu.initiateUser(username, password, role);
 
+                        menu.initiateUser(username, password, role);
                     } else {
                         System.out.println("Account log in failed");
                         continue;
