@@ -48,7 +48,7 @@ public class Menu extends Thread {
     private Seller seller;
 
     public Menu() {
-        System.out.println("This does nothing");
+        System.out.println("Starting the system");
     }
 
     // Write files for sellers and customers
