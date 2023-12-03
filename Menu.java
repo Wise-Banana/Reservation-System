@@ -622,7 +622,6 @@ public class Menu extends Thread {
 
     public void run() {
 
-        boolean exit1 = true;
         boolean exit = true;
         Scanner scanner = new Scanner(System.in);
         Menu menu = new Menu();
@@ -643,7 +642,7 @@ public class Menu extends Thread {
 
         synchronized (checker) {
 
-            while (exit1) {
+            while (exit) {
                 System.out.println(ROLE_MSG);
                 role = scanner.nextLine();
 
