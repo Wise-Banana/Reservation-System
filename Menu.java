@@ -613,6 +613,7 @@ public class Menu extends Thread {
     public void run() {
 
         boolean exit = true;
+        boolean wantAccount = true;
         Scanner scanner = new Scanner(System.in);
         Menu menu = new Menu();
         //menu.readUserInfo(); //menu.readFiles() does the same thing
@@ -677,6 +678,7 @@ public class Menu extends Thread {
                     } else if (createAccount.equalsIgnoreCase("N")) {
                         System.out.println(THANKS_MSG);
                         exit = false;
+                        wantAccount = false;
                         break;
                     } else {
                         System.out.println(INVALID_MSG);
@@ -688,7 +690,7 @@ public class Menu extends Thread {
                 }
             }
 
-            if (!exit) {
+            if (wantAccount) {
                 exit = true;
                 while (exit) {
                     if (role.equalsIgnoreCase("Customer")) {
