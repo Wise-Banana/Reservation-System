@@ -117,8 +117,7 @@ public class Menu extends Thread {
                             newCustomer.addAppointment(newAppointment);
                             line2 = br2.readLine();
                         }
-                    }
-                    else{
+                    } else {
                         break;
                     }
                     line2 = br2.readLine();
@@ -129,8 +128,7 @@ public class Menu extends Thread {
                             newCustomer.addUnapprovedAppointment(newAppointment);
                             line2 = br2.readLine();
                         }
-                    }
-                    else{
+                    } else {
                         break;
                     }
                     customers.add(newCustomer);
@@ -658,8 +656,8 @@ public class Menu extends Thread {
 
                     // create account
                     if (menu.logIn(username, password)) {
-
                         menu.initiateUser(username, password, role);
+
                     } else {
                         System.out.println("Account log in failed");
                         continue;
