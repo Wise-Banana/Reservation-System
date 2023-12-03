@@ -81,7 +81,7 @@ public class Store {
         int indexOfCal = cals.indexOf(chosenCal);
         ArrayList<String> chosenApp = listOfApps.get(indexOfCal);
 
-        JOptionPane.showMessageDialog(null, chosenApp, "Search Result",
+        JOptionPane.showMessageDialog(null, chosenApp, "Appointment Details",
                 JOptionPane.INFORMATION_MESSAGE);
 
 
