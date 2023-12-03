@@ -612,6 +612,7 @@ public class Menu extends Thread {
 
     public void run() {
 
+        boolean exit1 = true;
         boolean exit = true;
         Scanner scanner = new Scanner(System.in);
         Menu menu = new Menu();
@@ -632,7 +633,7 @@ public class Menu extends Thread {
 
         synchronized (checker) {
 
-            while (exit) {
+            while (exit1) {
                 System.out.println(ROLE_MSG);
                 role = scanner.nextLine();
 
@@ -676,6 +677,7 @@ public class Menu extends Thread {
                         }
                     } else if (createAccount.equalsIgnoreCase("N")) {
                         System.out.println(THANKS_MSG);
+                        exit = false;
                         break;
                     } else {
                         System.out.println(INVALID_MSG);
@@ -688,7 +690,6 @@ public class Menu extends Thread {
             }
 
 
-            exit = true;
             while (exit) {
                 if (role.equalsIgnoreCase("Customer")) {
                     Customer currentUser = menu.getCurrentCustomer();
