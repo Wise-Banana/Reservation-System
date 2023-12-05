@@ -1,8 +1,6 @@
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
+import java.io.*;
 import java.lang.reflect.Array;
+import java.net.ConnectException;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -20,7 +18,7 @@ import javax.swing.*;
  * @version Nov 13, 2023
  */
 
-public class Menu extends Thread implements Runnable{
+public class Menu extends Thread{
 
     // To make the main method synchronized
     private static Object checker = new Object();
@@ -1037,7 +1035,6 @@ public class Menu extends Thread implements Runnable{
         scanner.close();
     } // End of run method
 
-    public static void main(String[] args) {
         public static void main(String[] args) throws IOException, ClassNotFoundException {
             boolean online = true;
             boolean serverConnection = false;
@@ -1061,22 +1058,6 @@ public class Menu extends Thread implements Runnable{
                 }
             }
 
-
-            try {
-
-                Menu[] menus = {new Menu("Seller")};
-
-                for (int i = 0; i < menus.length; i++) {
-                    menus[i].start();
-                }
-                for (int i = 0; i < menus.length; i++) {
-                    menus[i].join();
-                }
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                return;
-            }
-        }
 
     } // End of main method
 
