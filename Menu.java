@@ -765,13 +765,13 @@ public class Menu extends Thread {
                                 calendar.showCalendar();
                             } else if (selection.equals("2 - Make an appointment request")) { // Make an appointment request
                                 currentUser.makeAppointment(sellers);
-                                menu.writeFiles();
                             } else if (selection.equals("3 - Cancel an appointment request")) { // Cancel an appointment request
                                 currentUser.displayApprovedAppointments();
                                 String appointmentNum = JOptionPane.showInputDialog(null, "Choose an " +
-                                                "appointment" + " to cancel: ","appointmentNum",
-                                        JOptionPane.QUESTION_MESSAGE);
-                                currentUser.cancelAppointment(currentUser.getApprovedAppointments().get(appointmentNum - 1), sellers);
+                                                "appointment" +
+                                                " to cancel: ",
+                                        "appointmentNum", JOptionPane.QUESTION_MESSAGE);
+                                currentUser.cancelAppointment(currentUser.getApprovedAppointments().get(Integer.parseInt(appointmentNum) - 1), sellers);
                                 JOptionPane.showMessageDialog(null, "Cancelled appointment!", "Success",
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
@@ -867,39 +867,10 @@ public class Menu extends Thread {
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
                             } else if (selection.equals("2 - Edit a calendar for a store")) { // Edit a calendar for a store
-                                System.out.println("These are your stores:");
-                                int incr1 = 1;
-                                for (Store store : currentUser.getStores()) {
-                                    System.out.println("This is store #" + incr1 + ": " + store.getName());
-                                    incr1 += 1;
-                                }
-                                System.out.println("Choose a store number:");
-                                int storeNum = scanner.nextInt();
-                                scanner.nextLine();
-                                Store store = currentUser.getStores().get(storeNum - 1);
-
-                                System.out.println("These are your calendars: ");
-                                incr1 = 1;
-                                for (Cal calendar : store.getCalendars()) {
-                                    System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());
-                                    incr1 += 1;
-                                }
-                                System.out.println("Choose a calendar number:");
-                                int calendarNum = scanner.nextInt();
-                                scanner.nextLine();
-                                Cal calendar = store.getCalendars().get(calendarNum - 1);
-
-                                System.out.println("What is the new calendar name: ");
-                                String name = scanner.nextLine();
-                                System.out.println("What is the new calendar description");
-                                String description = scanner.nextLine();
-                                currentUser.editCalendar(calendar, name, description);
-                                menu.writeFiles();
-
                                 ArrayList<String> options = new ArrayList<>();
-                                incr1 = 1;
-                                for (Store store : currentUser.getStores()) {
-                                    options.add("Store #" + incr1 + ": " + store.getName());
+                                int incr1 = 1;
+                                for (Store store1 : currentUser.getStores()) {
+                                    options.add("Store #" + incr1 + ": " + store1.getName());
                                 }
                                 String[] storeChoices = new String[options.size()];
                                 storeChoices = options.toArray(storeChoices);
@@ -911,17 +882,24 @@ public class Menu extends Thread {
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 ArrayList<String> options1 = new ArrayList<>();
-                                int incr1 = 0;
+                                incr1 = 0;
                                 for (Cal cal : store.getCalendars()) {
                                     options1.add("Calendar #" + incr1 + ": " + cal.getTitle());
                                     incr1++;
                                 }
+                                String[] calChoices = new String[options1.size()];
+                                calChoices = options1.toArray(calChoices);
+                                String calChoice = (String) JOptionPane.showInputDialog(null, "Choose the calendar:",
+                                        "Calendar", JOptionPane.QUESTION_MESSAGE,
+                                        null, calChoices, calChoices[0]);
+                                int calNum = options1.indexOf(calChoice);
+                                Cal cal = store.getCalendars().get(calNum);
 
                                 String name = JOptionPane.showInputDialog(null, "What is the new calendar name",
                                         "Name", JOptionPane.QUESTION_MESSAGE);
                                 String description = JOptionPane.showInputDialog(null, "What is the new calendar description",
                                         "Description", JOptionPane.QUESTION_MESSAGE);
-                                currentUser.editCalendar(calendar, name, description);
+                                currentUser.editCalendar(cal, name, description);
                                 JOptionPane.showMessageDialog(null, SELLER_MSG, "Edited Calendar " + name + " to Store " + store.getName(),
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
@@ -943,7 +921,7 @@ public class Menu extends Thread {
                                 System.out.println("These are your calendars: ");
 
                                 ArrayList<String> options1 = new ArrayList<>();
-                                int incr1 = 0;
+                                incr1 = 0;
                                 for (Cal cal : store.getCalendars()) {
                                     options1.add("Calendar #" + incr1 + ": " + cal.getTitle());
                                     incr1++;
