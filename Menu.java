@@ -804,9 +804,11 @@ public class Menu extends Thread {
                                 System.out.println("Enter your username: ");
                                 String username = scanner.nextLine();
                                 if (menu.deleteAccount(username)) {
-                                    System.out.println("Account deleted successfully");
+                                    JOptionPane.showMessageDialog(null, "Account deleted successfully", "Error",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 } else {
-                                    System.out.println("Failed to delete account");
+                                    JOptionPane.showMessageDialog(null, "Failed to delete account", "Error",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 }
                                 menu.writeFiles();
                                 break;
@@ -841,7 +843,7 @@ public class Menu extends Thread {
                                 String[] storeChoices = new String[options.size()];
                                 storeChoices = options.toArray(storeChoices);
                                 String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
-                                        "Seller", JOptionPane.QUESTION_MESSAGE,
+                                        "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
                                 int storeNum =  options.indexOf(storeChoice);
@@ -922,29 +924,37 @@ public class Menu extends Thread {
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
                             } else if (selection.equals("3 - Delete a calendar for a store")) { // Delete a calendar for a store
-                                System.out.println("These are your stores:");
+                                ArrayList<String> options = new ArrayList<>();
                                 int incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
-                                    System.out.println("This is store #" + incr1 + ": " + store.getName());
-                                    incr1 += 1;
+                                    options.add("Store #" + incr1 + ": " + store.getName());
                                 }
-                                System.out.println("Choose a store number:");
-                                int storeNum = scanner.nextInt();
-                                scanner.nextLine();
-                                Store store = currentUser.getStores().get(storeNum - 1);
+                                String[] storeChoices = new String[options.size()];
+                                storeChoices = options.toArray(storeChoices);
+                                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                                        "Seller", JOptionPane.QUESTION_MESSAGE,
+                                        null, storeChoices, storeChoices[0]);
+
+                                int storeNum =  options.indexOf(storeChoice);
+                                Store store = currentUser.getStores().get(storeNum);
 
                                 System.out.println("These are your calendars: ");
-                                incr1 = 1;
-                                for (Cal calendar : store.getCalendars()) {
-                                    System.out.println("This is calendar #" + incr1 + ": " + calendar.getTitle());
-                                    incr1 += 1;
-                                }
-                                System.out.println("Choose a calendar number:");
-                                int calendarNum = scanner.nextInt();
-                                scanner.nextLine();
-                                Cal calendar = store.getCalendars().get(calendarNum - 1);
 
-                                currentUser.deleteCalendar(calendar);
+                                ArrayList<String> options1 = new ArrayList<>();
+                                int incr1 = 0;
+                                for (Cal cal : store.getCalendars()) {
+                                    options1.add("Calendar #" + incr1 + ": " + cal.getTitle());
+                                    incr1++;
+                                }
+                                String[] calChoices = new String[options1.size()];
+                                calChoices = options1.toArray(calChoices);
+                                String calChoice = (String) JOptionPane.showInputDialog(null, "Choose the calendar:",
+                                        "Calendar", JOptionPane.QUESTION_MESSAGE,
+                                        null, calChoices, calChoices[0]);
+                                int calNum = options1.indexOf(calChoice);
+                                Cal cal = store.getCalendars().get(calNum);
+
+                                currentUser.deleteCalendar(cal);
                                 menu.writeFiles();
                             } else if (selection.equals("4 - Approve/Decline customer requests")) { // Approve/Decline customer requests
                         /*for (Store store : currentUser.getStores()){
@@ -956,39 +966,55 @@ public class Menu extends Thread {
                         }*/
                                 menu.writeFiles();
                             } else if (selection.equals("5 - View list of approved appointments by store")) { // View list of approved appointments by store
+                                ArrayList<String> options = new ArrayList<>();
                                 int incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
-                                    System.out.println("This is store #" + incr1 + ": " + store.getName());
-                                    for (Cal calendar : store.getCalendars()) {
-                                        System.out.println(calendar.showCalendar() + "\n");
-                                    }
+                                    options.add("Store #" + incr1 + ": " + store.getName());
                                 }
+                                String[] storeChoices = new String[options.size()];
+                                storeChoices = options.toArray(storeChoices);
+                                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                                        "Store", JOptionPane.QUESTION_MESSAGE,
+                                        null, storeChoices, storeChoices[0]);
+
+                                int storeNum =  options.indexOf(storeChoice);
+                                Store store = currentUser.getStores().get(storeNum);
+
+                                for (Cal calendar : store.getCalendars()) {
+                                    calendar.showCalendar();
+                                }
+
                             } else if (selection.equals("6 - View an information dashboard by store")) { // View an information dashboard by store
                                 menu.listStatisticsSeller(currentUser);
                             } else if (selection.equals("7 - Move a customers appointment to a different slot in the same store")) { // Move a customers appointment to a different slot in the same store
                                 currentUser.reschedule(customers, sellers);
                             } else if (selection.equals("8 - Edit your account")) { // Edit the account
 
-                                System.out.println("Enter your old username: ");
-                                String oldUsername = scanner.nextLine();
-                                System.out.println("Enter your new username: ");
-                                String newUsername = scanner.nextLine();
-                                System.out.println("Enter your new password: ");
-                                String newPassword = scanner.nextLine();
+                                String oldUsername = JOptionPane.showInputDialog(null, "Enter your old username: ",
+                                        "Name", JOptionPane.QUESTION_MESSAGE);
+                                String newUsername = JOptionPane.showInputDialog(null, "Enter your new username: ",
+                                        "Name", JOptionPane.QUESTION_MESSAGE);
+                                String newPassword = JOptionPane.showInputDialog(null, "Enter your new password: ",
+                                        "Name", JOptionPane.QUESTION_MESSAGE);
 
                                 if (menu.editAccount(oldUsername, newUsername, newPassword)) {
-                                    System.out.println("Account edited successfully!");
+                                    JOptionPane.showMessageDialog(null, "Account deleted successfully", "Error",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 } else {
-                                    System.out.println("Failed to edit account");
+                                    JOptionPane.showMessageDialog(null, "Failed to delete account", "Error",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 }
 
                             } else if (selection.equals("9 - Delete your account")) { // Delete the account
-                                System.out.println("Enter your username: ");
-                                String username = scanner.nextLine();
+                                String username = JOptionPane.showInputDialog(null, "Enter your username: ",
+                                        "Name", JOptionPane.QUESTION_MESSAGE);
+
                                 if (menu.deleteAccount(username)) {
-                                    System.out.println("Account deleted successfully");
+                                    JOptionPane.showMessageDialog(null, "Account deleted successfully", "Error",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 } else {
-                                    System.out.println("Failed to delete account");
+                                    JOptionPane.showMessageDialog(null, "Failed to delete account", "Error",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 }
                                 menu.writeFiles();
                                 break;
