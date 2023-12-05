@@ -1,15 +1,14 @@
+import javax.swing.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Scanner;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
 /**
  * A class for the seller extending User
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
@@ -17,119 +16,95 @@ import java.io.IOException;
  * @version Nov 13, 2023
  */
 
-public class Seller {
+public class Seller extends User {
     private static final String IMPORT_MSG = "Do you want to import the file? (Y/N)";
+    private static final String STORE_MSG = "Which store? Choose the store number separated by a comma: (EX: 1,1 or 1,2)";
 
+    private static final String CUSTOMER_MSG = "Choose the customer number: ";
+    private static final String INVALID_MSG = "Invalid Response. Please enter either yes or no. Do you approve this appointment?:";
+    public static final String APT_MSG = "Choose the appointment number to move: ";
     private String name;
-    private String username;
-    private String password;
     private ArrayList<Store> stores;
-    private String role = "Seller";
 
     public Seller(String username, String password, String name) {
-        this.username = username;
-        this.password = password;
+        super(username, password, "Seller");
         this.name = name;
         this.stores = new ArrayList<>();
-    }
-
-    public String getRole(){
-        return role;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     public String getName() {
         return name;
     }
 
-    public ArrayList<Store> getStores(){
+    public ArrayList<Store> getStores() {
         return stores;
     }
 
-    public void addStore(Store store){
+    public void addStore(Store store) {
         stores.add(store);
     }
 
     // Reschedule for sellers
-    public synchronized void reschedule(ArrayList<Customer> customers, ArrayList<Seller> sellers){
-        Scanner scanner = new Scanner(System.in);
+    public void reschedule(ArrayList<Customer> customers, ArrayList<Seller> sellers) {
         int incr1 = 1;
         int incr2 = 1;
-        for (Store store : stores){
-            System.out.println("This is store #" + incr2 + ": " + store.getName());
+        for (Store store : stores) {
+            JOptionPane.showMessageDialog(null, "This is store #" + incr2 + ": " + store.getName());
             incr2 += 1;
         }
 
-        System.out.println("Which store? Choose the store number separated by a comma: (EX: 1,1 or 1,2)");
-        int storeNum = Integer.parseInt(scanner.nextLine());
-
+        String storeNumStr = JOptionPane.showInputDialog(null, STORE_MSG);
+        int storeNum = Integer.parseInt(storeNumStr);
         Store actualStore = stores.get(storeNum);
 
         incr1 = 1;
-        for (Customer customer : customers){
-            System.out.println("This is customer #" + incr1 + ": " + customer.getName());
+        for (Customer customer : customers) {
+            JOptionPane.showMessageDialog(null, "This is customer #" + incr1 + ": " + customer.getName());
         }
-        System.out.println("Choose the customer number: ");
-        int customerNum = Integer.parseInt(scanner.nextLine());
-        Customer actualCustomer = customers.get(customerNum-1);
+        JOptionPane.showMessageDialog(null, "Choose the customer number: ");
+        String customerNumStr = JOptionPane.showInputDialog(null, CUSTOMER_MSG);
+        int customerNum = Integer.parseInt(customerNumStr);
+        Customer actualCustomer = customers.get(customerNum - 1);
 
         incr1 = 1;
-        for (Appointment apptdets : actualCustomer.getApprovedAppointments()){
-            System.out.println("This is appointment #" + incr1 + ": \n" + apptdets.showDetails());
+        for (AppointmentDetails apptdets : actualCustomer.getApprovedAppointments()) {
+            JOptionPane.showMessageDialog(null, "This is appointment #" + incr1 + ": \n" + apptdets.showDetails());
             incr1 += 1;
         }
-        System.out.println("Choose the appointment number to move: ");
-        int appointmentNum = Integer.parseInt(scanner.nextLine());
-        Appointment actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum-1);
+        
+        String appointmentNumStr = JOptionPane.showInputDialog(null, APT_MSG);
+        int appointmentNum = Integer.parseInt(appointmentNumStr);
+        AppointmentDetails actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum - 1);
         actualCustomer.cancelAppointment(actualAppointment, sellers);
 
-        System.out.println("Choose the new appointment");
-        System.out.println("Enter a start time.");
-        String startTime = scanner.nextLine();
-        System.out.println("Enter a end time.");
-        String endTime = scanner.nextLine();
+        JOptionPane.showMessageDialog(null, "Choose the new appointment");
+        String startTime = JOptionPane.showInputDialog(null, "Enter a start time.");
+        String endTime = JOptionPane.showInputDialog(null, "Enter a end time.");
+        String date = JOptionPane.showInputDialog(null, "Enter the date");
 
-        System.out.println("Enter the date");
-        String date = scanner.nextLine();
-
-        ArrayList<Cal> cals;
+        ArrayList<Calendar> cals;
         cals = actualStore.getCalendars();
-        for (Cal cal : cals) {
-            ArrayList<Appointment> appDetail = cal.getAppointments();
-            for (Appointment appDeets: appDetail) {
-                if (appDeets.isTimeSlotAvailable(startTime, endTime, date)){
+        for (Calendar cal : cals) {
+            ArrayList<AppointmentDetails> appDetail = cal.getAppointments();
+            for (AppointmentDetails appDeets : appDetail) {
+                if (appDeets.isTimeSlotAvailable(startTime, endTime, date)) {
+                    actualCustomer.addAppointment(appDeets);
                     appDeets.addBooking(actualCustomer);
                     cal.addAppointment(appDeets);
                 }
             }
         }
 
-        System.out.println("Customer switched to new appointment!");
-        scanner.close();
+        JOptionPane.showMessageDialog(null, "Customer switched to new appointment!");
     }
 
     // Import the file if needed
-    public synchronized void importFile(String filePath) {
+    public void importFile(String filePath) {
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
             String line;
             String title = br.readLine();
             String description = br.readLine();
-            Cal calendar = new Cal(title, description);
+            Calendar calendar = new Calendar(title, description);
 
             while ((line = br.readLine()) != null) {
                 String[] details = line.split(",");
@@ -139,49 +114,46 @@ public class Seller {
                 String date = details[2].trim();
                 String startTime = details[3].trim();
                 String endTime = details[4].trim();
-                Appointment appointment = new Appointment(appointmentTitle, maxAttendees, date, startTime, endTime);
+                AppointmentDetails appointment = new AppointmentDetails(appointmentTitle, maxAttendees, date, startTime, endTime);
                 calendar.addAppointment(appointment);
             }
 
-            System.out.println("Calendars imported from CSV successfully.");
+            JOptionPane.showMessageDialog(null, "Calendars imported from CSV successfully.");
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(null, "No existing file.");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            JOptionPane.showMessageDialog(null, "Index out of bound.");
         } catch (IOException e) {
-            //e.printStackTrace();
-            System.out.println("Failed to read file");
+            JOptionPane.showMessageDialog(null, "Error reading file.");
         }
     }
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
         try {
             Seller seller = new Seller("username", "password", "Alexander Hamilton");
-            System.out.println(IMPORT_MSG);
-            String importFile = scanner.nextLine();
+            String importFile = JOptionPane.showInputDialog(null, IMPORT_MSG);
             if (importFile.equals("Y")) {
-                System.out.println("Please enter the file path: ");
-                String filePath = scanner.nextLine();
+                String filePath = JOptionPane.showInputDialog(null, "Please enter the file path: ");
                 seller.importFile(filePath);
             } else if (importFile.equals("N")) {
             }
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
-            scanner.close();
+
         }
     }
 
-    /* 
     // Confirm the appointment
-    public void confirmAppointment(Appointment appointment) {
-        Scanner s = new Scanner(System.in);
-        System.out.println(appointment.showDetails());
-        System.out.println("Do you approve this appointment? Yes or No");
-        String response = s.nextLine();
-        while(!((response.equalsIgnoreCase("Yes")) || (response.equalsIgnoreCase("No")))){
-            System.out.println("Invalid Response. Please enter either yes or no. Do you approve this appointment?:");
-            response = s.nextLine();
+    public void confirmAppointment(AppointmentDetails appointment) {
+        JOptionPane.showMessageDialog(null, appointment.showDetails());
+        String response = JOptionPane.showInputDialog(null, "Do you approve this appointment? Yes or No");
+
+        while (!((response.equalsIgnoreCase("Yes")) || (response.equalsIgnoreCase("No")))) {
+            response = JOptionPane.showInputDialog(null, INVALID_MSG);
         }
 
-        if (response.equalsIgnoreCase("Yes")){
+        if (response.equalsIgnoreCase("Yes")) {
             unApprovedAppointments.remove(appointment);
             approvedAppointments.add(appointment);
             System.out.println("Appointment approved successfully!");
@@ -190,82 +162,86 @@ public class Seller {
             declinedAppointments.add(appointment);
             System.out.println("Appointment declined successfully!");
         }
-        s.close();
     }
-    */
 
-    public synchronized void viewApprovedAppointmentsByStore() {
+
+    public void viewApprovedAppointmentsByStore() {
         for (Store store : stores) {
-            System.out.println("Store: " + store.getName());
-            for (Cal calendar : store.getCalendars()) {
-                for (Appointment appointment : calendar.getAppointments()) {
-                    System.out.println(appointment.showDetails());
+            JOptionPane.showMessageDialog(null, "Store: " + store.getName());
+            for (Calendar calendar : store.getCalendars()) {
+                for (AppointmentDetails appointment : calendar.getAppointments()) {
+                    if (approvedAppointments.contains(appointment)) {
+                        JOptionPane.showMessageDialog(null, appointment.showDetails());
+                    }
                 }
             }
         }
     }
-    
+
     public void createCalendar(Store store, String title, String description) {
         boolean temp = false;
         for (Store store1 : stores) {
-            if (store1 == store) {
-                Cal newCalendar = new Cal(title, description);
+            if (store1.equals(store)) {
+                Calendar newCalendar = new Calendar(title, description);
                 store1.addCalendar(newCalendar);
-                System.out.println("Calendar created successfully!");
+                JOptionPane.showMessageDialog(null, "Calendar created successfully!");
                 temp = true;
             }
         }
         if (!temp) {
-            System.out.println("Invalid Store entered. Calendar not created. PLease try again.");
+            JOptionPane.showMessageDialog(null, "Invalid Store entered. Calendar not created. PLease try again.");
         }
     }
 
-    public void editCalendar(Cal calendar, String newTitle, String newDescription) {
+    public void editCalendar(Calendar calendar, String newTitle, String newDescription) {
         boolean temp = false;
 
         for (Store store : stores) {
-            for (Cal calendar1 : store.getCalendars()) {
+            for (Calendar calendar1 : store.getCalendars()) {
                 if (calendar1 == calendar) {
                     calendar.setTitle(newTitle);
                     calendar.setDescription(newDescription);
-                    System.out.println("Calendar edited successfully!");
+                    JOptionPane.showMessageDialog(null, "Calendar edited successfully!");
                     temp = true;
                 }
             }
         }
         if (!temp) {
-            System.out.println("Invalid Calendar entered. Calendar not changed. Please try again.");
+            JOptionPane.showMessageDialog(null, "Invalid Calendar entered. Calendar not changed. Please try again.");
         }
     }
 
-    public void deleteCalendar(Cal calendar) {
+    public void deleteCalendar(Calendar calendar) {
         boolean temp = false;
 
         for (Store store : stores) {
-            for (Cal calendar1 : store.getCalendars()) {
+            for (Calendar calendar1 : store.getCalendars()) {
                 if (calendar1 == calendar) {
                     store.deleteCalendar(calendar);
-                    System.out.println("Calendar deleted successfully!");
+                    JOptionPane.showMessageDialog(null, "Calendar deleted successfully!");
                     temp = true;
                 }
             }
         }
         if (!temp) {
-            System.out.println("Invalid Calendar entered. Calendar not deleted. PLease try again.");
+            JOptionPane.showMessageDialog(null, "Invalid Calendar entered. Calendar not deleted. PLease try again.");
         }
     }
-    
-    public synchronized Cal[] getCalendars() {
-        ArrayList<Cal> calList = new ArrayList<>();
+
+    public Calendar[] getCalendars() {
+        ArrayList<Calendar> calList = new ArrayList<>();
         for (Store store : stores) {
-            ArrayList<Cal> temp = store.getCalendars();
-            for (Cal cal : temp){
+            ArrayList<Calendar> temp = store.getCalendars();
+            for (Calendar cal : temp) {
                 calList.add(cal);
             }
         }
-        return (calList.toArray(new Cal[0]));
+        return (calList.toArray(new Calendar[0]));
     }
 }
+
+
+
 
 
 
