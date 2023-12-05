@@ -3,6 +3,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
 import java.lang.reflect.Array;
+import java.net.Socket;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.io.FileWriter;
@@ -19,12 +20,14 @@ import javax.swing.*;
  * @version Nov 13, 2023
  */
 
-public class Menu extends Thread {
+public class Menu extends Thread implements Runnable{
 
     // To make the main method synchronized
     private static Object checker = new Object();
 
     private String roleTemp;
+
+    private final Socket clientSocket;
 
     // Static Strings
 
@@ -51,9 +54,8 @@ public class Menu extends Thread {
     private Customer customer;
     private Seller seller;
 
-    public Menu(String role) {
-        this.roleTemp = role;
-        System.out.println("Starting the system");
+    public Menu (Socket socket){
+        this.clientSocket = socket;
     }
 
     // Write files for sellers and customers
