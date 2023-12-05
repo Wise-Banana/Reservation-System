@@ -7,13 +7,13 @@ import java.util.*;
 public class Server {
 
     @SuppressWarnings("InfiniteLoopStatement")
-    public static void main(String[] args){
+    public static void main(String[] args) {
         ServerSocket server = null;
 
-        try{
+        try {
             server = new ServerSocket(4242);
             server.setReuseAddress(true);
-            while (true){
+            while (true) {
                 Socket client = server.accept();
                 Menu multiClient = new Menu(client);
                 new Thread(multiClient).start();
@@ -21,8 +21,7 @@ public class Server {
 
         } catch (IOException e) {
             e.printStackTrace();
-        }
-        finally {
+        } finally {
             if (server != null) {
                 try {
                     server.close();
@@ -32,6 +31,9 @@ public class Server {
             }
         }
     }
+}
+
+
 /**
     /* this is very useful method that is used to read singular lines in the files
     it's functionality is fairly basic:
@@ -418,4 +420,3 @@ public class Server {
         return temp;
     }
 */
-}

@@ -632,10 +632,11 @@ public class Menu extends Thread {
         for (Seller seller : sellers) {
             System.out.print(seller.getUsername() + seller.getPassword());
         }
-        System.out.println();
+        System.out.println("AAAAAAAAAAA");
 
         JOptionPane.showMessageDialog(null, WELCOME_MSG, "Welcome",
                 JOptionPane.INFORMATION_MESSAGE);
+        System.out.println("AAAAAAAAAAA");
 
         synchronized (checker) {
 
