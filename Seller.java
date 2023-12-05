@@ -16,7 +16,7 @@ import java.io.IOException;
  * @version Nov 13, 2023
  */
 
-public class Seller extends User {
+public class Seller {
     private static final String IMPORT_MSG = "Do you want to import the file? (Y/N)";
     private static final String STORE_MSG = "Which store? Choose the store number separated by a comma: (EX: 1,1 or 1,2)";
 
@@ -24,16 +24,39 @@ public class Seller extends User {
     private static final String INVALID_MSG = "Invalid Response. Please enter either yes or no. Do you approve this appointment?:";
     public static final String APT_MSG = "Choose the appointment number to move: ";
     private String name;
+    private String username;
+    private String password;
+    private String role;
     private ArrayList<Store> stores;
 
     public Seller(String username, String password, String name) {
-        super(username, password, "Seller");
+        this.username = username;
+        this.password = password;
         this.name = name;
         this.stores = new ArrayList<>();
     }
 
     public String getName() {
         return name;
+    }
+    public String getRole(){
+        return role;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public ArrayList<Store> getStores() {
