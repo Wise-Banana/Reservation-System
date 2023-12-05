@@ -1038,19 +1038,44 @@ public class Menu extends Thread implements Runnable{
     } // End of run method
 
     public static void main(String[] args) {
-        try {
-
-            Menu[] menus = {new Menu("Seller")};
-
-            for (int i = 0; i < menus.length; i++) {
-                menus[i].start();
+        public static void main(String[] args) throws IOException, ClassNotFoundException {
+            boolean online = true;
+            boolean serverConnection = false;
+            Socket socket = null;
+            while (!serverConnection) {
+                int port;
+                do {
+                    try {
+                        port = Integer.parseInt(JOptionPane.showInputDialog(null,
+                                "Enter port number (4242) ", "Client", JOptionPane.QUESTION_MESSAGE));
+                    } catch (NumberFormatException n2) {
+                        return;
+                    }
+                } while (port == 0);
+                try {
+                    socket = new Socket("localhost", port);
+                    serverConnection = true;
+                } catch (ConnectException ce) {
+                    JOptionPane.showMessageDialog(null,
+                            "A connection couldn't be made", "Client", JOptionPane.ERROR_MESSAGE);
+                }
             }
-            for (int i = 0; i < menus.length; i++) {
-                menus[i].join();
+
+
+            try {
+
+                Menu[] menus = {new Menu("Seller")};
+
+                for (int i = 0; i < menus.length; i++) {
+                    menus[i].start();
+                }
+                for (int i = 0; i < menus.length; i++) {
+                    menus[i].join();
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                return;
             }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            return;
         }
 
     } // End of main method
