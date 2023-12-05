@@ -769,9 +769,8 @@ public class Menu extends Thread {
                             } else if (selection.equals("3 - Cancel an appointment request")) { // Cancel an appointment request
                                 currentUser.displayApprovedAppointments();
                                 String appointmentNum = JOptionPane.showInputDialog(null, "Choose an " +
-                                                "appointment" +
-                                                " to cancel: ",
-                                        "appointmentNum", JOptionPane.QUESTION_MESSAGE);
+                                                "appointment" + " to cancel: ","appointmentNum",
+                                        JOptionPane.QUESTION_MESSAGE);
                                 currentUser.cancelAppointment(currentUser.getApprovedAppointments().get(appointmentNum - 1), sellers);
                                 JOptionPane.showMessageDialog(null, "Cancelled appointment!", "Success",
                                         JOptionPane.INFORMATION_MESSAGE);
