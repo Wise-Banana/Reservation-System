@@ -851,7 +851,7 @@ public class Menu extends Thread{
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 ArrayList<String> options1 = new ArrayList<>();
-                                int incr1 = 0;
+                                incr1 = 0;
                                 for (Cal cal : store.getCalendars()) {
                                     options1.add("Calendar #" + incr1 + ": " + cal.getTitle());
                                     incr1++;
@@ -896,7 +896,7 @@ public class Menu extends Thread{
                                 menu.writeFiles();
 
                                 ArrayList<String> options = new ArrayList<>();
-                                int incr1 = 1;
+                                incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
                                     options.add("Store #" + incr1 + ": " + store.getName());
                                 }
