@@ -18,7 +18,7 @@ import javax.swing.*;
  * @version Nov 13, 2023
  */
 
-public class Menu extends Thread{
+public class Menu extends Thread {
 
     // To make the main method synchronized
     private static Object checker = new Object();
@@ -620,7 +620,7 @@ public class Menu extends Thread{
         boolean exit = true;
         boolean wantAccount = true;
         Scanner scanner = new Scanner(System.in);
-        Menu menu = new Menu("Seller");
+        Menu menu = new Menu(this.clientSocket);
         //menu.readUserInfo(); //menu.readFiles() does the same thing
         String role = "";
         menu.readFiles();
