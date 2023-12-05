@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.io.*;
 import java.lang.reflect.Array;
 import java.util.*;
@@ -68,18 +69,46 @@ public class Customer {
         Scanner scanner = new Scanner(System.in);
 
         // Prints out the sellers and the stores
+
+        ArrayList<String> sels = new ArrayList<String>();
+        ArrayList<ArrayList<String>> listOfStores = new ArrayList<>();
+
         int incr1 = 1;
         for (Seller seller : sellers){
-            System.out.println("This is seller #" + incr1 + ": " + seller.getName());
+            sels.add(incr1 + ": " + seller.getName());
+
             int incr2 = 1;
+            ArrayList<String> temp = new ArrayList<String>();
+
             for (Store store : seller.getStores()){
-                System.out.println("This is store #" + incr2 + ": " + store.getName());
+                temp.add(incr2 + ": " + store.getName());
                 incr2 += 1;
             }
+            listOfStores.set(incr1, temp);
+
             incr1 += 1;
         }
 
-        System.out.println("Which store? Choose the seller number and store number separated by a comma: (EX: 1,1 or 1,2)");
+        String[] calsArray = sels.toArray(new String[0]);
+
+        String chosenCal = (String) JOptionPane.showInputDialog(null,
+                "Select the calendar you want", "Calendars",
+                JOptionPane.PLAIN_MESSAGE, null, calsArray, null);
+
+        int indexOfCal = sels.indexOf(chosenCal);
+        ArrayList<String> chosenStore = listOfStores.get(indexOfCal);
+
+        JOptionPane.showMessageDialog(null, chosenStore, "Store Details",
+                JOptionPane.INFORMATION_MESSAGE);
+
+
+// TODO
+        String sellerNumber = JOptionPane.showInputDialog(null, "Choose a seller number", "Seller Selection",
+                JOptionPane.QUESTION_MESSAGE);
+
+        String storeNumber = JOptionPane.showInputDialog(null, "Choose a store number",
+                "Store Selection", JOptionPane.QUESTION_MESSAGE);
+
         String[] storeNums = scanner.nextLine().split(",");
 
         Store actualStore = sellers.get(0).getStores().get(0);
@@ -87,20 +116,22 @@ public class Customer {
         for (Seller seller : sellers){
             int incr2 = 1;
             for (Store store : seller.getStores()){
-                if (Integer.parseInt(storeNums[0]) == incr1 && Integer.parseInt(storeNums[1]) == incr2){
+                if (Integer.parseInt(sellerNumber) == incr1 && Integer.parseInt(storeNumber) == incr2){
                     actualStore = store;
                 }
                 incr2 += 1;
             }
             incr1 += 1;
         }
-        System.out.println("Enter a start time.");
-        String startTime = scanner.nextLine();
-        System.out.println("Enter a end time.");
-        String endTime = scanner.nextLine();
 
-        System.out.println("Enter the date");
-        String date = scanner.nextLine();
+        String startTime = JOptionPane.showInputDialog(null, "Enter a start time", "Start Time Selection",
+                JOptionPane.QUESTION_MESSAGE);
+
+        String endTime = JOptionPane.showInputDialog(null, "Enter an end time", "End Time Selection",
+                JOptionPane.QUESTION_MESSAGE);
+
+        String date = JOptionPane.showInputDialog(null, "Enter the date", "Date Selection",
+                JOptionPane.QUESTION_MESSAGE);
 
         incr1 = 1;
         ArrayList<Cal> cals;
@@ -147,54 +178,74 @@ public class Customer {
     // Reschedule the appointments
     public synchronized void reschedule(ArrayList<Seller> sellers){
         // Add the sellers arraylist to the menu
+
+        ArrayList<String> sels = new ArrayList<String>();
+        ArrayList<ArrayList<String>> listOfStores = new ArrayList<>();
+
         Scanner scanner = new Scanner(System.in);
         int incr1 = 1;
         for (Seller seller : sellers){
-            System.out.println("This is seller #" + incr1 + ": " + seller.getName());
+            sels.add("This is seller #" + incr1 + ": " + seller.getName());
+
             int incr2 = 1;
+            ArrayList<String> temp = new ArrayList<String>();
+
             for (Store store : seller.getStores()){
-                System.out.println("This is store #" + incr2 + ": " + store.getName());
+                temp.add("This is store #" + incr2 + ": " + store.getName());
                 incr2 += 1;
             }
+            listOfStores.set(incr1, temp);
+
             incr1 += 1;
         }
 
-        System.out.println("Which store? Choose the seller number and store number separated by a comma: (EX: 1,1 or 1,2)");
-        String[] storeNums = scanner.nextLine().split(",");
+        int selNum = Integer.parseInt(JOptionPane.showInputDialog(null, "Enter the Seller number for the new " +
+                "appointment", "Seller Number Selection", JOptionPane.QUESTION_MESSAGE));
+        int storeNum = Integer.parseInt(JOptionPane.showInputDialog(null, "Enter the Store number for the new " +
+                "appointment", "Store Number Selection", JOptionPane.QUESTION_MESSAGE));
 
         Store actualStore = sellers.get(0).getStores().get(0);
         incr1 = 1;
         for (Seller seller : sellers){
             int incr2 = 1;
             for (Store store : seller.getStores()){
-                if (Integer.parseInt(storeNums[0]) == incr1 && Integer.parseInt(storeNums[1]) == incr2){
+                if (selNum == incr1 && storeNum == incr2){
                     actualStore = store;
                 }
                 incr2 += 1;
             }
             incr1 += 1;
         }
-        
+
+
+        ArrayList<String> approvedApps = new ArrayList<String>();
 
         incr1 = 1;
         for (Appointment apptdets : approvedAppointments){
-            System.out.println("This is approved appointment #" + incr1 + ": " + apptdets.getAppointmentTitle());
+            approvedApps.add("This is approved appointment #" + incr1 + ": " + apptdets.getAppointmentTitle());
             incr1 += 1;
         }
-        System.out.println("Choose which appointment to move by typing the appointment number");
-        int appointmentNum = scanner.nextInt();
-        scanner.nextLine();
 
-        approvedAppointments.remove(appointmentNum-1);
+        JOptionPane.showMessageDialog(null, approvedApps, "Approved Appointments",
+                JOptionPane.INFORMATION_MESSAGE);
+
+        int oldAppNum = Integer.parseInt(JOptionPane.showInputDialog(null, "Choose which appointment to move by typing the appointment number",
+                "Old Appointment Number Selection", JOptionPane.QUESTION_MESSAGE));
+
+        approvedAppointments.remove(oldAppNum-1);
 
         actualStore.displayAppointments();
-        System.out.println("Choose the calendar number and appointment number separated by a comma for the new appointment. (EX: 1,1 or 2,3)");
-        String newApptNums = scanner.nextLine();
-        Appointment appointment = actualStore.getCalendars().get(Integer.parseInt(newApptNums.substring(0,1))-1).getAppointments().get(Integer.parseInt(newApptNums.substring(2,3))-1);
+        int calNum = Integer.parseInt(JOptionPane.showInputDialog(null, "Enter the calendar number for the new " +
+                "appointment", "Calendar Number", JOptionPane.QUESTION_MESSAGE));
+        int appNum = Integer.parseInt(JOptionPane.showInputDialog(null, "Enter the appointment number for the new " +
+                "appointment", "Appointment Number", JOptionPane.QUESTION_MESSAGE));
+
+        Appointment appointment = actualStore.getCalendars().get(calNum).getAppointments().get(appNum);
         appointment.addBooking(this);
         unApprovedAppointments.add(appointment);
 
-        System.out.println("Switched to new appointment!");
+        JOptionPane.showMessageDialog(null, "Switched to new appointment!",
+                "Successful rescheduling", JOptionPane.INFORMATION_MESSAGE);
 
         scanner.close();
     }
@@ -208,19 +259,25 @@ public class Customer {
                 bw.write(appointment.getAppointmentTitle() + "," + appointment.getMaxAttendees() + "," + appointment.getApprovedBookings() +
                         "," + appointment.getStartTime() + "," + appointment.getEndTime() + "," + appointment.getLastModified());
             }
-            System.out.println("Calendars exported to CSV successfully.");
+            JOptionPane.showMessageDialog(null, "Calendars exported to CSV successfully",
+                    "Successful export", JOptionPane.INFORMATION_MESSAGE);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     public synchronized void displayApprovedAppointments(){
+        ArrayList<String> apdet = new ArrayList<String>();
+
         int incr = 1;
         for (Appointment apptdets : approvedAppointments) {
-            System.out.println("Appointment " + incr);
-            System.out.println(apptdets.toString());
+            apdet.add("Appointment " + incr + apptdets.toString());
             incr += 1;
         }
+
+        JOptionPane.showMessageDialog(null, apdet, "Approved Appointment Details",
+                JOptionPane.INFORMATION_MESSAGE);
+
     }
 
     public String getName() {
