@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.nio.channels.CancelledKeyException;
 import java.util.ArrayList;
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -90,14 +91,14 @@ public class Seller {
         Customer actualCustomer = customers.get(customerNum - 1);
 
         incr1 = 1;
-        for (AppointmentDetails apptdets : actualCustomer.getApprovedAppointments()) {
+        for (Appointment apptdets : actualCustomer.getApprovedAppointments()) {
             JOptionPane.showMessageDialog(null, "This is appointment #" + incr1 + ": \n" + apptdets.showDetails());
             incr1 += 1;
         }
         
         String appointmentNumStr = JOptionPane.showInputDialog(null, APT_MSG);
         int appointmentNum = Integer.parseInt(appointmentNumStr);
-        AppointmentDetails actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum - 1);
+        Appointment actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum - 1);
         actualCustomer.cancelAppointment(actualAppointment, sellers);
 
         JOptionPane.showMessageDialog(null, "Choose the new appointment");
@@ -105,15 +106,15 @@ public class Seller {
         String endTime = JOptionPane.showInputDialog(null, "Enter a end time.");
         String date = JOptionPane.showInputDialog(null, "Enter the date");
 
-        ArrayList<Calendar> cals;
+        ArrayList<Cal> cals;
         cals = actualStore.getCalendars();
-        for (Calendar cal : cals) {
-            ArrayList<AppointmentDetails> appDetail = cal.getAppointments();
-            for (AppointmentDetails appDeets : appDetail) {
+        for (Cal calendar : cals) {
+            ArrayList<Appointment> appDetail = calendar.getAppointments();
+            for (Appointment appDeets : appDetail) {
                 if (appDeets.isTimeSlotAvailable(startTime, endTime, date)) {
                     actualCustomer.addAppointment(appDeets);
                     appDeets.addBooking(actualCustomer);
-                    cal.addAppointment(appDeets);
+                    calendar.addAppointment(appDeets);
                 }
             }
         }
@@ -127,7 +128,7 @@ public class Seller {
             String line;
             String title = br.readLine();
             String description = br.readLine();
-            Calendar calendar = new Calendar(title, description);
+            Cal calendar = new Cal(title, description);
 
             while ((line = br.readLine()) != null) {
                 String[] details = line.split(",");
@@ -137,7 +138,7 @@ public class Seller {
                 String date = details[2].trim();
                 String startTime = details[3].trim();
                 String endTime = details[4].trim();
-                AppointmentDetails appointment = new AppointmentDetails(appointmentTitle, maxAttendees, date, startTime, endTime);
+                Appointment appointment = new Appointment(appointmentTitle, maxAttendees, date, startTime, endTime);
                 calendar.addAppointment(appointment);
             }
 
@@ -168,7 +169,7 @@ public class Seller {
     }
 
     // Confirm the appointment
-    public void confirmAppointment(AppointmentDetails appointment) {
+    public void confirmAppointment(Appointment appointment) {
         JOptionPane.showMessageDialog(null, appointment.showDetails());
         String response = JOptionPane.showInputDialog(null, "Do you approve this appointment? Yes or No");
 
@@ -191,8 +192,8 @@ public class Seller {
     public void viewApprovedAppointmentsByStore() {
         for (Store store : stores) {
             JOptionPane.showMessageDialog(null, "Store: " + store.getName());
-            for (Calendar calendar : store.getCalendars()) {
-                for (AppointmentDetails appointment : calendar.getAppointments()) {
+            for (Cal calendar : store.getCalendars()) {
+                for (Appointment appointment : calendar.getAppointments()) {
                     if (approvedAppointments.contains(appointment)) {
                         JOptionPane.showMessageDialog(null, appointment.showDetails());
                     }
@@ -205,7 +206,7 @@ public class Seller {
         boolean temp = false;
         for (Store store1 : stores) {
             if (store1.equals(store)) {
-                Calendar newCalendar = new Calendar(title, description);
+                Cal newCalendar = new Cal(title, description);
                 store1.addCalendar(newCalendar);
                 JOptionPane.showMessageDialog(null, "Calendar created successfully!");
                 temp = true;
@@ -216,11 +217,11 @@ public class Seller {
         }
     }
 
-    public void editCalendar(Calendar calendar, String newTitle, String newDescription) {
+    public void editCalendar(Cal calendar, String newTitle, String newDescription) {
         boolean temp = false;
 
         for (Store store : stores) {
-            for (Calendar calendar1 : store.getCalendars()) {
+            for (Cal calendar1 : store.getCalendars()) {
                 if (calendar1 == calendar) {
                     calendar.setTitle(newTitle);
                     calendar.setDescription(newDescription);
@@ -234,11 +235,11 @@ public class Seller {
         }
     }
 
-    public void deleteCalendar(Calendar calendar) {
+    public void deleteCalendar(Cal calendar) {
         boolean temp = false;
 
         for (Store store : stores) {
-            for (Calendar calendar1 : store.getCalendars()) {
+            for (Cal calendar1 : store.getCalendars()) {
                 if (calendar1 == calendar) {
                     store.deleteCalendar(calendar);
                     JOptionPane.showMessageDialog(null, "Calendar deleted successfully!");
@@ -251,15 +252,15 @@ public class Seller {
         }
     }
 
-    public Calendar[] getCalendars() {
-        ArrayList<Calendar> calList = new ArrayList<>();
+    public Cal[] getCalendars() {
+        ArrayList<Cal> calList = new ArrayList<>();
         for (Store store : stores) {
-            ArrayList<Calendar> temp = store.getCalendars();
-            for (Calendar cal : temp) {
+            ArrayList<Cal> temp = store.getCalendars();
+            for (Cal cal : temp) {
                 calList.add(cal);
             }
         }
-        return (calList.toArray(new Calendar[0]));
+        return (calList.toArray(new Cal[0]));
     }
 }
 
