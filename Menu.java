@@ -24,6 +24,8 @@ public class Menu extends Thread {
     // To make the main method synchronized
     private static Object checker = new Object();
 
+    private String roleTemp;
+
     // Static Strings
 
     private static final String USER_FILE = "User.csv";
@@ -49,7 +51,8 @@ public class Menu extends Thread {
     private Customer customer;
     private Seller seller;
 
-    public Menu() {
+    public Menu(String role) {
+        this.roleTemp = role;
         System.out.println("Starting the system");
     }
 
@@ -617,7 +620,7 @@ public class Menu extends Thread {
         boolean exit = true;
         boolean wantAccount = true;
         Scanner scanner = new Scanner(System.in);
-        Menu menu = new Menu();
+        Menu menu = new Menu("Seller");
         //menu.readUserInfo(); //menu.readFiles() does the same thing
         String role = "";
         menu.readFiles();
@@ -963,7 +966,7 @@ public class Menu extends Thread {
     public static void main(String[] args) {
         try {
 
-            Menu[] menus = {new Menu()};
+            Menu[] menus = {new Menu("Seller")};
 
             for (int i = 0; i < menus.length; i++) {
                 menus[i].start();
