@@ -768,36 +768,37 @@ public class Menu extends Thread{
                                 menu.writeFiles();
                             } else if (selection.equals("3 - Cancel an appointment request")) { // Cancel an appointment request
                                 currentUser.displayApprovedAppointments();
-                                System.out.println("Choose an appointment to cancel: ");
-                                int appointmentNum = scanner.nextInt();
-                                scanner.nextLine();
+                                String appointmentNum = JOptionPane.showInputDialog(null, "Choose an appointment to cancel: ",
+                                        "appointmentNum", JOptionPane.QUESTION_MESSAGE);
                                 currentUser.cancelAppointment(currentUser.getApprovedAppointments().get(appointmentNum - 1), sellers);
-                                System.out.println("Cancelled appointment!");
+                                JOptionPane.showMessageDialog(null, "Cancelled appointment!", "Success",
+                                        JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
                             } else if (selection.equals("4 - View currently approved appointments")) { // View currently approved appointments
-                                System.out.println("Currently approved appointments");
-                                System.out.println(currentUser.getApprovedAppointments());
+                                currentUser.getApprovedAppointments();
                             } else if (selection.equals("5 - Reschedule an appointment")) { // Reschedule an appointment
                                 currentUser.reschedule(sellers);
                                 menu.writeFiles();
                             } else if (selection.equals("6 - View store and seller information dashboard")) { // View store and seller information dashboard
                                 menu.listStatisticsCustomer(currentUser);
                             } else if (selection.equals("7 - Export a file with currently approved appointments")) { // Export a file with currently approved appointments
-                                System.out.println("What's the file name: ");
-                                String fileName = scanner.nextLine();
+                                String fileName = JOptionPane.showInputDialog(null, "What's the file name: ",
+                                        "File", JOptionPane.QUESTION_MESSAGE);
                                 currentUser.exportToCSV(fileName);
                             } else if (selection.equals("8 - Edit your account")) { // Edit the account
-                                System.out.println("Enter your old username:");
-                                String oldUsername = scanner.nextLine();
-                                System.out.println("Enter your new username: ");
-                                String newUsername = scanner.nextLine();
-                                System.out.println("Enter your new password: ");
-                                String newPassword = scanner.nextLine();
+                                String oldUsername = JOptionPane.showInputDialog(null, "Enter your old username: ",
+                                        "Name", JOptionPane.QUESTION_MESSAGE);
+                                String newUsername = JOptionPane.showInputDialog(null, "Enter your new username: ",
+                                        "Name", JOptionPane.QUESTION_MESSAGE);
+                                String newPassword = JOptionPane.showInputDialog(null, "Enter your new password: ",
+                                        "Password", JOptionPane.QUESTION_MESSAGE);
 
                                 if (menu.editAccount(oldUsername, newUsername, newPassword)) {
-                                    System.out.println("Account edited successfully!");
+                                    JOptionPane.showMessageDialog(null, "Account edited successfully", "Error",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 } else {
-                                    System.out.println("Failed to edit account");
+                                    JOptionPane.showMessageDialog(null, "Failed to edit account", "Error",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 }
                                 menu.writeFiles();
                             } else if (selection.equals("9 - Delete your account")) { // Delete the account
@@ -995,7 +996,7 @@ public class Menu extends Thread{
                                 String newUsername = JOptionPane.showInputDialog(null, "Enter your new username: ",
                                         "Name", JOptionPane.QUESTION_MESSAGE);
                                 String newPassword = JOptionPane.showInputDialog(null, "Enter your new password: ",
-                                        "Name", JOptionPane.QUESTION_MESSAGE);
+                                        "Password", JOptionPane.QUESTION_MESSAGE);
 
                                 if (menu.editAccount(oldUsername, newUsername, newPassword)) {
                                     JOptionPane.showMessageDialog(null, "Account deleted successfully", "Error",
@@ -1004,7 +1005,7 @@ public class Menu extends Thread{
                                     JOptionPane.showMessageDialog(null, "Failed to delete account", "Error",
                                             JOptionPane.INFORMATION_MESSAGE);
                                 }
-
+                                menu.writeFiles();
                             } else if (selection.equals("9 - Delete your account")) { // Delete the account
                                 String username = JOptionPane.showInputDialog(null, "Enter your username: ",
                                         "Name", JOptionPane.QUESTION_MESSAGE);

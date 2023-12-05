@@ -29,6 +29,8 @@ public class Seller {
     private String password;
     private String role;
     private ArrayList<Store> stores;
+    private ArrayList<Appointment> unApprovedAppointments;
+    private ArrayList<Appointment> approvedAppointments;
 
     public Seller(String username, String password, String name) {
         this.username = username;
@@ -43,12 +45,10 @@ public class Seller {
     public String getRole(){
         return role;
     }
-
-    public String getUsername() {
+    public String getUsername(){
         return username;
     }
-
-    public String getPassword() {
+    public String getPassword(){
         return password;
     }
 
@@ -183,7 +183,6 @@ public class Seller {
             System.out.println("Appointment approved successfully!");
         } else {
             unApprovedAppointments.remove(appointment);
-            declinedAppointments.add(appointment);
             System.out.println("Appointment declined successfully!");
         }
     }
