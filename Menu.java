@@ -654,7 +654,7 @@ public class Menu extends Thread {
                 role = JOptionPane.showInputDialog(null, ROLE_MSG,
                         "Role", JOptionPane.QUESTION_MESSAGE);
 
-                String haveAccount = role = JOptionPane.showInputDialog(null, HAVE_ACCOUNT_MSG,
+                String haveAccount = JOptionPane.showInputDialog(null, HAVE_ACCOUNT_MSG,
                         "Account", JOptionPane.QUESTION_MESSAGE);
 
                 //log in an account
@@ -721,6 +721,7 @@ public class Menu extends Thread {
                 System.out.println("Test 1");
                 exit = true;
                 while (exit) {
+                    System.out.println(role);
                     if (role.equalsIgnoreCase("Customer")) {
                         Customer currentUser = menu.getCurrentCustomer();
                         System.out.println(currentUser.getName());
@@ -842,8 +843,7 @@ public class Menu extends Thread {
                     } else if (role.equalsIgnoreCase("Seller")) {
                         // Where the seller menu starts
                         Seller currentUser = menu.getCurrentSeller();
-                        System.out.println(menu.getCurrentCustomer());
-                        System.out.println(currentUser.getName());
+
                         JOptionPane.showMessageDialog(null, SELLER_MSG, "Menu",
                                 JOptionPane.INFORMATION_MESSAGE);
                         boolean contSellerMenu = true;
