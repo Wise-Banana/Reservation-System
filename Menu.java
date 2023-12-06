@@ -1114,7 +1114,10 @@ public class Menu extends Thread {
                 JOptionPane.showMessageDialog(null,
                         "A connection couldn't be made", "Client", JOptionPane.ERROR_MESSAGE);
             }
+
+            System.out.println("Connected");
         }
+        System.out.println("Testing");
 
 
     } // End of main method

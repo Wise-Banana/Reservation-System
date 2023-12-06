@@ -11,18 +11,23 @@ public class Server {
         ServerSocket server = null;
 
         try {
-            server = new ServerSocket(6007);
+            server = new ServerSocket(4242);
             server.setReuseAddress(true);
             while (true) {
                 Socket client = server.accept();
                 Menu multiClient = new Menu(client);
                 new Thread(multiClient).start();
+                System.out.println("and Counting");
             }
 
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
+            System.out.println("Out of loop");
+
             if (server != null) {
+                System.out.println("Null server");
+
                 try {
                     server.close();
                 } catch (IOException e) {
