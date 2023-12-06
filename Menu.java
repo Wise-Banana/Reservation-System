@@ -268,7 +268,11 @@ public class Menu extends Thread {
                 }
             }
         }
+
+        System.out.println("Issue here?");
+
         for (Customer user : customers) {
+            System.out.println("Issue here?");
             if (user.getUsername().equals(username)) {
                 if (user.getPassword().equals(password)) {
                     customer = user;
@@ -279,6 +283,7 @@ public class Menu extends Thread {
                     return false;
                 }
             }
+            System.out.println("Issue here?");
         }
         System.out.println(FOUND_MSG);
         return false;
@@ -654,16 +659,20 @@ public class Menu extends Thread {
                     String password = JOptionPane.showInputDialog(null, PASSWORD_MSG,
                             "Password", JOptionPane.QUESTION_MESSAGE);
 
-                    // create account
+                    // login the account
                     if (menu.logIn(username, password)) {
 
                         menu.initiateUser(username, password, role);
+                        System.out.println(username);
+                        System.out.println(password);
+
                     } else {
                         JOptionPane.showMessageDialog(null, "Account log in failed", "Error",
                                 JOptionPane.INFORMATION_MESSAGE);
                         continue;
                     }
                     exit = false;
+
                 } else if (haveAccount.equalsIgnoreCase("N")) {
                     String createAccount = JOptionPane.showInputDialog(null, CREATE_ACCOUNT_MSG,
                             "Account", JOptionPane.QUESTION_MESSAGE);
@@ -822,11 +831,13 @@ public class Menu extends Thread {
                                 System.out.println(INVALID_MSG);
                                 continue;
                             }
+                            contCustomerMenu = false;
                         }
 
                     } else if (role.equalsIgnoreCase("Seller")) {
                         // Where the seller menu starts
                         Seller currentUser = menu.getCurrentSeller();
+                        System.out.println(menu.getCurrentCustomer());
                         System.out.println(currentUser.getName());
                         JOptionPane.showMessageDialog(null, SELLER_MSG, "Menu",
                                 JOptionPane.INFORMATION_MESSAGE);
@@ -1006,11 +1017,14 @@ public class Menu extends Thread {
                                 System.out.println(INVALID_MSG);
                                 continue;
                             }
+                            contSellerMenu = false;
                         }
 
                     }
                     System.out.println(THANKS_MSG);
+                    exit = false;
                 }
+
             }
         }
         scanner.close();
