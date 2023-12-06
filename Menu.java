@@ -260,10 +260,12 @@ public class Menu extends Thread {
             if (user.getUsername().equals(username)) {
                 if (user.getPassword().equals(password)) {
                     seller = user;
-                    System.out.println(SUCCESS_MSG);
+                    JOptionPane.showMessageDialog(null, SUCCESS_MSG, "Success",
+                            JOptionPane.INFORMATION_MESSAGE);
                     return true;
                 } else {
-                    System.out.println(WRONG_MSG);
+                    JOptionPane.showMessageDialog(null, WRONG_MSG, "Error",
+                            JOptionPane.INFORMATION_MESSAGE);
                     return false;
                 }
             }
@@ -276,16 +278,19 @@ public class Menu extends Thread {
             if (user.getUsername().equals(username)) {
                 if (user.getPassword().equals(password)) {
                     customer = user;
-                    System.out.println(SUCCESS_MSG);
+                    JOptionPane.showMessageDialog(null, SUCCESS_MSG, "Success",
+                            JOptionPane.INFORMATION_MESSAGE);
                     return true;
                 } else {
-                    System.out.println(WRONG_MSG);
+                    JOptionPane.showMessageDialog(null, WRONG_MSG, "Error",
+                            JOptionPane.INFORMATION_MESSAGE);
                     return false;
                 }
             }
             System.out.println("Issue here?");
         }
-        System.out.println(FOUND_MSG);
+        JOptionPane.showMessageDialog(null, FOUND_MSG, "Account",
+                JOptionPane.INFORMATION_MESSAGE);
         return false;
     }
 
