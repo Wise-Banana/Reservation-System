@@ -11,7 +11,7 @@ public class Server {
         ServerSocket server = null;
 
         try {
-            server = new ServerSocket(4242);
+            server = new ServerSocket(6007);
             server.setReuseAddress(true);
             while (true) {
                 Socket client = server.accept();
