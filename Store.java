@@ -3,7 +3,7 @@ import java.util.ArrayList;
 
 /**
  * A class for the store class
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
@@ -33,6 +33,7 @@ public class Store {
     public ArrayList<Cal> getCalendars() {
         return calendars;
     }
+
     public void deleteCalendar(Cal calendar) {
         for (Cal calendar1 : calendars) {
             if (calendar1 == calendar) {
@@ -41,11 +42,11 @@ public class Store {
         }
     }
 
-    public ArrayList<Customer> getCustomers(){
+    public ArrayList<Customer> getCustomers() {
         return customers;
     }
 
-    public void addCustomer(Customer customer){
+    public void addCustomer(Customer customer) {
         customers.add(customer);
     }
 
@@ -54,18 +55,18 @@ public class Store {
     }
 
     //Display the appointments
-    public synchronized void displayAppointments(){
+    public synchronized void displayAppointments() {
         ArrayList<String> cals = new ArrayList<String>();
         ArrayList<ArrayList<String>> listOfApps = new ArrayList<>();
 
         int incr1 = 1;
-        for (Cal calendar : this.calendars){
+        for (Cal calendar : this.calendars) {
             cals.add(incr1 + ": " + calendar.getTitle());
 
             int incr2 = 1;
             ArrayList<String> temp = new ArrayList<String>();
 
-            for (Appointment apptdets : calendar.getAppointments()){
+            for (Appointment apptdets : calendar.getAppointments()) {
                 temp.add(incr2 + ": " + apptdets.getAppointmentTitle() + "\n" + apptdets.showDetails());
                 incr2 += 1;
             }

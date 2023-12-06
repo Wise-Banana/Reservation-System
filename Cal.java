@@ -3,7 +3,7 @@ import java.time.LocalDateTime;
 
 /**
  * A class for Calendar
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
@@ -33,11 +33,11 @@ public class Cal {
         return title;
     }
 
-    public void setTitle(String title){
+    public void setTitle(String title) {
         this.title = title;
     }
 
-    public void setDescription(String description){
+    public void setDescription(String description) {
         this.description = description;
     }
 
@@ -60,19 +60,19 @@ public class Cal {
     }
 
     public synchronized String showCalendar() {
-            StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " + this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n");
-            for (Appointment appointment : this.appointments) {
-                details.append(appointment.showDetails());
-            }
-            return details.toString();
+        StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " + this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n");
+        for (Appointment appointment : this.appointments) {
+            details.append(appointment.showDetails());
+        }
+        return details.toString();
 
     }
 
-    public void removeApprovedAppointment(Appointment appointment){
+    public void removeApprovedAppointment(Appointment appointment) {
         appointments.remove(appointment);
     }
 
     //write a hello world method
-    
+
 
 }

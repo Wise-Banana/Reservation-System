@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 /**
  * A class for the appointment details
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
@@ -32,18 +32,19 @@ public class Appointment {
         this.date = date;
         this.unapprovedBookings = new ArrayList<>();
         this.approvedBookings = new ArrayList<>();
-        this.lastModified = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));; // Initialize with the current time
+        this.lastModified = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        ; // Initialize with the current time
 
     }
 
     public synchronized String showDetails() {
-            return "Appointment Title: " + appointmentTitle + "\n" +
-                    "Max Attendees: " + maxAttendees + "\n" +
-                    "Approved Bookings: " + approvedBookings.size() + "\n" +
-                    "Date: " + date + "\n" +
-                    "Start Time: " + startTime + "\n" +
-                    "End Time: " + endTime + "\n" +
-                    "Last Modified: " + lastModified + "\n";
+        return "Appointment Title: " + appointmentTitle + "\n" +
+                "Max Attendees: " + maxAttendees + "\n" +
+                "Approved Bookings: " + approvedBookings.size() + "\n" +
+                "Date: " + date + "\n" +
+                "Start Time: " + startTime + "\n" +
+                "End Time: " + endTime + "\n" +
+                "Last Modified: " + lastModified + "\n";
 
     }
 
@@ -78,7 +79,7 @@ public class Appointment {
         return startTime;
     }
 
-    public String getDate(){
+    public String getDate() {
         return date;
     }
 
@@ -90,9 +91,11 @@ public class Appointment {
         return approvedBookings;
     }
 
-    public void addBooking(Customer customer){
+    public void addBooking(Customer customer) {
         unapprovedBookings.add(customer);
     }
 
-    public void removeBooking(Customer customer){unapprovedBookings.remove(customer);}
+    public void removeBooking(Customer customer) {
+        unapprovedBookings.remove(customer);
+    }
 }

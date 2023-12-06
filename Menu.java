@@ -860,7 +860,7 @@ public class Menu extends Thread {
                         if (logOut.equals("N")) {
                             exit = true;
                         } else if (logOut.equals("Y")) {
-                            JOptionPane.showMessageDialog(null,THANKS_MSG);
+                            JOptionPane.showMessageDialog(null, THANKS_MSG);
                             exit = false;
                         }
 
@@ -908,7 +908,7 @@ public class Menu extends Thread {
                                 String description = JOptionPane.showInputDialog(null, "What is the calendar description",
                                         "Description", JOptionPane.QUESTION_MESSAGE);
                                 currentUser.createCalendar(currentUser.getStores().get(storeNum), name, description);
-                                JOptionPane.showMessageDialog(null,  "Added Calendar " + name + " to Store " + store.getName(),"Seller",
+                                JOptionPane.showMessageDialog(null, "Added Calendar " + name + " to Store " + store.getName(), "Seller",
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
 
@@ -953,7 +953,7 @@ public class Menu extends Thread {
                                 String description = JOptionPane.showInputDialog(null, "What is the new calendar description",
                                         "Description", JOptionPane.QUESTION_MESSAGE);
                                 currentUser.editCalendar(cal, name, description);
-                                JOptionPane.showMessageDialog(null, "Edited Calendar " + name + " to Store " + store.getName(),"Seller",
+                                JOptionPane.showMessageDialog(null, "Edited Calendar " + name + " to Store " + store.getName(), "Seller",
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
 
@@ -1018,7 +1018,7 @@ public class Menu extends Thread {
                                         null, storeChoices, storeChoices[0]);
 
                                 int storeNum = options.indexOf(storeChoice);
-                                if (storeNum == -1 ) {
+                                if (storeNum == -1) {
                                     JOptionPane.showMessageDialog(null, "Invalid store selection.", "Error", JOptionPane.ERROR_MESSAGE);
                                 }
                                 Store store = currentUser.getStores().get(storeNum);
@@ -1083,7 +1083,7 @@ public class Menu extends Thread {
                     if (logOut.equals("N")) {
                         exit = true;
                     } else if (logOut.equals("Y")) {
-                        JOptionPane.showMessageDialog(null,THANKS_MSG);
+                        JOptionPane.showMessageDialog(null, THANKS_MSG);
                         exit = false;
                     }
                 }

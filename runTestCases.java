@@ -1,4 +1,5 @@
 import org.junit.Test;
+
 import static org.junit.Assert.assertEquals;
 
 public class runTestCases {
@@ -6,7 +7,7 @@ public class runTestCases {
     public void testExpectedOne() {
         // Set the input        
         // Separate each input with a newline (\n). 
-        String input = "Seller\nY\nSeller1\n123\n"; 
+        String input = "Seller\nY\nSeller1\n123\n";
 
         // Pair the input with the expected result
         String expected = "Log in successfully!";

@@ -42,13 +42,16 @@ public class Seller {
     public String getName() {
         return name;
     }
-    public String getRole(){
+
+    public String getRole() {
         return role;
     }
-    public String getUsername(){
+
+    public String getUsername() {
         return username;
     }
-    public String getPassword(){
+
+    public String getPassword() {
         return password;
     }
 
@@ -95,7 +98,7 @@ public class Seller {
             JOptionPane.showMessageDialog(null, "This is appointment #" + incr1 + ": \n" + apptdets.showDetails());
             incr1 += 1;
         }
-        
+
         String appointmentNumStr = JOptionPane.showInputDialog(null, APT_MSG);
         int appointmentNum = Integer.parseInt(appointmentNumStr);
         Appointment actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum - 1);

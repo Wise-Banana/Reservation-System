@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 /**
  * A class for customer extending User
- *
+ * <p>
  * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
@@ -28,7 +28,7 @@ public class Customer {
         this.name = name;
     }
 
-    public String getRole(){
+    public String getRole() {
         return role;
     }
 
@@ -56,11 +56,11 @@ public class Customer {
         this.username = username;
     }
 
-    public void addAppointment(Appointment appointment){
+    public void addAppointment(Appointment appointment) {
         approvedAppointments.add(appointment);
     }
 
-    public void addUnapprovedAppointment(Appointment appointment){
+    public void addUnapprovedAppointment(Appointment appointment) {
         unApprovedAppointments.add(appointment);
     }
 
@@ -74,13 +74,13 @@ public class Customer {
         ArrayList<ArrayList<String>> listOfStores = new ArrayList<>();
 
         int incr1 = 1;
-        for (Seller seller : sellers){
+        for (Seller seller : sellers) {
             sels.add(incr1 + ": " + seller.getName());
 
             int incr2 = 1;
             ArrayList<String> temp = new ArrayList<String>();
 
-            for (Store store : seller.getStores()){
+            for (Store store : seller.getStores()) {
                 temp.add(incr2 + ": " + store.getName());
                 incr2 += 1;
             }
@@ -113,10 +113,10 @@ public class Customer {
 
         Store actualStore = sellers.get(0).getStores().get(0);
         incr1 = 1;
-        for (Seller seller : sellers){
+        for (Seller seller : sellers) {
             int incr2 = 1;
-            for (Store store : seller.getStores()){
-                if (Integer.parseInt(sellerNumber) == incr1 && Integer.parseInt(storeNumber) == incr2){
+            for (Store store : seller.getStores()) {
+                if (Integer.parseInt(sellerNumber) == incr1 && Integer.parseInt(storeNumber) == incr2) {
                     actualStore = store;
                 }
                 incr2 += 1;
@@ -139,8 +139,8 @@ public class Customer {
         for (Cal cal : cals) {
             incr1 += 1;
             ArrayList<Appointment> appDetail = cal.getAppointments();
-            for (Appointment appDeets: appDetail) {
-                if (appDeets.isTimeSlotAvailable(startTime, endTime, date)){
+            for (Appointment appDeets : appDetail) {
+                if (appDeets.isTimeSlotAvailable(startTime, endTime, date)) {
                     appDeets.addBooking(this);
                     cal.addAppointment(appDeets);
                     actualStore.addCustomer(this);
@@ -152,21 +152,21 @@ public class Customer {
 
     // Cancel the appointments
     public void cancelAppointment(Appointment appointment, ArrayList<Seller> sellers) {
-        for (Appointment appt : approvedAppointments){
-            if (appt.equals(appointment)){
+        for (Appointment appt : approvedAppointments) {
+            if (appt.equals(appointment)) {
                 approvedAppointments.remove(appointment);
             }
         }
-        for (Appointment appt : unApprovedAppointments){
-            if (appt.equals(appointment)){
+        for (Appointment appt : unApprovedAppointments) {
+            if (appt.equals(appointment)) {
                 unApprovedAppointments.remove(appointment);
             }
         }
-        for (Seller seller : sellers){
-            for (Store store : seller.getStores()){
-                for (Cal calendar : store.getCalendars()){
-                    for (Appointment appt : calendar.getAppointments()){
-                        if (appt.equals(appointment)){
+        for (Seller seller : sellers) {
+            for (Store store : seller.getStores()) {
+                for (Cal calendar : store.getCalendars()) {
+                    for (Appointment appt : calendar.getAppointments()) {
+                        if (appt.equals(appointment)) {
                             calendar.removeApprovedAppointment(appointment);
                         }
                     }
@@ -176,7 +176,7 @@ public class Customer {
     }
 
     // Reschedule the appointments
-    public synchronized void reschedule(ArrayList<Seller> sellers){
+    public synchronized void reschedule(ArrayList<Seller> sellers) {
         // Add the sellers arraylist to the menu
 
         ArrayList<String> sels = new ArrayList<String>();
@@ -184,13 +184,13 @@ public class Customer {
 
         Scanner scanner = new Scanner(System.in);
         int incr1 = 1;
-        for (Seller seller : sellers){
+        for (Seller seller : sellers) {
             sels.add("This is seller #" + incr1 + ": " + seller.getName());
 
             int incr2 = 1;
             ArrayList<String> temp = new ArrayList<String>();
 
-            for (Store store : seller.getStores()){
+            for (Store store : seller.getStores()) {
                 temp.add("This is store #" + incr2 + ": " + store.getName());
                 incr2 += 1;
             }
@@ -206,10 +206,10 @@ public class Customer {
 
         Store actualStore = sellers.get(0).getStores().get(0);
         incr1 = 1;
-        for (Seller seller : sellers){
+        for (Seller seller : sellers) {
             int incr2 = 1;
-            for (Store store : seller.getStores()){
-                if (selNum == incr1 && storeNum == incr2){
+            for (Store store : seller.getStores()) {
+                if (selNum == incr1 && storeNum == incr2) {
                     actualStore = store;
                 }
                 incr2 += 1;
@@ -221,7 +221,7 @@ public class Customer {
         ArrayList<String> approvedApps = new ArrayList<String>();
 
         incr1 = 1;
-        for (Appointment apptdets : approvedAppointments){
+        for (Appointment apptdets : approvedAppointments) {
             approvedApps.add("This is approved appointment #" + incr1 + ": " + apptdets.getAppointmentTitle());
             incr1 += 1;
         }
@@ -232,7 +232,7 @@ public class Customer {
         int oldAppNum = Integer.parseInt(JOptionPane.showInputDialog(null, "Choose which appointment to move by typing the appointment number",
                 "Old Appointment Number Selection", JOptionPane.QUESTION_MESSAGE));
 
-        approvedAppointments.remove(oldAppNum-1);
+        approvedAppointments.remove(oldAppNum - 1);
 
         actualStore.displayAppointments();
         int calNum = Integer.parseInt(JOptionPane.showInputDialog(null, "Enter the calendar number for the new " +
@@ -266,7 +266,7 @@ public class Customer {
         }
     }
 
-    public synchronized void displayApprovedAppointments(){
+    public synchronized void displayApprovedAppointments() {
         ArrayList<String> apdet = new ArrayList<String>();
 
         int incr = 1;
