@@ -724,7 +724,7 @@ public class Menu extends Thread {
                     System.out.println(role);
                     if (role.equalsIgnoreCase("Customer")) {
                         Customer currentUser = menu.getCurrentCustomer();
-                        System.out.println(currentUser.getName());
+                        JOptionPane.showMessageDialog(null,currentUser.getName());
                         // Where the customer menu starts
                         JOptionPane.showMessageDialog(null, CUSTOMER_MSG, "Menu",
                                 JOptionPane.INFORMATION_MESSAGE);
