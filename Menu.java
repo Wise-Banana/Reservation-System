@@ -1058,7 +1058,8 @@ public class Menu extends Thread {
                 }
             }
             System.out.println("Connected");
-
+            JOptionPane.showMessageDialog(null, "Connection Successful!\n\nPlease check all your windows for a new GUI\n(may not appear in taskbar/dock)", "Success",
+                    JOptionPane.INFORMATION_MESSAGE);
             System.out.println("Testing");
 
     } // End of main method
