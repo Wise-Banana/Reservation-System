@@ -1060,8 +1060,6 @@ public class Menu extends Thread {
             System.out.println("Connected");
 
             System.out.println("Testing");
-        }
-
 
     } // End of main method
 
