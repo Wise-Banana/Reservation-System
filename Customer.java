@@ -194,8 +194,7 @@ public class Customer {
                 temp.add("This is store #" + incr2 + ": " + store.getName());
                 incr2 += 1;
             }
-            listOfStores.set(incr1, temp);
-
+            listOfStores.add(temp);
             incr1 += 1;
         }
 

@@ -70,7 +70,7 @@ public class Store {
                 temp.add(incr2 + ": " + apptdets.getAppointmentTitle() + "\n" + apptdets.showDetails());
                 incr2 += 1;
             }
-            listOfApps.set(incr1, temp);
+            listOfApps.add(temp);
 
             incr1 += 1;
         }
