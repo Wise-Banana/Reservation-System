@@ -1064,18 +1064,19 @@ public class Menu extends Thread {
                                 menu.writeFiles();
                             } else if (selection.equals("5 - View list of approved appointments by store")) {
                                 // View list of approved appointments by store
-                                ArrayList<String> options = new ArrayList<>();
+                                ArrayList<String> options5 = new ArrayList<>();
                                 int incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
-                                    options.add("Store #" + incr1 + ": " + store.getName());
+                                    options5.add("Store #" + incr1 + ": " + store.getName());
+                                    incr1 += 1;
                                 }
-                                String[] storeChoices = new String[options.size()];
-                                storeChoices = options.toArray(storeChoices);
+                                String[] storeChoices = new String[options5.size()];
+                                storeChoices = options5.toArray(storeChoices);
                                 String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum =  options.indexOf(storeChoice);
+                                int storeNum =  options5.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 for (Cal calendar : store.getCalendars()) {
