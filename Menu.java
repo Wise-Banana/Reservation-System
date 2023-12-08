@@ -661,11 +661,21 @@ public class Menu extends Thread {
                     // login the account
                     if (menu.logIn(username, password)) {
 
+                        JFrame frame = new JFrame();
+                        frame.setAlwaysOnTop(true);
+                        frame.toFront();
+                        frame.requestFocus();
+
                         menu.initiateUser(username, password, role);
                         JOptionPane.showMessageDialog(null, "Welcome User" + username, "Welcome",
                                 JOptionPane.INFORMATION_MESSAGE);
 
                     } else {
+                        JFrame frame = new JFrame();
+                        frame.setAlwaysOnTop(true);
+                        frame.toFront();
+                        frame.requestFocus();
+
                         JOptionPane.showMessageDialog(null, "Account log in failed", "Error",
                                 JOptionPane.INFORMATION_MESSAGE);
                         continue;
