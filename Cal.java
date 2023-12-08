@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.util.*;
 import java.time.LocalDateTime;
 
@@ -64,8 +65,8 @@ public class Cal {
         for (Appointment appointment : this.appointments) {
             details.append(appointment.showDetails());
         }
+        JOptionPane.showMessageDialog(null,details.toString());
         return details.toString();
-
     }
 
     public void removeApprovedAppointment(Appointment appointment) {
