@@ -1005,6 +1005,7 @@ public class Menu extends Thread {
                                 int incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
                                     options.add("Store #" + incr1 + ": " + store.getName());
+                                    incr1++;
                                 }
 
                                 String[] storeChoices = new String[options.size()];
@@ -1019,13 +1020,14 @@ public class Menu extends Thread {
                                 System.out.println("These are your Unapproved Appointments: ");
 
                                 ArrayList<String> options4 = new ArrayList<>();
-                                incr1 = 0;
+                                incr1 = 1;
                                 for (Appointment app : store.getUnApprovedAppointments()) {
                                     options4.add("Appointment #" + incr1 + ": " + app.getAppointmentTitle());
                                     incr1++;
                                 }
                                 String[] appChoices = new String[options4.size()];
                                 appChoices = options4.toArray(appChoices);
+
                                 String appChoice = (String) JOptionPane.showInputDialog(null, "Choose the Appointment" +
                                                 " to Approve or Reject:",
                                         "Unapproved Appointments", JOptionPane.QUESTION_MESSAGE,
