@@ -986,7 +986,7 @@ public class Menu extends Thread {
                             } else if (selection.equals("7 - Move a customers appointment to a different slot in the same store")) { // Move a customers appointment to a different slot in the same store
                                 currentUser.reschedule(customers, sellers);
                             } else if (selection.equals("8 - Edit your account")) { // Edit the account
-
+                                //TODO - Copy old file information into a new file with new username and delete old file
                                 String oldUsername = JOptionPane.showInputDialog(null, "Enter your old username: ",
                                         "Name", JOptionPane.QUESTION_MESSAGE);
                                 String newUsername = JOptionPane.showInputDialog(null, "Enter your new username: ",
