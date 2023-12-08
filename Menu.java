@@ -986,7 +986,7 @@ public class Menu extends Thread {
                             } else if (selection.equals("7 - Move a customers appointment to a different slot in the same store")) { // Move a customers appointment to a different slot in the same store
                                 currentUser.reschedule(customers, sellers);
                             } else if (selection.equals("8 - Edit your account")) { // Edit the account
-                                //TODO - Copy old file information into a new file with new username and delete old file
+
                                 String oldUsername = JOptionPane.showInputDialog(null, "Enter your old username: ",
                                         "Name", JOptionPane.QUESTION_MESSAGE);
                                 String newUsername = JOptionPane.showInputDialog(null, "Enter your new username: ",
@@ -1058,8 +1058,7 @@ public class Menu extends Thread {
                 }
             }
             System.out.println("Connected");
-            JOptionPane.showMessageDialog(null, "Connection Successful!\n\nPlease check all your windows for a new GUI\n(may not appear in taskbar/dock)", "Success",
-                    JOptionPane.INFORMATION_MESSAGE);
+
             System.out.println("Testing");
 
     } // End of main method
