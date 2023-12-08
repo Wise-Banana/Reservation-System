@@ -1068,7 +1068,6 @@ public class Menu extends Thread {
                                 int incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
                                     options.add("Store #" + incr1 + ": " + store.getName());
-                                    incr1++;
                                 }
                                 String[] storeChoices = new String[options.size()];
                                 storeChoices = options.toArray(storeChoices);
