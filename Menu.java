@@ -644,6 +644,11 @@ public class Menu extends Thread {
         }
         System.out.println("AAAAAAAAAAA");
 
+        JFrame frame = new JFrame();
+        frame.setAlwaysOnTop(true);
+        frame.toFront();
+        frame.requestFocus();
+
         JOptionPane.showMessageDialog(null, WELCOME_MSG, "Welcome",
                 JOptionPane.INFORMATION_MESSAGE);
         System.out.println("AAAAAAAAAAA");
@@ -803,8 +808,23 @@ public class Menu extends Thread {
                                 
                             } else if (selection.equals("4 - View currently approved appointments")) { 
                                 // View currently approved appointments
-                                currentUser.getApprovedAppointments();
-                                
+                                ArrayList<String> options4 = new ArrayList<>();
+                                int incr1 = 1;
+                                for (Appointment app : currentUser.getApprovedAppointments()) {
+                                    options4.add("Appointment #" + incr1 + ": " + app.getAppointmentTitle());
+                                    incr1++;
+                                }
+
+                                String[] appointmentChoices = new String[options4.size()];
+                                appointmentChoices = options4.toArray(appointmentChoices);
+                                String appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the " +
+                                                "Appointment you want to view:",
+                                        "Calendar", JOptionPane.QUESTION_MESSAGE,
+                                        null, appointmentChoices, appointmentChoices[0]);
+                                int appNum = options4.indexOf(appointmentChoice);
+                                Appointment app = currentUser.getApprovedAppointments().get(appNum);
+
+                                app.showDetails();
                             } else if (selection.equals("5 - Reschedule an appointment")) { 
                                 // Reschedule an appointment
                                 currentUser.reschedule(sellers);
@@ -950,6 +970,7 @@ public class Menu extends Thread {
                                 int incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
                                     options.add("Store #" + incr1 + ": " + store.getName());
+                                    incr1++;
                                 }
                                 String[] storeChoices = new String[options.size()];
                                 storeChoices = options.toArray(storeChoices);
@@ -963,7 +984,7 @@ public class Menu extends Thread {
                                 System.out.println("These are your calendars: ");
 
                                 ArrayList<String> options1 = new ArrayList<>();
-                                incr1 = 0;
+                                incr1 = 1;
                                 for (Cal cal : store.getCalendars()) {
                                     options1.add("Calendar #" + incr1 + ": " + cal.getTitle());
                                     incr1++;
@@ -979,13 +1000,67 @@ public class Menu extends Thread {
                                 currentUser.deleteCalendar(cal);
                                 menu.writeFiles();
                             } else if (selection.equals("4 - Approve/Decline customer requests")) { // Approve/Decline customer requests
-                        /*for (Store store : currentUser.getStores()){
-                            for (Calendar calendar: store.getCalendars()){
-                                for (AppointmentDetails apptdets : calendar.getUnapprovedAppointments()){
-                                    currentUser.confirmAppointment(apptdets);
+
+                                ArrayList<String> options = new ArrayList<>();
+                                int incr1 = 1;
+                                for (Store store : currentUser.getStores()) {
+                                    options.add("Store #" + incr1 + ": " + store.getName());
                                 }
-                            }
-                        }*/
+
+                                String[] storeChoices = new String[options.size()];
+                                storeChoices = options.toArray(storeChoices);
+                                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                                        "Seller", JOptionPane.QUESTION_MESSAGE,
+                                        null, storeChoices, storeChoices[0]);
+
+                                int storeNum = options.indexOf(storeChoice);
+                                Store store = currentUser.getStores().get(storeNum);
+
+                                System.out.println("These are your Unapproved Appointments: ");
+
+                                ArrayList<String> options4 = new ArrayList<>();
+                                incr1 = 0;
+                                for (Appointment app : store.getUnApprovedAppointments()) {
+                                    options4.add("Appointment #" + incr1 + ": " + app.getAppointmentTitle());
+                                    incr1++;
+                                }
+                                String[] appChoices = new String[options4.size()];
+                                appChoices = options4.toArray(appChoices);
+                                String appChoice = (String) JOptionPane.showInputDialog(null, "Choose the Appointment" +
+                                                " to Approve or Reject:",
+                                        "Unapproved Appointments", JOptionPane.QUESTION_MESSAGE,
+                                        null, appChoices, appChoices[0]);
+                                int appNum = options4.indexOf(appChoice);
+                                Appointment appointment = store.getUnApprovedAppointments().get(appNum);
+
+
+                                Object[] whatToDo = {"Approve", "Reject"};
+
+                                // Show the option dialog
+                                int choice = JOptionPane.showOptionDialog(
+                                        null,                      // Parent component
+                                        "Would you like to Approve or Reject the Selected Appointment?",      // Message
+                                        "Approve or Reject Choice",  // Title
+                                        JOptionPane.YES_NO_OPTION,// Option type
+                                        JOptionPane.QUESTION_MESSAGE, // Message type
+                                        null,                      // Icon (default)
+                                        whatToDo,                   // Options
+                                        whatToDo[0]);               // Default option
+
+                                if (choice == JOptionPane.YES_OPTION) {
+                                    System.out.println("User chose to Approve");
+                                    store.approveAppointment(appointment);
+
+                                } else if (choice == JOptionPane.NO_OPTION) {
+                                    System.out.println("User chose to Reject");
+                                    store.declineAppointment(appointment);
+
+                                } else {
+                                    System.out.println("User closed the dialog");
+                                    // User closed the dialog (X button)
+
+                                }
+
                                 menu.writeFiles();
                             } else if (selection.equals("5 - View list of approved appointments by store")) {
                                 // View list of approved appointments by store
