@@ -149,12 +149,12 @@ public class Menu extends Thread {
                             calendar = new Cal(splitList2[1], splitList2[2]);
                             currCalendar = splitList2[1];
                         }
-                        if (splitList2[1] != currCalendar) {
+                        if (!(splitList2[1].equals(currCalendar))) {
                             store.addCalendar(calendar);
                             calendar = new Cal(splitList2[1], splitList2[2]);
                             currCalendar = splitList2[1];
                         }
-                        if (splitList2[0] != currStore) {
+                        if (!(splitList2[0].equals(currStore))) {
                             newSeller.addStore(store);
                             store = new Store(splitList2[0]);
                             currStore = splitList2[0];
@@ -737,7 +737,7 @@ public class Menu extends Thread {
 
                             if (selection.equals("1 - View a calendar for a store")) { // View a calendar for a store
                                 ArrayList<String> options = new ArrayList<>();
-                                int incr1 = 0;
+                                int incr1 = 1;
                                 for (Seller seller : sellers) {
                                     options.add("Seller #" + incr1 + ": " + seller.getName());
                                     incr1++;
@@ -762,7 +762,7 @@ public class Menu extends Thread {
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
                                 int storeNum = options2.indexOf(storeChoice);
-                                Store store = seller.getStores().get(storeNum - 1);
+                                Store store = seller.getStores().get(storeNum);
 
                                 ArrayList<String> options3 = new ArrayList<>();
                                 incr1 = 1;
@@ -776,11 +776,14 @@ public class Menu extends Thread {
                                         "Calendar", JOptionPane.QUESTION_MESSAGE,
                                         null, calendarChoices, calendarChoices[0]);
                                 int calendarNum = options3.indexOf(calendarChoice);
-                                Cal calendar = store.getCalendars().get(calendarNum - 1);
+                                Cal calendar = store.getCalendars().get(calendarNum);
 
-                                calendar.showCalendar();
+                                String output = calendar.showCalendar();
+                                JOptionPane.showMessageDialog(null, output, "Calendar",
+                                        JOptionPane.INFORMATION_MESSAGE);
                             } else if (selection.equals("2 - Make an appointment request")) { // Make an appointment request
                                 currentUser.makeAppointment(sellers);
+                                menu.writeFiles();
                             } else if (selection.equals("3 - Cancel an appointment request")) { // Cancel an appointment request
                                 currentUser.displayApprovedAppointments();
                                 String appointmentNum = JOptionPane.showInputDialog(null, "Choose an " +
@@ -837,7 +840,7 @@ public class Menu extends Thread {
                                 System.out.println(INVALID_MSG);
                                 continue;
                             }
-                            contCustomerMenu = false;
+                            //contCustomerMenu = false;
                         }
 
                     } else if (role.equalsIgnoreCase("Seller")) {
@@ -879,7 +882,7 @@ public class Menu extends Thread {
                                         "Name", JOptionPane.QUESTION_MESSAGE);
                                 String description = JOptionPane.showInputDialog(null, "What is the calendar description",
                                         "Description", JOptionPane.QUESTION_MESSAGE);
-                                currentUser.createCalendar(currentUser.getStores().get(storeNum - 1), name, description);
+                                currentUser.createCalendar(currentUser.getStores().get(storeNum), name, description);
                                 JOptionPane.showMessageDialog(null, SELLER_MSG, "Added Calendar " + name + " to Store " + store.getName(),
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
@@ -899,7 +902,7 @@ public class Menu extends Thread {
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 ArrayList<String> options1 = new ArrayList<>();
-                                incr1 = 0;
+                                incr1 = 1;
                                 for (Cal cal : store.getCalendars()) {
                                     options1.add("Calendar #" + incr1 + ": " + cal.getTitle());
                                     incr1++;
@@ -1022,7 +1025,7 @@ public class Menu extends Thread {
                                 System.out.println(INVALID_MSG);
                                 continue;
                             }
-                            contSellerMenu = false;
+                            //contSellerMenu = false;
                         }
 
                     }

@@ -66,88 +66,67 @@ public class Customer {
 
     // Make the appointments
     public synchronized void makeAppointment(ArrayList<Seller> sellers) {
-        Scanner scanner = new Scanner(System.in);
 
-        // Prints out the sellers and the stores
-
-        ArrayList<String> sels = new ArrayList<String>();
-        ArrayList<ArrayList<String>> listOfStores = new ArrayList<>();
-
+        ArrayList<String> options = new ArrayList<>();
         int incr1 = 1;
         for (Seller seller : sellers) {
-            sels.add(incr1 + ": " + seller.getName());
-
-            int incr2 = 1;
-            ArrayList<String> temp = new ArrayList<String>();
-
-            for (Store store : seller.getStores()) {
-                temp.add(incr2 + ": " + store.getName());
-                incr2 += 1;
-            }
-            listOfStores.set(incr1, temp);
-
-            incr1 += 1;
+            options.add("Seller #" + incr1 + ": " + seller.getName());
+            incr1++;
         }
+        String[] sellerChoices = new String[options.size()];
+        sellerChoices = options.toArray(sellerChoices);
+        String sellerChoice = (String) JOptionPane.showInputDialog(null, "Choose the seller:",
+                "Seller", JOptionPane.QUESTION_MESSAGE,
+                null, sellerChoices, sellerChoices[0]);
+        int sellerNum = options.indexOf(sellerChoice);
+        Seller seller = sellers.get(sellerNum);
 
-        String[] calsArray = sels.toArray(new String[0]);
+        ArrayList<String> options2 = new ArrayList<>();
+        incr1 = 1;
+        for (Store store : seller.getStores()) {
+            options2.add("Store #" + incr1 + ": " + store.getName());
+            incr1++;
+        }
+        String[] storeChoices = new String[options2.size()];
+        storeChoices = options2.toArray(storeChoices);
+        String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                "Store", JOptionPane.QUESTION_MESSAGE,
+                null, storeChoices, storeChoices[0]);
+        int storeNum = options2.indexOf(storeChoice);
+        Store store = seller.getStores().get(storeNum);
 
-        String chosenCal = (String) JOptionPane.showInputDialog(null,
-                "Select the calendar you want", "Calendars",
-                JOptionPane.PLAIN_MESSAGE, null, calsArray, null);
+        ArrayList<String> options3 = new ArrayList<>();
+        incr1 = 1;
+        for (Cal calendar : store.getCalendars()) {
+            options3.add("Calendar #" + incr1 + ": " + calendar.getTitle());
+            incr1++;
+        }
+        String[] calendarChoices = new String[options3.size()];
+        calendarChoices = options3.toArray(calendarChoices);
+        String calendarChoice = (String) JOptionPane.showInputDialog(null, "Choose the calendar:",
+                "Calendar", JOptionPane.QUESTION_MESSAGE,
+                null, calendarChoices, calendarChoices[0]);
+        int calendarNum = options3.indexOf(calendarChoice);
+        Cal calendar = store.getCalendars().get(calendarNum);
 
-        int indexOfCal = sels.indexOf(chosenCal);
-        ArrayList<String> chosenStore = listOfStores.get(indexOfCal);
+        ArrayList<String> options4 = new ArrayList<>();
+        incr1 = 1;
+        for (Appointment appt : calendar.getAppointments()) {
+            options4.add("Appointment #" + incr1 + ": " + appt.getAppointmentTitle());
+            incr1++;
+        }
+        String[] appointmentChoices = new String[options4.size()];
+        appointmentChoices = options4.toArray(appointmentChoices);
+        String appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the appointment:",
+                "Calendar", JOptionPane.QUESTION_MESSAGE,
+                null, appointmentChoices, appointmentChoices[0]);
+        int appointmentNum = options4.indexOf(appointmentChoice);
+        Appointment appointment = calendar.getAppointments().get(appointmentNum);
 
-        JOptionPane.showMessageDialog(null, chosenStore, "Store Details",
+        appointment.addBooking(this);
+
+        JOptionPane.showMessageDialog(null, "Successfully made appointment", "Success",
                 JOptionPane.INFORMATION_MESSAGE);
-
-
-// TODO
-        String sellerNumber = JOptionPane.showInputDialog(null, "Choose a seller number", "Seller Selection",
-                JOptionPane.QUESTION_MESSAGE);
-
-        String storeNumber = JOptionPane.showInputDialog(null, "Choose a store number",
-                "Store Selection", JOptionPane.QUESTION_MESSAGE);
-
-        String[] storeNums = scanner.nextLine().split(",");
-
-        Store actualStore = sellers.get(0).getStores().get(0);
-        incr1 = 1;
-        for (Seller seller : sellers) {
-            int incr2 = 1;
-            for (Store store : seller.getStores()) {
-                if (Integer.parseInt(sellerNumber) == incr1 && Integer.parseInt(storeNumber) == incr2) {
-                    actualStore = store;
-                }
-                incr2 += 1;
-            }
-            incr1 += 1;
-        }
-
-        String startTime = JOptionPane.showInputDialog(null, "Enter a start time", "Start Time Selection",
-                JOptionPane.QUESTION_MESSAGE);
-
-        String endTime = JOptionPane.showInputDialog(null, "Enter an end time", "End Time Selection",
-                JOptionPane.QUESTION_MESSAGE);
-
-        String date = JOptionPane.showInputDialog(null, "Enter the date", "Date Selection",
-                JOptionPane.QUESTION_MESSAGE);
-
-        incr1 = 1;
-        ArrayList<Cal> cals;
-        cals = actualStore.getCalendars();
-        for (Cal cal : cals) {
-            incr1 += 1;
-            ArrayList<Appointment> appDetail = cal.getAppointments();
-            for (Appointment appDeets : appDetail) {
-                if (appDeets.isTimeSlotAvailable(startTime, endTime, date)) {
-                    appDeets.addBooking(this);
-                    cal.addAppointment(appDeets);
-                    actualStore.addCustomer(this);
-                }
-            }
-        }
-        scanner.close();
     }
 
     // Cancel the appointments
