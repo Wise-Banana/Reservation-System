@@ -34,6 +34,20 @@ public class Store {
         return calendars;
     }
 
+    public ArrayList<Appointment> getUnApprovedAppointments() {
+        return unApprovedAppointments;
+    }
+
+    public void approveAppointment(Appointment app) {
+        this.unApprovedAppointments.remove(app);
+        this.approvedAppointments.add(app);
+    }
+
+    public void declineAppointment(Appointment app) {
+        this.unApprovedAppointments.remove(app);
+        this.declinedAppointments.add(app);
+    }
+
     public void deleteCalendar(Cal calendar) {
         for (Cal calendar1 : calendars) {
             if (calendar1 == calendar) {
