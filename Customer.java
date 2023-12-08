@@ -227,8 +227,8 @@ public class Customer {
 
         options = new ArrayList<>();
         incr1 = 1;
-        for (Seller seller : sellers) {
-            options.add("Seller #" + incr1 + ": " + seller.getName());
+        for (Seller seller1 : sellers) {
+            options.add("Seller #" + incr1 + ": " + seller1.getName());
             incr1++;
         }
         sellerChoices = new String[options.size()];
@@ -241,8 +241,8 @@ public class Customer {
 
         options2 = new ArrayList<>();
         incr1 = 1;
-        for (Store store : seller.getStores()) {
-            options2.add("Store #" + incr1 + ": " + store.getName());
+        for (Store store1 : seller.getStores()) {
+            options2.add("Store #" + incr1 + ": " + store1.getName());
             incr1++;
         }
         storeChoices = new String[options2.size()];
@@ -255,8 +255,8 @@ public class Customer {
 
         options3 = new ArrayList<>();
         incr1 = 1;
-        for (Cal calendar : store.getCalendars()) {
-            options3.add("Calendar #" + incr1 + ": " + calendar.getTitle());
+        for (Cal calendar1 : store.getCalendars()) {
+            options3.add("Calendar #" + incr1 + ": " + calendar1.getTitle());
             incr1++;
         }
         calendarChoices = new String[options3.size()];
@@ -269,8 +269,8 @@ public class Customer {
 
         options4 = new ArrayList<>();
         incr1 = 1;
-        for (Appointment appt : calendar.getAppointments()) {
-            options4.add("Appointment #" + incr1 + ": " + appt.getAppointmentTitle());
+        for (Appointment appt1 : calendar.getAppointments()) {
+            options4.add("Appointment #" + incr1 + ": " + appt1.getAppointmentTitle());
             incr1++;
         }
         appointmentChoices = new String[options4.size()];
