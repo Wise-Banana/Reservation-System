@@ -824,7 +824,9 @@ public class Menu extends Thread {
                                 int appNum = options4.indexOf(appointmentChoice);
                                 Appointment app = currentUser.getApprovedAppointments().get(appNum);
 
-                                app.showDetails();
+                                String details = app.showDetails();
+                                JOptionPane.showMessageDialog(null, details, "Appointment",
+                                        JOptionPane.INFORMATION_MESSAGE);
                             } else if (selection.equals("5 - Reschedule an appointment")) { 
                                 // Reschedule an appointment
                                 currentUser.reschedule(sellers);
@@ -901,6 +903,8 @@ public class Menu extends Thread {
                                 int incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
                                     options.add("Store #" + incr1 + ": " + store.getName());
+                                    incr1++;
+                                    System.out.println(incr1);
                                 }
                                 String[] storeChoices = new String[options.size()];
                                 storeChoices = options.toArray(storeChoices);
