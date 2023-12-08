@@ -95,7 +95,7 @@ public class Seller {
 
         incr1 = 1;
         for (Appointment apptdets : actualCustomer.getApprovedAppointments()) {
-            JOptionPane.showMessageDialog(null, "This is appointment #" + incr1 + ": \n" + apptdets.showDetails());
+            JOptionPane.showMessageDialog(null, "This is appointment #" + incr1 + ": \n" + apptdets.showDetails() +"\n");
             incr1 += 1;
         }
 
