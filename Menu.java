@@ -839,7 +839,6 @@ public class Menu extends Thread {
                                 // Delete the account
                                 String username = JOptionPane.showInputDialog(null, "Enter your username: ", "Customer",
                                         JOptionPane.INFORMATION_MESSAGE);
-                                String username = scanner.nextLine();
                                 if (menu.deleteAccount(username)) {
                                     JOptionPane.showMessageDialog(null, "Account deleted successfully", "Error",
                                             JOptionPane.INFORMATION_MESSAGE);
