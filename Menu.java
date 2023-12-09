@@ -516,6 +516,11 @@ public class Menu extends Thread {
 
                 JOptionPane.showMessageDialog(null, outputAppointments, "Appointments",
                         JOptionPane.INFORMATION_MESSAGE);
+
+                String cont = JOptionPane.showInputDialog(null,"Do you want to choose another store: (Y/N)");
+                if (cont.equals("N")) {
+                    break;
+                }
             }
         }
     }
