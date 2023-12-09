@@ -467,9 +467,8 @@ public class Menu extends Thread {
 
     // List the customer statistics
     public synchronized void listStatisticsCustomer(Customer customer) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Do you want to sort the dashboard: (Y/N) ");
-        String sort = scanner.nextLine();
+        String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
+                "Customer", JOptionPane.QUESTION_MESSAGE);
         if (sort.equals("N")) {
             while (true) {
                 JOptionPane.showMessageDialog(null,"Here are your stores:");
@@ -480,7 +479,7 @@ public class Menu extends Thread {
                         incr1 += 1;
                     }
                 }
-                int storeNum  = Integer.parseInt(JOptionPane.showMessageDialog(null,"Choose a store number: "));
+                int storeNum  = Integer.parseInt(JOptionPane.showInputDialog(null,"Choose a store number: "));
 
                 Store actualStore = seller.getStores().get(storeNum - 1);
 
