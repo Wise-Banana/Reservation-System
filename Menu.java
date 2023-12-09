@@ -415,8 +415,8 @@ public class Menu extends Thread {
             while (true) {
                 ArrayList<String> options = new ArrayList<>();
                 int incr1 = 1;
-                for (Seller seller : sellers) {
-                    options.add("Seller #" + incr1 + ": " + seller.getName());
+                for (Seller seller1 : sellers) {
+                    options.add("Seller #" + incr1 + ": " + seller1.getName());
                     incr1++;
                 }
                 String[] sellerChoices = new String[options.size()];
