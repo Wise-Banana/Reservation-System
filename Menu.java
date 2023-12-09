@@ -484,7 +484,7 @@ public class Menu extends Thread {
                         incr1 += 1;
                     }
                 }
-                int storeNum  = Integer.parseInt(JOptionPane.showMessageDialog(null,"Choose a store number: "));
+                int storeNum  = Integer.parseInt(JOptionPane.showInputDialog(null,"Choose a store number: "));
 
                 Store actualStore = seller.getStores().get(storeNum - 1);
 
@@ -501,7 +501,7 @@ public class Menu extends Thread {
 
                 incr1 = 0;
                 for (Appointment appt : appointments) {
-                    System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of bookings: " + apptFrequency.get(incr1));
+                    JOptionPane.showMessageDialog(null,"Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of bookings: " + apptFrequency.get(incr1));
                     incr1++;
                 }
             }
