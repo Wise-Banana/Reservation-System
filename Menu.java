@@ -968,29 +968,44 @@ public class Menu extends Thread {
 
                             } else if (selection.equals("6 - View an information dashboard by store")) {
                                 // View an information dashboard by store
+                                //List of customers and the number of approved appointments by store
 
-                                // View list of approved appointments by store
-                                ArrayList<String> options5 = new ArrayList<>();
+                                ArrayList<String> options6 = new ArrayList<>();
+                                ArrayList<Integer> numCust6 = new ArrayList<>();
+                                ArrayList<Integer> numApps6 = new ArrayList<>();
+
                                 int incr1 = 1;
                                 for (Store store : currentUser.getStores()) {
-                                    options5.add("Store #" + incr1 + ": " + store.getName());
+                                    options6.add("Store #" + incr1 + ": " + store.getName());
+                                    numCust6.add(store.getCustomers().size());
+                                    numApps6.add(store.getApprovedAppointments().size() + store.getUnApprovedAppointments().size());
                                     incr1 += 1;
                                 }
-                                String[] storeChoices = new String[options5.size()];
-                                storeChoices = options5.toArray(storeChoices);
+
+                                ArrayList<String> options6Final = new ArrayList<>();
+                                ArrayList<Integer> numCust6Final = new ArrayList<>();
+                                ArrayList<Integer> numApps6Final = new ArrayList<>();
+
+                                int index = 0;
+                                while(numApps6.get()){
+
+
+
+
+                                }
+
+
+                                String[] storeChoices = new String[options6.size()];
+                                storeChoices = options6.toArray(storeChoices);
                                 String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum =  options5.indexOf(storeChoice);
+                                int storeNum =  options6.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
-                                for (Cal calendar : store.getCalendars()) {
-                                    calendar.showCalendar();
-                                }
 
-
-
+                                // Most popular appointment windows by store -- Same as the one in Customer
                                 menu.listStatisticsSeller(currentUser);
 
 

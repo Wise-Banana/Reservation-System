@@ -38,6 +38,10 @@ public class Store {
         return unApprovedAppointments;
     }
 
+    public ArrayList<Appointment> getApprovedAppointments() {
+        return approvedAppointments;
+    }
+
     public void approveAppointment(Appointment app) {
         this.unApprovedAppointments.remove(app);
         this.approvedAppointments.add(app);
