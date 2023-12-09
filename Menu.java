@@ -8,6 +8,10 @@ import java.io.FileWriter;
 import java.io.IOException;
 import javax.swing.*;
 
+
+
+
+
 /**
  * A class for the menu selection
  * <p>
@@ -1102,6 +1106,12 @@ public class Menu extends Thread {
                                 // View an information dashboard by store
                                 menu.listStatisticsSeller(currentUser);
 
+
+
+
+
+
+
                             } else if (selection.equals("7 - Move a customers appointment to a different slot in the same store")) {
                                 // Move a customers appointment to a different slot in the same store
                                 currentUser.reschedule(customers, sellers);
@@ -1153,7 +1163,7 @@ public class Menu extends Thread {
                     }
                     String logOut = JOptionPane.showInputDialog(null, "Do you want to log out? (Y/N)",
                             "Next", JOptionPane.QUESTION_MESSAGE);
-                    if (logOut.equals("Y")) {
+                    if (logOut.equalsIgnoreCase("Y")) {
                         JOptionPane.showMessageDialog(null, THANKS_MSG);
                         exit = false;
                     } else if (logOut.equals("N")) {
