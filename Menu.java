@@ -478,32 +478,46 @@ public class Menu extends Thread {
         String sort = scanner.nextLine();
         if (sort.equals("N")) {
             while (true) {
-                JOptionPane.showMessageDialog(null,"Here are your stores:");
+                ArrayList<String> options = new ArrayList<>();
                 int incr1 = 1;
                 for (Seller seller : sellers) {
-                    for (Store store : seller.getStores()) {
-                        JOptionPane.showInputDialog(null,"Store Number: " + incr1 + " | Store Name: " + store.getName() + " | Number of customers: " + store.getCustomers().size());
-                        incr1 += 1;
-                    }
+                    options.add("Seller #" + incr1 + ": " + seller.getName());
+                    incr1++;
                 }
-                int storeNum  = Integer.parseInt(JOptionPane.showMessageDialog(null,"Choose a store number: "));
+                String[] sellerChoices = new String[options.size()];
+                sellerChoices = options.toArray(sellerChoices);
+                String sellerChoice = (String) JOptionPane.showInputDialog(null, "Choose the seller:",
+                        "Seller", JOptionPane.QUESTION_MESSAGE,
+                        null, sellerChoices, sellerChoices[0]);
+                int sellerNum = options.indexOf(sellerChoice);
+                Seller seller = sellers.get(sellerNum);
 
-                Store actualStore = seller.getStores().get(storeNum - 1);
+                ArrayList<String> options2 = new ArrayList<>();
+                incr1 = 1;
+                for (Store store : seller.getStores()) {
+                    options2.add("Store #" + incr1 + ": " + store.getName() + " | # of customers: " + store.getCustomers().size());
+                    incr1++;
+                }
+                String[] storeChoices = new String[options2.size()];
+                storeChoices = options2.toArray(storeChoices);
+                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                        "Store", JOptionPane.QUESTION_MESSAGE,
+                        null, storeChoices, storeChoices[0]);
+                int storeNum = options2.indexOf(storeChoice);
+                Store store = seller.getStores().get(storeNum);
 
                 ArrayList<Appointment> appointments = new ArrayList<>();
-                ArrayList<Integer> apptFrequency = new ArrayList<>();
-                for (Cal cal : actualStore.getCalendars()) {
+                for (Cal cal : store.getCalendars()){
                     for (Appointment appt : cal.getAppointments()) {
                         appointments.add(appt);
-                        int approvedBookings = appt.getApprovedBookings().size();
-                        int unapprovedBookings = appt.getUnapprovedBookings().size();
-                        apptFrequency.add(approvedBookings + unapprovedBookings);
+
                     }
                 }
 
-                incr1 = 0;
-                for (Appointment appt : appointments) {
-                    System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of bookings: " + apptFrequency.get(incr1));
+                incr1 = 1;
+                String outputAppointments = "";
+                for (Appointment appt : appointments){
+                    outputAppointments += ("Appointment #" + incr1 + ": " + appt.getAppointmentTitle() + " | # of bookings: " + (appt.getApprovedBookings().size() + appt.getUnapprovedBookings().size()));
                     incr1++;
                 }
             }
