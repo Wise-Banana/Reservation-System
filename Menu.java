@@ -590,21 +590,19 @@ public class Menu extends Thread {
 
     // List the customer statistics
     public synchronized void listStatisticsCustomer(Customer customer) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Do you want to sort the dashboard: (Y/N) ");
-        String sort = scanner.nextLine();
+        String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
+                "Customer", JOptionPane.QUESTION_MESSAGE);
         if (sort.equals("N")) {
             while (true) {
-                System.out.println("Here are your stores:");
+                JOptionPane.showMessageDialog(null,"Here are your stores:");
                 int incr1 = 1;
                 for (Seller seller : sellers) {
                     for (Store store : seller.getStores()) {
-                        System.out.println("Store Number: " + incr1 + " | Store Name: " + store.getName() + " | Number of customers: " + store.getCustomers().size());
+                        JOptionPane.showInputDialog(null,"Store Number: " + incr1 + " | Store Name: " + store.getName() + " | Number of customers: " + store.getCustomers().size());
+                        incr1 += 1;
                     }
                 }
-                System.out.println("Choose a store number: ");
-                int storeNum = scanner.nextInt();
-                scanner.nextLine();
+                int storeNum  = Integer.parseInt(JOptionPane.showMessageDialog(null,"Choose a store number: "));
 
                 Store actualStore = seller.getStores().get(storeNum - 1);
 
@@ -626,7 +624,6 @@ public class Menu extends Thread {
                 }
             }
         }
-        scanner.close();
     }
 
     public void run() {
