@@ -23,6 +23,7 @@ import javax.swing.*;
  */
 
 public class Menu extends Thread {
+    private String AAAAA;
 
     // To make the main method synchronized
     private static Object checker = new Object();
