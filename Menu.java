@@ -180,47 +180,6 @@ public class Menu extends Thread {
         }
     }
 
-    /* write files method does this
-    // Store users' information
-    public synchronized void storeUserInfo() {
-        try {
-            BufferedWriter bw = new BufferedWriter(new FileWriter(USER_FILE));
-            for (Customer customer : customers) {
-                bw.write(customer.getUsername() + "," + customer.getPassword() + "," + customer.getRole() + "," + customer.getName());
-                bw.newLine();
-            }
-            for (Seller seller : sellers) {
-                bw.write(seller.getUsername() + "," + seller.getPassword() + "," + seller.getRole() + "," + seller.getName());
-            }
-            bw.flush();
-            bw.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-    }
-    */
-
-    // I think read files does the same thing but all together
-    /*
-    // Read user information
-    public synchronized void readUserInfo() {
-        try {
-            BufferedReader br = new BufferedReader(new FileReader(USER_FILE));
-            String line;
-            while ((line = br.readLine()) != null) {
-                String[] userDetail = line.split(",");
-                if (userDetail.length == 3) {
-                    users.add(new User(userDetail[0], userDetail[1], userDetail[2]));
-                }
-            }
-            br.close();
-        } catch (IOException e) {
-            System.out.println("Cannot from User.csv");
-        }
-    }
-    */
-
 
     // Add user information
     public synchronized boolean addUser(String username, String password, String role, String name) {
@@ -408,7 +367,7 @@ public class Menu extends Thread {
 
     // List the seller statistics
     public synchronized void listStatisticsSeller(Seller seller) {
-        Scanner scanner = new Scanner(System.in);
+        /*Scanner scanner = new Scanner(System.in);
         System.out.println("Do you want to sort the dashboard: (Y/N) ");
         String sort = scanner.nextLine();
         if (sort.equals("N")) {
@@ -462,7 +421,7 @@ public class Menu extends Thread {
                 }
             }
         }
-        scanner.close();
+        scanner.close();*/
     }
 
     // List the customer statistics
@@ -510,7 +469,7 @@ public class Menu extends Thread {
                 incr1 = 1;
                 String outputAppointments = "";
                 for (Appointment appt : appointments){
-                    outputAppointments += ("Appointment #" + incr1 + ": " + appt.getAppointmentTitle() + " | # of bookings: " + (appt.getApprovedBookings().size() + appt.getUnapprovedBookings().size()));
+                    outputAppointments += ("Appointment #" + incr1 + ": " + appt.getAppointmentTitle() + " | # of bookings: " + (appt.getApprovedBookings().size() + appt.getUnapprovedBookings().size()) + "\n");
                     incr1++;
                 }
 
@@ -523,6 +482,7 @@ public class Menu extends Thread {
                 }
             }
         }
+
     }
 
     public void run() {
@@ -1007,6 +967,7 @@ public class Menu extends Thread {
                                 ArrayList<Integer> numCust6Final = new ArrayList<>();
                                 ArrayList<Integer> numApps6Final = new ArrayList<>();
 
+                                /* - just for debugging purposes can remove if editing
                                 int index = 0;
                                 while(numApps6.get()){
 
@@ -1014,7 +975,7 @@ public class Menu extends Thread {
 
 
                                 }
-
+                                */
 
                                 String[] storeChoices = new String[options6.size()];
                                 storeChoices = options6.toArray(storeChoices);
@@ -1027,7 +988,8 @@ public class Menu extends Thread {
 
 
                                 // Most popular appointment windows by store -- Same as the one in Customer
-                                menu.listStatisticsSeller(currentUser);
+
+                                //menu.listStatisticsSeller(currentUser); -- don't need this method if all the logic is here
 
 
                             } else if (selection.equals("7 - Move a customers appointment to a different slot in the same store")) {
