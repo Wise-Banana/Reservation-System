@@ -56,7 +56,7 @@ public class Menu extends Thread {
     private Customer customer;
     private Seller seller;
 
-    public Menu(Socket socket) {
+    public Menu (Socket socket){
         this.clientSocket = socket;
     }
 
@@ -897,7 +897,7 @@ public class Menu extends Thread {
                         boolean contSellerMenu = true;
 
                         while (contSellerMenu) {
-                            String[] choices = {"1 - Create a calendar for a store", "2 - Edit a calendar for a store", "3 - Delete a calendar for a store", "4 - Approve/Decline customer requests", "5 - View list of approved appointments by store", "6 - View an information dashboard by store", "7 - Move a customers appointment to a different slot in the same store", "8 - Edit your account", "9 - Delete your account", "10 - Exit the menu"};
+                            String[] choices = {"1 - Create a calendar for a store","2 - Edit a calendar for a store","3 - Delete a calendar for a store","4 - Approve/Decline customer requests","5 - View list of approved appointments by store","6 - View an information dashboard by store","7 - Move a customers appointment to a different slot in the same store","8 - Edit your account","9 - Delete your account","10 - Exit the menu"};
                             String selection = (String) JOptionPane.showInputDialog(null, "Choose one of the following options: ",
                                     "Menu", JOptionPane.QUESTION_MESSAGE,
                                     null, choices, choices[0]);
@@ -908,7 +908,6 @@ public class Menu extends Thread {
                                 for (Store store : currentUser.getStores()) {
                                     options.add("Store #" + incr1 + ": " + store.getName());
                                     incr1++;
-                                    System.out.println(incr1);
                                 }
                                 String[] storeChoices = new String[options.size()];
                                 storeChoices = options.toArray(storeChoices);
@@ -916,7 +915,7 @@ public class Menu extends Thread {
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum = options.indexOf(storeChoice);
+                                int storeNum =  options.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 ArrayList<String> options1 = new ArrayList<>();
@@ -947,7 +946,7 @@ public class Menu extends Thread {
                                         "Seller", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum = options.indexOf(storeChoice);
+                                int storeNum =  options.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 ArrayList<String> options1 = new ArrayList<>();
@@ -986,7 +985,7 @@ public class Menu extends Thread {
                                         "Seller", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum = options.indexOf(storeChoice);
+                                int storeNum =  options.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 System.out.println("These are your calendars: ");
@@ -1033,52 +1032,42 @@ public class Menu extends Thread {
                                     options4.add("Appointment #" + incr1 + ": " + app.getAppointmentTitle());
                                     incr1++;
                                 }
-                                try {
-                                    String[] appChoices = new String[options4.size()];
-                                    appChoices = options4.toArray(appChoices);
-
-                                    String appChoice = (String) JOptionPane.showInputDialog(null, "Choose the Appointment" +
-                                                    " to Approve or Reject:",
-                                            "Unapproved Appointments", JOptionPane.QUESTION_MESSAGE,
-                                            null, appChoices, appChoices[0]);
-                                    int appNum = options4.indexOf(appChoice);
-                                    Appointment appointment = store.getUnApprovedAppointments().get(appNum);
+                                String[] appChoices = new String[options4.size()];
+                                appChoices = options4.toArray(appChoices);
+                                String appChoice = (String) JOptionPane.showInputDialog(null, "Choose the Appointment" +
+                                                " to Approve or Reject:",
+                                        "Unapproved Appointments", JOptionPane.QUESTION_MESSAGE,
+                                        null, appChoices, appChoices[0]);
+                                int appNum = options4.indexOf(appChoice);
+                                Appointment appointment = store.getUnApprovedAppointments().get(appNum);
 
 
-                                    Object[] whatToDo = {"Approve", "Reject"};
+                                Object[] whatToDo = {"Approve", "Reject"};
 
-                                    // Show the option dialog
-                                    int choice = JOptionPane.showOptionDialog(
-                                            null,                      // Parent component
-                                            "Would you like to Approve or Reject the Selected Appointment?",      // Message
-                                            "Approve or Reject Choice",  // Title
-                                            JOptionPane.YES_NO_OPTION,// Option type
-                                            JOptionPane.QUESTION_MESSAGE, // Message type
-                                            null,                      // Icon (default)
-                                            whatToDo,                   // Options
-                                            whatToDo[0]);               // Default option
+                                // Show the option dialog
+                                int choice = JOptionPane.showOptionDialog(
+                                        null,                      // Parent component
+                                        "Would you like to Approve or Reject the Selected Appointment?",      // Message
+                                        "Approve or Reject Choice",  // Title
+                                        JOptionPane.YES_NO_OPTION,// Option type
+                                        JOptionPane.QUESTION_MESSAGE, // Message type
+                                        null,                      // Icon (default)
+                                        whatToDo,                   // Options
+                                        whatToDo[0]);               // Default option
 
-                                    if (choice == JOptionPane.YES_OPTION) {
-                                        System.out.println("User chose to Approve");
-                                        store.approveAppointment(appointment);
+                                if (choice == JOptionPane.YES_OPTION) {
+                                    System.out.println("User chose to Approve");
+                                    store.approveAppointment(appointment);
 
-                                    } else if (choice == JOptionPane.NO_OPTION) {
-                                        System.out.println("User chose to Reject");
-                                        store.declineAppointment(appointment);
+                                } else if (choice == JOptionPane.NO_OPTION) {
+                                    System.out.println("User chose to Reject");
+                                    store.declineAppointment(appointment);
 
-                                    } else {
-                                        System.out.println("User closed the dialog");
-                                        // User closed the dialog (X button)
+                                } else {
+                                    System.out.println("User closed the dialog");
+                                    // User closed the dialog (X button)
 
-                                    }
-
-                                } catch (IndexOutOfBoundsException e) {
-                                    JOptionPane.showMessageDialog(null, "No appointments in the Selected Calendar",
-                                            "Error",
-                                            JOptionPane.INFORMATION_MESSAGE);
                                 }
-
-
 
                                 menu.writeFiles();
                             } else if (selection.equals("5 - View list of approved appointments by store")) {
@@ -1095,7 +1084,7 @@ public class Menu extends Thread {
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum = options5.indexOf(storeChoice);
+                                int storeNum =  options5.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 for (Cal calendar : store.getCalendars()) {
@@ -1154,7 +1143,7 @@ public class Menu extends Thread {
                                 contSellerMenu = false;
                                 exit = false;
                             } else {
-                                JOptionPane.showMessageDialog(null, INVALID_MSG);
+                                JOptionPane.showMessageDialog(null,INVALID_MSG);
                                 continue;
                             }
                             contSellerMenu = false;
@@ -1166,7 +1155,7 @@ public class Menu extends Thread {
                     if (logOut.equalsIgnoreCase("Y")) {
                         JOptionPane.showMessageDialog(null, THANKS_MSG);
                         exit = false;
-                    } else if (logOut.equals("N")) {
+                    } else if (logOut.equals("N")){
                         exit = true;
                     }
                 }
@@ -1175,31 +1164,31 @@ public class Menu extends Thread {
         scanner.close();
     } // End of run method
 
-    public static void main(String[] args) throws IOException, ClassNotFoundException {
-        boolean online = true;
-        boolean serverConnection = false;
-        Socket socket = null;
-        while (!serverConnection) {
-            int port;
-            do {
+        public static void main(String[] args) throws IOException, ClassNotFoundException {
+            boolean online = true;
+            boolean serverConnection = false;
+            Socket socket = null;
+            while (!serverConnection) {
+                int port;
+                do {
+                    try {
+                        port = Integer.parseInt(JOptionPane.showInputDialog(null,
+                                "Enter port number (4242) ", "Client", JOptionPane.QUESTION_MESSAGE));
+                    } catch (NumberFormatException n2) {
+                        return;
+                    }
+                } while (port == 0);
                 try {
-                    port = Integer.parseInt(JOptionPane.showInputDialog(null,
-                            "Enter port number (4242) ", "Client", JOptionPane.QUESTION_MESSAGE));
-                } catch (NumberFormatException n2) {
-                    return;
+                    socket = new Socket("localhost", port);
+                    serverConnection = true;
+                } catch (ConnectException ce) {
+                    JOptionPane.showMessageDialog(null,
+                            "A connection couldn't be made", "Client", JOptionPane.ERROR_MESSAGE);
                 }
-            } while (port == 0);
-            try {
-                socket = new Socket("localhost", port);
-                serverConnection = true;
-            } catch (ConnectException ce) {
-                JOptionPane.showMessageDialog(null,
-                        "A connection couldn't be made", "Client", JOptionPane.ERROR_MESSAGE);
             }
-        }
-        System.out.println("Connected");
+            System.out.println("Connected");
 
-        System.out.println("Testing");
+            System.out.println("Testing");
 
     } // End of main method
 
