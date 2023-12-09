@@ -1155,7 +1155,7 @@ public class Menu extends Thread {
                     if (logOut.equalsIgnoreCase("Y")) {
                         JOptionPane.showMessageDialog(null, THANKS_MSG);
                         exit = false;
-                    } else if (logOut.equals("N")){
+                    } else if (logOut.equalsIgnoreCase("N")){
                         exit = true;
                     }
                 }
