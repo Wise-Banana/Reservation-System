@@ -409,9 +409,8 @@ public class Menu extends Thread {
 
     // List the seller statistics
     public synchronized void listStatisticsSeller(Seller seller) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Do you want to sort the dashboard: (Y/N) ");
-        String sort = scanner.nextLine();
+        String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
+                "Seller", JOptionPane.QUESTION_MESSAGE);
         if (sort.equals("N")) {
             while (true) {
                 System.out.println("Here are your stores:");
@@ -469,14 +468,12 @@ public class Menu extends Thread {
                 }
             }
         }
-        scanner.close();
     }
 
     // List the customer statistics
     public synchronized void listStatisticsCustomer(Customer customer) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Do you want to sort the dashboard: (Y/N) ");
-        String sort = scanner.nextLine();
+        String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
+                "Customer", JOptionPane.QUESTION_MESSAGE);
         if (sort.equals("N")) {
             while (true) {
                 JOptionPane.showMessageDialog(null,"Here are your stores:");
@@ -713,6 +710,7 @@ public class Menu extends Thread {
                                 String details = app.showDetails();
                                 JOptionPane.showMessageDialog(null, details, "Appointment",
                                         JOptionPane.INFORMATION_MESSAGE);
+
                             } else if (selection.equals("5 - Reschedule an appointment")) {
                                 // Reschedule an appointment
                                 currentUser.reschedule(sellers);
