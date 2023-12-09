@@ -458,7 +458,7 @@ public class Menu extends Thread {
 
                 incr1 = 0;
                 for (Appointment appt : appointments) {
-                    JOptionPane.showMessageDialog("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of approved appointments: " + apptFrequency.get(incr1));
+                    JOptionPane.showMessageDialog(null, "Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of approved appointments: " + apptFrequency.get(incr1));
                     incr1++;
                 }
 
