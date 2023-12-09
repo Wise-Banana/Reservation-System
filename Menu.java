@@ -1174,7 +1174,7 @@ public class Menu extends Thread {
             do {
                 try {
                     port = Integer.parseInt(JOptionPane.showInputDialog(null,
-                            "Enter port number (4242) ", "Client", JOptionPane.QUESTION_MESSAGE));
+                            "Enter port number (4243) ", "Client", JOptionPane.QUESTION_MESSAGE));
                 } catch (NumberFormatException n2) {
                     return;
                 }
