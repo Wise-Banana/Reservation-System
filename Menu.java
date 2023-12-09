@@ -1093,12 +1093,30 @@ public class Menu extends Thread {
 
                             } else if (selection.equals("6 - View an information dashboard by store")) {
                                 // View an information dashboard by store
+
+                                // View list of approved appointments by store
+                                ArrayList<String> options5 = new ArrayList<>();
+                                int incr1 = 1;
+                                for (Store store : currentUser.getStores()) {
+                                    options5.add("Store #" + incr1 + ": " + store.getName());
+                                    incr1 += 1;
+                                }
+                                String[] storeChoices = new String[options5.size()];
+                                storeChoices = options5.toArray(storeChoices);
+                                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                                        "Store", JOptionPane.QUESTION_MESSAGE,
+                                        null, storeChoices, storeChoices[0]);
+
+                                int storeNum =  options5.indexOf(storeChoice);
+                                Store store = currentUser.getStores().get(storeNum);
+
+                                for (Cal calendar : store.getCalendars()) {
+                                    calendar.showCalendar();
+                                }
+
+
+
                                 menu.listStatisticsSeller(currentUser);
-
-
-
-
-
 
 
                             } else if (selection.equals("7 - Move a customers appointment to a different slot in the same store")) {
