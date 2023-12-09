@@ -416,13 +416,10 @@ public class Menu extends Thread {
                 System.out.println("Here are your stores:");
                 int incr1 = 1;
                 for (Store store : seller.getStores()) {
-                    System.out.println("Store #" + incr1 + ": " + store.getName());
+                    JOptionPane.showMessageDialog(null,"Store #" + incr1 + ": " + store.getName());
                     incr1 += 1;
                 }
-                System.out.println("Choose a store number: ");
-                int storeNum = scanner.nextInt();
-                scanner.nextLine();
-
+                int storeNum = Integer.parseInt(JOptionPane.showInputDialog(null,"Choose a store number: "));
                 Store actualStore = seller.getStores().get(storeNum - 1);
 
                 ArrayList<Customer> customers = actualStore.getCustomers();
@@ -444,7 +441,7 @@ public class Menu extends Thread {
 
                 incr1 = 0;
                 for (Customer customer : customers) {
-                    System.out.println("Customer Name: " + customer.getName() + " | Number of Appointments: " + customerApptTotal[incr1]);
+                    JOptionPane.showMessageDialog(null,"Customer Name: " + customer.getName() + " | Number of Appointments: " + customerApptTotal[incr1]);
                     incr1 += 1;
                 }
 
@@ -461,12 +458,11 @@ public class Menu extends Thread {
 
                 incr1 = 0;
                 for (Appointment appt : appointments) {
-                    System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of approved appointments: " + apptFrequency.get(incr1));
+                    OptionPane.showIMessageDialog("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of approved appointments: " + apptFrequency.get(incr1));
                     incr1++;
                 }
 
-                System.out.println("Do you want to choose another store: (Y/N)");
-                String cont = scanner.nextLine();
+                String cont = JOptionPane.showInputDialog(null,"Do you want to choose another store: (Y/N)");
                 if (cont.equals("N")) {
                     break;
                 }
@@ -590,21 +586,19 @@ public class Menu extends Thread {
 
     // List the customer statistics
     public synchronized void listStatisticsCustomer(Customer customer) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Do you want to sort the dashboard: (Y/N) ");
-        String sort = scanner.nextLine();
+        String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
+                "Customer", JOptionPane.QUESTION_MESSAGE);
         if (sort.equals("N")) {
             while (true) {
-                System.out.println("Here are your stores:");
+                JOptionPane.showMessageDialog(null,"Here are your stores:");
                 int incr1 = 1;
                 for (Seller seller : sellers) {
                     for (Store store : seller.getStores()) {
-                        System.out.println("Store Number: " + incr1 + " | Store Name: " + store.getName() + " | Number of customers: " + store.getCustomers().size());
+                        JOptionPane.showInputDialog(null,"Store Number: " + incr1 + " | Store Name: " + store.getName() + " | Number of customers: " + store.getCustomers().size());
+                        incr1 += 1;
                     }
                 }
-                System.out.println("Choose a store number: ");
-                int storeNum = scanner.nextInt();
-                scanner.nextLine();
+                int storeNum  = Integer.parseInt(JOptionPane.showMessageDialog(null,"Choose a store number: "));
 
                 Store actualStore = seller.getStores().get(storeNum - 1);
 
@@ -626,7 +620,6 @@ public class Menu extends Thread {
                 }
             }
         }
-        scanner.close();
     }
 
     public void run() {
