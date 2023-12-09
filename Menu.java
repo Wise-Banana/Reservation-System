@@ -413,7 +413,7 @@ public class Menu extends Thread {
                 "Seller", JOptionPane.QUESTION_MESSAGE);
         if (sort.equals("N")) {
             while (true) {
-                System.out.println("Here are your stores:");
+                JOptionPane.showMessageDialog(null,"Here are your stores:");
                 int incr1 = 1;
                 for (Store store : seller.getStores()) {
                     JOptionPane.showMessageDialog(null,"Store #" + incr1 + ": " + store.getName());
@@ -474,6 +474,7 @@ public class Menu extends Thread {
     public synchronized void listStatisticsCustomer(Customer customer) {
         String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
                 "Customer", JOptionPane.QUESTION_MESSAGE);
+
         if (sort.equals("N")) {
             while (true) {
                 JOptionPane.showMessageDialog(null,"Here are your stores:");
