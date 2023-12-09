@@ -458,7 +458,7 @@ public class Menu extends Thread {
 
                 incr1 = 0;
                 for (Appointment appt : appointments) {
-                    OptionPane.showIMessageDialog("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of approved appointments: " + apptFrequency.get(incr1));
+                    JOptionPane.showMessageDialog("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of approved appointments: " + apptFrequency.get(incr1));
                     incr1++;
                 }
 
@@ -468,126 +468,14 @@ public class Menu extends Thread {
                 }
             }
         }
-        // Need to finish the sorting of the statistics dashboard
-        /* 
-        else if (sort.equals("Y")){
-            while(true){
-                System.out.println("Here are your stores:");
-                int incr1 = 1;
-                for (Store store : seller.getStores()){
-                    System.out.println("Store #" + incr1 + ": " + store.getName());
-                    incr1 += 1;
-                }
-                System.out.println("Choose a store number: ");
-                int storeNum = scanner.nextInt();
-                scanner.nextLine();
-
-                Store actualStore = seller.getStores().get(storeNum-1);
-
-                ArrayList<Customer> customers = actualStore.getCustomers();
-                int[] customerApptTotal = new int[customers.size()];
-                for (int x : customerApptTotal){
-                    customerApptTotal[x] = 0;
-                }
-                for (Calendar cal : actualStore.getCalendars()){
-                    for (AppointmentDetails appt : cal.getAppointments()){
-                        for (Customer customer : customers){
-                            for (Customer customer1 : appt.getApprovedBookings()){
-                                if (customer.equals(customer1)){
-                                    customerApptTotal[customers.indexOf(customer)] += 1;
-                                }
-                            }
-                        }
-                    }
-                }
-                
-                incr1 = 0;
-                for (Customer customer : customers){
-                    System.out.println("Customer Name: " + customer.getName() + " | Number of Appointments: " + customerApptTotal[incr1]);
-                    incr1 += 1;
-                }
-
-
-                ArrayList<AppointmentDetails> appointments = new ArrayList<>();
-                ArrayList<Integer> apptFrequency = new ArrayList<>();
-                for (Calendar cal : actualStore.getCalendars()){
-                    for (AppointmentDetails appt : cal.getAppointments()){
-                        appointments.add(appt);
-                        int approvedBookings = appt.getApprovedBookings().size();
-                        int unapprovedBookings = appt.getUnapprovedBookings().size();
-                        apptFrequency.add(approvedBookings + unapprovedBookings);
-                    }
-                }
-
-                incr1 = 0;
-                for (AppointmentDetails appt : appointments){
-                    System.out.println("Appointment Start: " + appt.getStartTime() + " | Appointment End: " + appt.getEndTime() + " | Number of bookings: " + apptFrequency.get(incr1));
-                    incr1++;
-                }
-            }
-        }*/
         scanner.close();
     }
-        /* } 
-         for (int i = 0; i < customers.size() - 1; i++) {
-                for (int j = i + 1; j < customers.size(); j++) {
-                    int appointmentsI = customers.get(i).getApprovedAppointments().size();
-                    int appointmentsJ = customers.get(j).getApprovedAppointments().size();
-
-                    if (appointmentsI < appointmentsJ) {
-                        int tempAppointments = appointmentsI;
-
-                        customers.get(i).getApprovedAppointments().clear();
-                        customers.get(i).getApprovedAppointments().addAll(customers.get(j).getApprovedAppointments());
-
-
-                        customers.get(j).getApprovedAppointments().clear();
-                        customers.get(j).getApprovedAppointments().addAll(tempAppointments);
-
-                        Customer tempCustomer = customers.get(i);
-                        customers.set(i, customers.get(j));
-                        customers.set(j, tempCustomer);
-                    }
-                }
-            }
-
-            for (Customer customer : customers) {
-                System.out.println("Customer Name: " + customer.getName() + " | Number of Approved Appointments: " + customer.getApprovedAppointments().size());
-            }
-        }
-    } 
-        for (int i = 0; i < customers.size() - 1; i++) {
-            for (int j = i + 1; j < customers.size(); j++) {
-                int appointmentsI = customers.get(i).getApprovedAppointments().size();
-                int appointmentsJ = customers.get(j).getApprovedAppointments().size();
-
-                if (appointmentsI < appointmentsJ) {
-                    int tempAppointments = appointmentsI;
-
-                    customers.get(i).getApprovedAppointments().clear();
-                    customers.get(i).getApprovedAppointments().addAll(customers.get(j).getApprovedAppointments());
-
-
-                    customers.get(j).getApprovedAppointments().clear();
-                    customers.get(j).getApprovedAppointments().addAll(tempAppointments);
-
-                    Customer tempCustomer = customers.get(i);
-                    customers.set(i, customers.get(j));
-                    customers.set(j, tempCustomer);
-                }
-            }
-        }
-
-        for (Customer customer : customers) {
-            System.out.println("Customer Name: " + customer.getName() + " | Number of Approved Appointments: " + customer.getApprovedAppointments().size());
-        }
-        }
-        } */
 
     // List the customer statistics
     public synchronized void listStatisticsCustomer(Customer customer) {
-        String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
-                "Customer", JOptionPane.QUESTION_MESSAGE);
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Do you want to sort the dashboard: (Y/N) ");
+        String sort = scanner.nextLine();
         if (sort.equals("N")) {
             while (true) {
                 JOptionPane.showMessageDialog(null,"Here are your stores:");
