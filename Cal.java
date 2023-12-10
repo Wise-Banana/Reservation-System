@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 /**
  * A class for Calendar
  * <p>
- * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
+ * Purdue University -- CS18000 -- Fall 2023 -- Project 05 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
  * Shreya Ramamurthy, Charlie Smith
@@ -65,7 +65,7 @@ public class Cal {
         for (Appointment appointment : this.appointments) {
             details.append(appointment.showDetails());
         }
-        JOptionPane.showMessageDialog(null,details.toString());
+        JOptionPane.showMessageDialog(null, details.toString());
         return details.toString();
     }
 

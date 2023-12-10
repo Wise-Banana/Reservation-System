@@ -4,6 +4,16 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.*;
 
+/**
+ * A class for Calendar
+ * <p>
+ * Purdue University -- CS18000 -- Fall 2023 -- Project 05 --
+ *
+ * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
+ * Shreya Ramamurthy, Charlie Smith
+ * @version Nov 13, 2023
+ */
+
 public class Server {
 
     @SuppressWarnings("InfiniteLoopStatement")

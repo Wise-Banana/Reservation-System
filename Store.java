@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /**
  * A class for the store class
  * <p>
- * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
+ * Purdue University -- CS18000 -- Fall 2023 -- Project 05 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
  * Shreya Ramamurthy, Charlie Smith
