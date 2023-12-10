@@ -13,7 +13,7 @@ import javax.swing.*;
 /**
  * A class for the menu selection
  * <p>
- * Purdue University -- CS18000 -- Fall 2023 -- Project 04 --
+ * Purdue University -- CS18000 -- Fall 2023 -- Project 05 --
  *
  * @author Monish Muralicharan, Viswanaath Jayasankar, Zehui Su,
  * Shreya Ramamurthy, Charlie Smith
@@ -54,7 +54,7 @@ public class Menu extends Thread {
     private Customer customer;
     private Seller seller;
 
-    public Menu (Socket socket){
+    public Menu(Socket socket) {
         this.clientSocket = socket;
     }
 
@@ -365,7 +365,7 @@ public class Menu extends Thread {
 
     // List the customer statistics
     public synchronized void listStatisticsCustomer(Customer customer) {
-        String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
+        String sort = JOptionPane.showInputDialog(null, "Do you want to sort the dashboard: (Y/N) ",
                 "Customer", JOptionPane.QUESTION_MESSAGE);
         while (true) {
             ArrayList<String> options = new ArrayList<>();
@@ -690,7 +690,7 @@ public class Menu extends Thread {
                         boolean contSellerMenu = true;
 
                         while (contSellerMenu) {
-                            String[] choices = {"1 - Create a calendar for a store","2 - Edit a calendar for a store","3 - Delete a calendar for a store","4 - Approve/Decline customer requests","5 - View list of approved appointments by store","6 - View an information dashboard by store","7 - Move a customers appointment to a different slot in the same store","8 - Edit your account","9 - Delete your account","10 - Exit the menu"};
+                            String[] choices = {"1 - Create a calendar for a store", "2 - Edit a calendar for a store", "3 - Delete a calendar for a store", "4 - Approve/Decline customer requests", "5 - View list of approved appointments by store", "6 - View an information dashboard by store", "7 - Move a customers appointment to a different slot in the same store", "8 - Edit your account", "9 - Delete your account", "10 - Exit the menu"};
                             String selection = (String) JOptionPane.showInputDialog(null, "Choose one of the following options: ",
                                     "Menu", JOptionPane.QUESTION_MESSAGE,
                                     null, choices, choices[0]);
@@ -708,7 +708,7 @@ public class Menu extends Thread {
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum =  options.indexOf(storeChoice);
+                                int storeNum = options.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 ArrayList<String> options1 = new ArrayList<>();
@@ -739,7 +739,7 @@ public class Menu extends Thread {
                                         "Seller", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum =  options.indexOf(storeChoice);
+                                int storeNum = options.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 ArrayList<String> options1 = new ArrayList<>();
@@ -778,7 +778,7 @@ public class Menu extends Thread {
                                         "Seller", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum =  options.indexOf(storeChoice);
+                                int storeNum = options.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 System.out.println("These are your calendars: ");
@@ -877,7 +877,7 @@ public class Menu extends Thread {
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum =  options5.indexOf(storeChoice);
+                                int storeNum = options5.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
 
                                 for (Cal calendar : store.getCalendars()) {
@@ -903,7 +903,7 @@ public class Menu extends Thread {
                                 ArrayList<Integer> numCust6Final = new ArrayList<>();
                                 ArrayList<Integer> numApps6Final = new ArrayList<>();
 
-                                while(!numApps6.isEmpty()){
+                                while (!numApps6.isEmpty()) {
                                     int tempMax = Collections.max(numApps6);
                                     int tempIndex = numApps6.indexOf(tempMax);
 
@@ -927,13 +927,13 @@ public class Menu extends Thread {
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
-                                int storeNum =  options6.indexOf(storeChoice);
+                                int storeNum = options6.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
                                 int numCustomer = numCust6.get(storeNum);
                                 int numAppointments = numApps6.get(storeNum);
 
                                 JOptionPane.showMessageDialog(null, "Numer of Customers: " + numCustomer +
-                                        "\nNumber of Approved Appointments: " + numAppointments,
+                                                "\nNumber of Approved Appointments: " + numAppointments,
                                         "Details for the Selected Store", JOptionPane.INFORMATION_MESSAGE);
 
 
@@ -984,7 +984,7 @@ public class Menu extends Thread {
                                 contSellerMenu = false;
                                 exit = false;
                             } else {
-                                JOptionPane.showMessageDialog(null,INVALID_MSG);
+                                JOptionPane.showMessageDialog(null, INVALID_MSG);
                                 continue;
                             }
                             contSellerMenu = false;
@@ -996,7 +996,7 @@ public class Menu extends Thread {
                     if (logOut.equalsIgnoreCase("Y")) {
                         JOptionPane.showMessageDialog(null, THANKS_MSG);
                         exit = false;
-                    } else if (logOut.equalsIgnoreCase("N")){
+                    } else if (logOut.equalsIgnoreCase("N")) {
                         exit = true;
                     }
                 }
@@ -1005,31 +1005,31 @@ public class Menu extends Thread {
         scanner.close();
     } // End of run method
 
-        public static void main(String[] args) throws IOException, ClassNotFoundException {
-            boolean online = true;
-            boolean serverConnection = false;
-            Socket socket = null;
-            while (!serverConnection) {
-                int port;
-                do {
-                    try {
-                        port = Integer.parseInt(JOptionPane.showInputDialog(null,
-                                "Enter port number (4242) ", "Client", JOptionPane.QUESTION_MESSAGE));
-                    } catch (NumberFormatException n2) {
-                        return;
-                    }
-                } while (port == 0);
+    public static void main(String[] args) throws IOException, ClassNotFoundException {
+        boolean online = true;
+        boolean serverConnection = false;
+        Socket socket = null;
+        while (!serverConnection) {
+            int port;
+            do {
                 try {
-                    socket = new Socket("localhost", port);
-                    serverConnection = true;
-                } catch (ConnectException ce) {
-                    JOptionPane.showMessageDialog(null,
-                            "A connection couldn't be made", "Client", JOptionPane.ERROR_MESSAGE);
+                    port = Integer.parseInt(JOptionPane.showInputDialog(null,
+                            "Enter port number (4242) ", "Client", JOptionPane.QUESTION_MESSAGE));
+                } catch (NumberFormatException n2) {
+                    return;
                 }
+            } while (port == 0);
+            try {
+                socket = new Socket("localhost", port);
+                serverConnection = true;
+            } catch (ConnectException ce) {
+                JOptionPane.showMessageDialog(null,
+                        "A connection couldn't be made", "Client", JOptionPane.ERROR_MESSAGE);
             }
-            System.out.println("Connected");
+        }
+        System.out.println("Connected");
 
-            System.out.println("Testing");
+        System.out.println("Testing");
 
     } // End of main method
 
