@@ -820,47 +820,52 @@ public class Menu extends Thread {
 
                                 System.out.println("These are your Unapproved Appointments: ");
 
-                                ArrayList<String> options4 = new ArrayList<>();
-                                incr1 = 1;
-                                for (Appointment app : store.getUnApprovedAppointments()) {
-                                    options4.add("Appointment #" + incr1 + ": " + app.getAppointmentTitle());
-                                    incr1++;
-                                }
-                                String[] appChoices = new String[options4.size()];
-                                appChoices = options4.toArray(appChoices);
-                                String appChoice = (String) JOptionPane.showInputDialog(null, "Choose the Appointment" +
-                                                " to Approve or Reject:",
-                                        "Unapproved Appointments", JOptionPane.QUESTION_MESSAGE,
-                                        null, appChoices, appChoices[0]);
-                                int appNum = options4.indexOf(appChoice);
-                                Appointment appointment = store.getUnApprovedAppointments().get(appNum);
+                                try {
+                                    ArrayList<String> options4 = new ArrayList<>();
+                                    incr1 = 1;
+                                    for (Appointment app : store.getUnApprovedAppointments()) {
+                                        options4.add("Appointment #" + incr1 + ": " + app.getAppointmentTitle());
+                                        incr1++;
+                                    }
+                                    String[] appChoices = new String[options4.size()];
+                                    appChoices = options4.toArray(appChoices);
+                                    String appChoice = (String) JOptionPane.showInputDialog(null, "Choose the Appointment" +
+                                                    " to Approve or Reject:",
+                                            "Unapproved Appointments", JOptionPane.QUESTION_MESSAGE,
+                                            null, appChoices, appChoices[0]);
+                                    int appNum = options4.indexOf(appChoice);
+                                    Appointment appointment = store.getUnApprovedAppointments().get(appNum);
 
 
-                                Object[] whatToDo = {"Approve", "Reject"};
+                                    Object[] whatToDo = {"Approve", "Reject"};
 
-                                // Show the option dialog
-                                int choice = JOptionPane.showOptionDialog(
-                                        null,                      // Parent component
-                                        "Would you like to Approve or Reject the Selected Appointment?",      // Message
-                                        "Approve or Reject Choice",  // Title
-                                        JOptionPane.YES_NO_OPTION,// Option type
-                                        JOptionPane.QUESTION_MESSAGE, // Message type
-                                        null,                      // Icon (default)
-                                        whatToDo,                   // Options
-                                        whatToDo[0]);               // Default option
+                                    // Show the option dialog
+                                    int choice = JOptionPane.showOptionDialog(
+                                            null,                      // Parent component
+                                            "Would you like to Approve or Reject the Selected Appointment?",      // Message
+                                            "Approve or Reject Choice",  // Title
+                                            JOptionPane.YES_NO_OPTION,// Option type
+                                            JOptionPane.QUESTION_MESSAGE, // Message type
+                                            null,                      // Icon (default)
+                                            whatToDo,                   // Options
+                                            whatToDo[0]);               // Default option
 
-                                if (choice == JOptionPane.YES_OPTION) {
-                                    System.out.println("User chose to Approve");
-                                    store.approveAppointment(appointment);
+                                    if (choice == JOptionPane.YES_OPTION) {
+                                        System.out.println("User chose to Approve");
+                                        store.approveAppointment(appointment);
 
-                                } else if (choice == JOptionPane.NO_OPTION) {
-                                    System.out.println("User chose to Reject");
-                                    store.declineAppointment(appointment);
+                                    } else if (choice == JOptionPane.NO_OPTION) {
+                                        System.out.println("User chose to Reject");
+                                        store.declineAppointment(appointment);
 
-                                } else {
-                                    System.out.println("User closed the dialog");
-                                    // User closed the dialog (X button)
+                                    } else {
+                                        System.out.println("User closed the dialog");
+                                        // User closed the dialog (X button)
 
+                                    }
+                                } catch (ArrayIndexOutOfBoundsException e) {
+                                    JOptionPane.showMessageDialog(null, "You have no appointments", "No appointments",
+                                            JOptionPane.INFORMATION_MESSAGE);
                                 }
 
                                 menu.writeFiles();
@@ -978,7 +983,6 @@ public class Menu extends Thread {
                                             JOptionPane.INFORMATION_MESSAGE);
                                 }
                                 menu.writeFiles();
-                                break;
 
                             } else if (selection.equals("10 - Exit the menu")) {
                                 // Exit the menu
