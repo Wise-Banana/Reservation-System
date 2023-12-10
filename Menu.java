@@ -1002,7 +1002,6 @@ public class Menu extends Thread {
                                         "Details for the Selected Store", JOptionPane.INFORMATION_MESSAGE);
 
 
-
                                 // Most popular appointment windows by store -- Same as the one in Customer
 
                                 //menu.listStatisticsSeller(currentUser); -- don't need this method if all the logic is here
