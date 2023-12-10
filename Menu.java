@@ -799,6 +799,7 @@ public class Menu extends Thread {
 
                                 currentUser.deleteCalendar(cal);
                                 menu.writeFiles();
+
                             } else if (selection.equals("4 - Approve/Decline customer requests")) { // Approve/Decline customer requests
 
                                 ArrayList<String> options = new ArrayList<>();
@@ -990,14 +991,6 @@ public class Menu extends Thread {
                             contSellerMenu = false;
                         }
 
-                    }
-                    String logOut = JOptionPane.showInputDialog(null, "Do you want to log out? (Y/N)",
-                            "Next", JOptionPane.QUESTION_MESSAGE);
-                    if (logOut.equalsIgnoreCase("Y")) {
-                        JOptionPane.showMessageDialog(null, THANKS_MSG);
-                        exit = false;
-                    } else if (logOut.equalsIgnoreCase("N")) {
-                        exit = true;
                     }
                 }
             }
