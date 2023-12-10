@@ -592,15 +592,9 @@ public class Menu extends Thread {
                                 menu.writeFiles();
 
                             } else if (selection.equals("3 - Cancel an appointment request")) {
+
                                 // Cancel an appointment request
-                                currentUser.displayApprovedAppointments();
-                                String appointmentNum = JOptionPane.showInputDialog(null, "Choose an " +
-                                                "appointment" +
-                                                " to cancel: ",
-                                        "appointmentNum", JOptionPane.QUESTION_MESSAGE);
-                                currentUser.cancelAppointment(currentUser.getApprovedAppointments().get(Integer.parseInt(appointmentNum) - 1), sellers);
-                                JOptionPane.showMessageDialog(null, "Cancelled appointment!", "Success",
-                                        JOptionPane.INFORMATION_MESSAGE);
+                                currentUser.cancelAppointment(sellers);
                                 menu.writeFiles();
 
                             } else if (selection.equals("4 - View currently approved appointments")) {
@@ -673,6 +667,7 @@ public class Menu extends Thread {
                             } else if (selection.equals("10 - Exit the menu")) { // Exit the menu
                                 contCustomerMenu = false;
                                 exit = false;
+                                JOptionPane.showMessageDialog(null, THANKS_MSG);
                             } else {
                                 JOptionPane.showMessageDialog(null, INVALID_MSG);
                                 continue;
@@ -984,6 +979,7 @@ public class Menu extends Thread {
                                 // Exit the menu
                                 contSellerMenu = false;
                                 exit = false;
+                                JOptionPane.showMessageDialog(null, THANKS_MSG);
                             } else {
                                 JOptionPane.showMessageDialog(null, INVALID_MSG);
                                 continue;
