@@ -55,10 +55,11 @@ public class Store {
     public void deleteCalendar(Cal calendar) {
         boolean temp = false;
         for (Cal calendar1 : calendars) {
-            if (calendar1 == calendar) {
+            if (calendar1.getTitle().equals(calendar.getTitle())) {
                 calendars.remove(calendar);
                 JOptionPane.showMessageDialog(null, "Calendar deleted successfully!");
                 temp = true;
+                break;
             }
         }
         if (!temp){

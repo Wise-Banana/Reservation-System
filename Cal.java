@@ -61,9 +61,9 @@ public class Cal {
     }
 
     public synchronized String showCalendar() {
-        StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " + this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n");
+        StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " + this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n\n");
         for (Appointment appointment : this.appointments) {
-            details.append(appointment.showDetails());
+            details.append(appointment.showDetails() + "\n");
         }
         JOptionPane.showMessageDialog(null, details.toString());
         return details.toString();
