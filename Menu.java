@@ -933,7 +933,7 @@ public class Menu extends Thread {
                                 int numCustomer = numCust6.get(storeNum);
                                 int numAppointments = numApps6.get(storeNum);
 
-                                JOptionPane.showMessageDialog(null, "Numer of Customers: " + numCustomer +
+                                JOptionPane.showMessageDialog(null, "Number of Customers: " + numCustomer +
                                                 "\nNumber of Approved Appointments: " + numAppointments,
                                         "Details for the Selected Store", JOptionPane.INFORMATION_MESSAGE);
 
