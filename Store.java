@@ -53,10 +53,16 @@ public class Store {
     }
 
     public void deleteCalendar(Cal calendar) {
+        boolean temp = false;
         for (Cal calendar1 : calendars) {
             if (calendar1 == calendar) {
                 calendars.remove(calendar);
+                JOptionPane.showMessageDialog(null, "Calendar deleted successfully!");
+                temp = true;
             }
+        }
+        if (!temp){
+            JOptionPane.showMessageDialog(null, "Invalid Calendar entered. Calendar not deleted. Please try again.");
         }
     }
 

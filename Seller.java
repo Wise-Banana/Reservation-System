@@ -237,21 +237,8 @@ public class Seller {
         }
     }
 
-    public void deleteCalendar(Cal calendar) {
-        boolean temp = false;
-
-        for (Store store : stores) {
-            for (Cal calendar1 : store.getCalendars()) {
-                if (calendar1 == calendar) {
-                    store.deleteCalendar(calendar);
-                    JOptionPane.showMessageDialog(null, "Calendar deleted successfully!");
-                    temp = true;
-                }
-            }
-        }
-        if (!temp) {
-            JOptionPane.showMessageDialog(null, "Invalid Calendar entered. Calendar not deleted. PLease try again.");
-        }
+    public void deleteCalendar(Store store, Cal calendar) {
+        store.deleteCalendar(calendar);
     }
 
     public Cal[] getCalendars() {

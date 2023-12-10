@@ -792,7 +792,7 @@ public class Menu extends Thread {
                                 int calNum = options1.indexOf(calChoice);
                                 Cal cal = store.getCalendars().get(calNum);
 
-                                currentUser.deleteCalendar(cal);
+                                currentUser.deleteCalendar(store, cal);
                                 menu.writeFiles();
 
                             } else if (selection.equals("4 - Approve/Decline customer requests")) { // Approve/Decline customer requests
