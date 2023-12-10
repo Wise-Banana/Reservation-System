@@ -102,7 +102,7 @@ public class Seller {
         String appointmentNumStr = JOptionPane.showInputDialog(null, APT_MSG);
         int appointmentNum = Integer.parseInt(appointmentNumStr);
         Appointment actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum - 1);
-        actualCustomer.cancelAppointment(actualAppointment, sellers);
+        actualCustomer.cancelSpecificAppointment(actualAppointment, sellers);
 
         JOptionPane.showMessageDialog(null, "Choose the new appointment");
         String startTime = JOptionPane.showInputDialog(null, "Enter a start time.");

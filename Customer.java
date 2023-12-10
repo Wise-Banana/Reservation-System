@@ -129,6 +129,19 @@ public class Customer {
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    public void cancelSpecificAppointment(Appointment appointment, ArrayList<Seller> sellers ){
+        for (Appointment appt: unApprovedAppointments){
+            if (appt.equals(appointment)){
+                unApprovedAppointments.remove(appt);
+            }
+        }
+        for (Appointment appt: approvedAppointments){
+            if (appt.equals(appointment)){
+                approvedAppointments.remove(appt);
+            }
+        }
+    }
+
     // Cancel the appointments
     public void cancelAppointment(ArrayList<Seller> sellers) {
         ArrayList<String> options = new ArrayList<>();
