@@ -958,10 +958,10 @@ public class Menu extends Thread {
                                         "Password", JOptionPane.QUESTION_MESSAGE);
 
                                 if (menu.editAccount(oldUsername, newUsername, newPassword)) {
-                                    JOptionPane.showMessageDialog(null, "Account deleted successfully", "Error",
+                                    JOptionPane.showMessageDialog(null, "Account edited successfully", "Error",
                                             JOptionPane.INFORMATION_MESSAGE);
                                 } else {
-                                    JOptionPane.showMessageDialog(null, "Failed to delete account", "Error",
+                                    JOptionPane.showMessageDialog(null, "Failed to edited account", "Error",
                                             JOptionPane.INFORMATION_MESSAGE);
                                 }
                                 menu.writeFiles();
