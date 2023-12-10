@@ -102,7 +102,7 @@ public class Seller {
         String appointmentNumStr = JOptionPane.showInputDialog(null, APT_MSG);
         int appointmentNum = Integer.parseInt(appointmentNumStr);
         Appointment actualAppointment = actualCustomer.getApprovedAppointments().get(appointmentNum - 1);
-        actualCustomer.cancelAppointment(actualAppointment, sellers);
+        actualCustomer.cancelSpecificAppointment(actualAppointment, sellers);
 
         JOptionPane.showMessageDialog(null, "Choose the new appointment");
         String startTime = JOptionPane.showInputDialog(null, "Enter a start time.");
@@ -237,21 +237,8 @@ public class Seller {
         }
     }
 
-    public void deleteCalendar(Cal calendar) {
-        boolean temp = false;
-
-        for (Store store : stores) {
-            for (Cal calendar1 : store.getCalendars()) {
-                if (calendar1 == calendar) {
-                    store.deleteCalendar(calendar);
-                    JOptionPane.showMessageDialog(null, "Calendar deleted successfully!");
-                    temp = true;
-                }
-            }
-        }
-        if (!temp) {
-            JOptionPane.showMessageDialog(null, "Invalid Calendar entered. Calendar not deleted. PLease try again.");
-        }
+    public void deleteCalendar(Store store, Cal calendar) {
+        store.deleteCalendar(calendar);
     }
 
     public Cal[] getCalendars() {

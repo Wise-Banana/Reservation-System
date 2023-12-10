@@ -129,29 +129,81 @@ public class Customer {
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
+    public void cancelSpecificAppointment(Appointment appointment, ArrayList<Seller> sellers ){
+        for (Appointment appt: unApprovedAppointments){
+            if (appt.equals(appointment)){
+                unApprovedAppointments.remove(appt);
+            }
+        }
+        for (Appointment appt: approvedAppointments){
+            if (appt.equals(appointment)){
+                approvedAppointments.remove(appt);
+            }
+        }
+    }
+
     // Cancel the appointments
-    public void cancelAppointment(Appointment appointment, ArrayList<Seller> sellers) {
-        for (Appointment appt : approvedAppointments) {
-            if (appt.equals(appointment)) {
-                approvedAppointments.remove(appointment);
-            }
-        }
-        for (Appointment appt : unApprovedAppointments) {
-            if (appt.equals(appointment)) {
-                unApprovedAppointments.remove(appointment);
-            }
-        }
+    public void cancelAppointment(ArrayList<Seller> sellers) {
+        ArrayList<String> options = new ArrayList<>();
+        int incr1 = 1;
         for (Seller seller : sellers) {
-            for (Store store : seller.getStores()) {
-                for (Cal calendar : store.getCalendars()) {
-                    for (Appointment appt : calendar.getAppointments()) {
-                        if (appt.equals(appointment)) {
-                            calendar.removeApprovedAppointment(appointment);
-                        }
-                    }
-                }
-            }
+            options.add("Seller #" + incr1 + ": " + seller.getName());
+            incr1++;
         }
+        String[] sellerChoices = new String[options.size()];
+        sellerChoices = options.toArray(sellerChoices);
+        String sellerChoice = (String) JOptionPane.showInputDialog(null, "Choose the seller:",
+                "Seller", JOptionPane.QUESTION_MESSAGE,
+                null, sellerChoices, sellerChoices[0]);
+        int sellerNum = options.indexOf(sellerChoice);
+        Seller seller = sellers.get(sellerNum);
+
+        ArrayList<String> options2 = new ArrayList<>();
+        incr1 = 1;
+        for (Store store : seller.getStores()) {
+            options2.add("Store #" + incr1 + ": " + store.getName());
+            incr1++;
+        }
+        String[] storeChoices = new String[options2.size()];
+        storeChoices = options2.toArray(storeChoices);
+        String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                "Store", JOptionPane.QUESTION_MESSAGE,
+                null, storeChoices, storeChoices[0]);
+        int storeNum = options2.indexOf(storeChoice);
+        Store store = seller.getStores().get(storeNum);
+
+        ArrayList<String> options3 = new ArrayList<>();
+        incr1 = 1;
+        for (Cal calendar : store.getCalendars()) {
+            options3.add("Calendar #" + incr1 + ": " + calendar.getTitle());
+            incr1++;
+        }
+        String[] calendarChoices = new String[options3.size()];
+        calendarChoices = options3.toArray(calendarChoices);
+        String calendarChoice = (String) JOptionPane.showInputDialog(null, "Choose the calendar:",
+                "Calendar", JOptionPane.QUESTION_MESSAGE,
+                null, calendarChoices, calendarChoices[0]);
+        int calendarNum = options3.indexOf(calendarChoice);
+        Cal calendar = store.getCalendars().get(calendarNum);
+
+        ArrayList<String> options4 = new ArrayList<>();
+        incr1 = 1;
+        for (Appointment appt : calendar.getAppointments()) {
+            options4.add("Appointment #" + incr1 + ": " + appt.getAppointmentTitle());
+            incr1++;
+        }
+        String[] appointmentChoices = new String[options4.size()];
+        appointmentChoices = options4.toArray(appointmentChoices);
+        String appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the appointment:",
+                "Appointment", JOptionPane.QUESTION_MESSAGE,
+                null, appointmentChoices, appointmentChoices[0]);
+        int appointmentNum = options4.indexOf(appointmentChoice);
+        Appointment appointment = calendar.getAppointments().get(appointmentNum);
+
+        appointment.removeBooking(this);
+
+        JOptionPane.showMessageDialog(null, "Successfully cancelled appointment", "Success",
+                JOptionPane.INFORMATION_MESSAGE);
     }
 
     // Reschedule the appointments
