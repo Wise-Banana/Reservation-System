@@ -4,6 +4,7 @@ import java.net.ConnectException;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Collections;
 import java.io.FileWriter;
 import java.io.IOException;
 import javax.swing.*;
@@ -967,24 +968,39 @@ public class Menu extends Thread {
                                 ArrayList<Integer> numCust6Final = new ArrayList<>();
                                 ArrayList<Integer> numApps6Final = new ArrayList<>();
 
-                                /* - just for debugging purposes can remove if editing
-                                int index = 0;
-                                while(numApps6.get()){
+                                while(!numApps6.isEmpty()){
+                                    int tempMax = Collections.max(numApps6);
+                                    int tempIndex = numApps6.indexOf(tempMax);
 
+                                    options6Final.add(options6.get(tempIndex));
+                                    numCust6Final.add(numCust6.get(tempIndex));
+                                    numApps6Final.add(numApps6.get(tempIndex));
 
-
-
+                                    options6.remove(tempIndex);
+                                    numCust6.remove(tempIndex);
+                                    numApps6.remove(tempIndex);
                                 }
-                                */
+
+                                options6 = options6Final;
+                                numCust6 = numCust6Final;
+                                numApps6 = numApps6Final;
 
                                 String[] storeChoices = new String[options6.size()];
                                 storeChoices = options6.toArray(storeChoices);
-                                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store " +
+                                                "(Sorted by most popular):",
                                         "Store", JOptionPane.QUESTION_MESSAGE,
                                         null, storeChoices, storeChoices[0]);
 
                                 int storeNum =  options6.indexOf(storeChoice);
                                 Store store = currentUser.getStores().get(storeNum);
+                                int numCustomer = numCust6.get(storeNum);
+                                int numAppointments = numApps6.get(storeNum);
+
+                                JOptionPane.showMessageDialog(null, "Numer of Customers: " + numCustomer +
+                                        "\nNumber of Approved Appointments: " + numAppointments,
+                                        "Details for the Selected Store", JOptionPane.INFORMATION_MESSAGE);
+
 
 
                                 // Most popular appointment windows by store -- Same as the one in Customer
