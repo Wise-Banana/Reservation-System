@@ -10,9 +10,6 @@ import java.io.IOException;
 import javax.swing.*;
 
 
-
-
-
 /**
  * A class for the menu selection
  * <p>
@@ -366,121 +363,60 @@ public class Menu extends Thread {
         return seller;
     }
 
-    // List the seller statistics
-    public synchronized void listStatisticsSeller(Seller seller) {
-        /*Scanner scanner = new Scanner(System.in);
-        System.out.println("Do you want to sort the dashboard: (Y/N) ");
-        String sort = scanner.nextLine();
-        if (sort.equals("N")) {
-            while (true) {
-                ArrayList<String> options = new ArrayList<>();
-                int incr1 = 1;
-                for (Seller seller1 : sellers) {
-                    options.add("Seller #" + incr1 + ": " + seller1.getName());
-                    incr1++;
-                }
-                String[] sellerChoices = new String[options.size()];
-                sellerChoices = options.toArray(sellerChoices);
-                String sellerChoice = (String) JOptionPane.showInputDialog(null, "Choose the seller:",
-                        "Seller", JOptionPane.QUESTION_MESSAGE,
-                        null, sellerChoices, sellerChoices[0]);
-                int sellerNum = options.indexOf(sellerChoice);
-                Seller seller = sellers.get(sellerNum);
-
-                ArrayList<String> options2 = new ArrayList<>();
-                incr1 = 1;
-                for (Store store : seller.getStores()) {
-                    options2.add("Store #" + incr1 + ": " + store.getName() + " | # of customers: " + store.getCustomers().size());
-                    incr1++;
-                }
-                String[] storeChoices = new String[options2.size()];
-                storeChoices = options2.toArray(storeChoices);
-                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
-                        "Store", JOptionPane.QUESTION_MESSAGE,
-                        null, storeChoices, storeChoices[0]);
-                int storeNum = options2.indexOf(storeChoice);
-                Store store = seller.getStores().get(storeNum);
-
-                ArrayList<Appointment> appointments = new ArrayList<>();
-                for (Cal cal : store.getCalendars()){
-                    for (Appointment appt : cal.getAppointments()) {
-                        appointments.add(appt);
-
-                    }
-                }
-
-                incr1 = 1;
-                String outputAppointments = "";
-                for (Appointment appt : appointments){
-                    outputAppointments += ("Appointment #" + incr1 + ": " + appt.getAppointmentTitle() + " | # of bookings: " + (appt.getApprovedBookings().size() + appt.getUnapprovedBookings().size()));
-                    incr1++;
-                }
-
-                String cont = JOptionPane.showInputDialog(null,"Do you want to choose another store: (Y/N)");
-                if (cont.equals("N")) {
-                    break;
-                }
-            }
-        }
-        scanner.close();*/
-    }
-
     // List the customer statistics
     public synchronized void listStatisticsCustomer(Customer customer) {
         String sort = JOptionPane.showInputDialog(null,"Do you want to sort the dashboard: (Y/N) ",
                 "Customer", JOptionPane.QUESTION_MESSAGE);
-        if (sort.equals("N")) {
-            while (true) {
-                ArrayList<String> options = new ArrayList<>();
-                int incr1 = 1;
-                for (Seller seller1 : sellers) {
-                    options.add("Seller #" + incr1 + ": " + seller1.getName());
-                    incr1++;
+        while (true) {
+            ArrayList<String> options = new ArrayList<>();
+            int incr1 = 1;
+            for (Seller seller1 : sellers) {
+                options.add("Seller #" + incr1 + ": " + seller1.getName());
+                incr1++;
+            }
+            String[] sellerChoices = new String[options.size()];
+            sellerChoices = options.toArray(sellerChoices);
+            String sellerChoice = (String) JOptionPane.showInputDialog(null, "Choose the seller:",
+                    "Seller", JOptionPane.QUESTION_MESSAGE,
+                    null, sellerChoices, sellerChoices[0]);
+            int sellerNum = options.indexOf(sellerChoice);
+            Seller seller = sellers.get(sellerNum);
+
+            ArrayList<String> options2 = new ArrayList<>();
+            incr1 = 1;
+            for (Store store : seller.getStores()) {
+                options2.add("Store #" + incr1 + ": " + store.getName() + " | # of customers: " + store.getCustomers().size());
+                incr1++;
+            }
+            String[] storeChoices = new String[options2.size()];
+            storeChoices = options2.toArray(storeChoices);
+            String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
+                    "Store", JOptionPane.QUESTION_MESSAGE,
+                    null, storeChoices, storeChoices[0]);
+            int storeNum = options2.indexOf(storeChoice);
+            Store store = seller.getStores().get(storeNum);
+
+            ArrayList<Appointment> appointments = new ArrayList<>();
+            for (Cal cal : store.getCalendars()) {
+                for (Appointment appt : cal.getAppointments()) {
+                    appointments.add(appt);
+
                 }
-                String[] sellerChoices = new String[options.size()];
-                sellerChoices = options.toArray(sellerChoices);
-                String sellerChoice = (String) JOptionPane.showInputDialog(null, "Choose the seller:",
-                        "Seller", JOptionPane.QUESTION_MESSAGE,
-                        null, sellerChoices, sellerChoices[0]);
-                int sellerNum = options.indexOf(sellerChoice);
-                Seller seller = sellers.get(sellerNum);
+            }
 
-                ArrayList<String> options2 = new ArrayList<>();
-                incr1 = 1;
-                for (Store store : seller.getStores()) {
-                    options2.add("Store #" + incr1 + ": " + store.getName() + " | # of customers: " + store.getCustomers().size());
-                    incr1++;
-                }
-                String[] storeChoices = new String[options2.size()];
-                storeChoices = options2.toArray(storeChoices);
-                String storeChoice = (String) JOptionPane.showInputDialog(null, "Choose the store:",
-                        "Store", JOptionPane.QUESTION_MESSAGE,
-                        null, storeChoices, storeChoices[0]);
-                int storeNum = options2.indexOf(storeChoice);
-                Store store = seller.getStores().get(storeNum);
+            incr1 = 1;
+            String outputAppointments = "";
+            for (Appointment appt : appointments) {
+                outputAppointments += ("Appointment #" + incr1 + ": " + appt.getAppointmentTitle() + " | # of bookings: " + (appt.getApprovedBookings().size() + appt.getUnapprovedBookings().size()) + "\n");
+                incr1++;
+            }
 
-                ArrayList<Appointment> appointments = new ArrayList<>();
-                for (Cal cal : store.getCalendars()){
-                    for (Appointment appt : cal.getAppointments()) {
-                        appointments.add(appt);
+            JOptionPane.showMessageDialog(null, outputAppointments, "Appointments",
+                    JOptionPane.INFORMATION_MESSAGE);
 
-                    }
-                }
-
-                incr1 = 1;
-                String outputAppointments = "";
-                for (Appointment appt : appointments){
-                    outputAppointments += ("Appointment #" + incr1 + ": " + appt.getAppointmentTitle() + " | # of bookings: " + (appt.getApprovedBookings().size() + appt.getUnapprovedBookings().size()) + "\n");
-                    incr1++;
-                }
-
-                JOptionPane.showMessageDialog(null, outputAppointments, "Appointments",
-                        JOptionPane.INFORMATION_MESSAGE);
-
-                String cont = JOptionPane.showInputDialog(null,"Do you want to choose another store: (Y/N)");
-                if (cont.equals("N")) {
-                    break;
-                }
+            String cont = JOptionPane.showInputDialog(null, "Do you want to choose another store: (Y/N)");
+            if (cont.equals("N")) {
+                break;
             }
         }
 
@@ -947,7 +883,6 @@ public class Menu extends Thread {
                                 for (Cal calendar : store.getCalendars()) {
                                     calendar.showCalendar();
                                 }
-
                             } else if (selection.equals("6 - View an information dashboard by store")) {
                                 // View an information dashboard by store
                                 //List of customers and the number of approved appointments by store
