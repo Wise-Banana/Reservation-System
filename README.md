@@ -72,23 +72,11 @@
      - When you exit the menu, it prints a thanks message and ends the program
 
 3. **A list of who submitted which parts of the assignment on Brightspace and Vocareum.**
-  - Shreya Ramamurthy - Submitted Report on Brightspace
-  - Zehui Su - Submitted Vocareum workspace.
+  - Viswanaath Jayasankar - Submitted Report on Brightspace
+  - Viswanaath Jayasankar - Submitted Vocareum workspace.
+  - Zehui Su - Submitted the Video Presentation and the SlideShow
 
 4. **A detailed description of each class. This should include the functionality included in the class, the testing done to verify it works properly, and its relationship to other classes in the project.**
-  - **User.java**
-    - The User class serves as the base class for both customers and sellers. It includes fields for username, password, and role. Additionally, it maintains three lists for approved, unapproved, and declined appointments.
-      - Fields:
-        - username: Stores the username of the user.
-        - password: Stores the password of the user.
-        - role: Indicates the role of the user (Seller or Customer).
-        - approvedAppointments: List of approved appointments for the user.
-        - unApprovedAppointments: List of unapproved appointments for the user.
-        - declinedAppointments: List of declined appointments for the user.
-      - Methods (Other than getters and setters)
-        - addAppointment(AppointmentDetails apptDets): Adds an unapproved appointment for the user.
-      - Testing: Unit tests were performed to ensure that user information is correctly retrieved and updated.
-
   - **Customer.java**
     - The Customer class extends the User class and represents a customer in the system. It includes methods for making appointments, canceling appointments, viewing approved appointments, rescheduling, and exporting appointments to a CSV file.
       - Fields
@@ -134,7 +122,7 @@
         - getCalendars(): Retrieves an array of calendars associated with the seller.
       - Testing: Testing performed on import/export functions, appointment rescheduling, and seller-specific operations.
 
-  - **Calendar.java**
+  - **Cal.java**
     - The Calendar class represents a calendar associated with a store. It includes methods for adding and displaying appointments.
       - Fields
         - title: Stores the title of the calendar.
@@ -192,3 +180,11 @@
         - isTimeSlotAvailable(String startTime, String endTime, String date): Checks if a time slot is available.
         - showDetails(): Displays details of the appointment.
        - Testing: Tested time slot availability checks and appointment details display.
+    
+       - **Server.java**
+    - The Server class represents the server in the system. It creates includes the method to create the connection and the creation of the threads. 
+      - Fields: None
+      - Methods (Other than getters and setters)
+      - Main: Creates the Server Socket, allows multiple users to connect to the same port, and creates the new Thread for every new connection. 
+      - Testing: Tested connections and thread creation to to ensure proper updating of information between instances.
+
