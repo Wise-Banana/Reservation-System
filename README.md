@@ -72,8 +72,9 @@
      - When you exit the menu, it prints a thanks message and ends the program
 
 3. **A list of who submitted which parts of the assignment on Brightspace and Vocareum.**
-  - Shreya Ramamurthy - Submitted Report on Brightspace
-  - Zehui Su - Submitted Vocareum workspace.
+  - Viswanaath Jayasankar - Submitted Report on Brightspace
+  - Viswanaath Jayasankar - Submitted Vocareum workspace.
+  - Zehui Su - Submitted the Video Presentation and the SlideShow
 
 4. **A detailed description of each class. This should include the functionality included in the class, the testing done to verify it works properly, and its relationship to other classes in the project.**
   - **Customer.java**
