@@ -649,7 +649,7 @@ public class Menu extends Thread {
                                     JOptionPane.showMessageDialog(null, "Failed to edit account", "Error",
                                             JOptionPane.INFORMATION_MESSAGE);
                                 }
-                                menu.writeFiles();
+                                //menu.writeFiles();
 
                             } else if (selection.equals("9 - Delete your account")) {
                                 // Delete the account
@@ -756,7 +756,7 @@ public class Menu extends Thread {
                                 String description = JOptionPane.showInputDialog(null, "What is the new calendar description",
                                         "Description", JOptionPane.QUESTION_MESSAGE);
                                 currentUser.editCalendar(cal, name, description);
-                                JOptionPane.showMessageDialog(null, SELLER_MSG, "Edited Calendar " + name + " to Store " + store.getName(),
+                                JOptionPane.showMessageDialog(null, "Edited Calendar " + name + " to Store " + store.getName(), "Success",
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
 
@@ -964,7 +964,7 @@ public class Menu extends Thread {
                                     JOptionPane.showMessageDialog(null, "Failed to edited account", "Error",
                                             JOptionPane.INFORMATION_MESSAGE);
                                 }
-                                menu.writeFiles();
+                                //menu.writeFiles();
 
                             } else if (selection.equals("9 - Delete your account")) { // Delete the account
                                 String username = JOptionPane.showInputDialog(null, "Enter your username: ",
