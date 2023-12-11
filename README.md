@@ -93,6 +93,8 @@
     - The Customer class extends the User class and represents a customer in the system. It includes methods for making appointments, canceling appointments, viewing approved appointments, rescheduling, and exporting appointments to a CSV file.
       - Fields
         - name: Stores the name of the customer.
+        - username: Stores customer username
+        - password: Stores customer password
       - Methods (Other than getters and setters)
         - makeAppointment(AppointmentDetails appointment, ArrayList<Seller> sellers): Allows a customer to make an appointment.
         - cancelAppointment(AppointmentDetails appointment): Cancels an appointment.
@@ -107,12 +109,13 @@
       - Fields
         - name: Stores the name of the store.
         - calendars: List of calendars associated with the store.
+        - customers: List of customers associated with the store.
       - Methods (Other than getters and setters)
         - addCalendar(Calendar calendar): Adds a calendar to the store.
         - deleteCalendar(Calendar calendar): Deletes a calendar from the store.
-        - getCalendars(): Retrieves the list of calendars associated with the store.
-        - getName(): Returns the name of the store.
         - displayAppointments(): Displays appointments for all calendars in the store.
+        - approveAppointment(Appointment app): Adds the given appointment to the approved appointment list
+        - declineAppointment(Appointment app): Adds the given appointment to the declined appointment list
       - Testing: Tested store manipulation functions to ensure proper addition and removal of calendars.
 
   - **Seller.java**
@@ -137,34 +140,18 @@
         - title: Stores the title of the calendar.
         - description: Stores the description of the calendar.
         - appointments: List of appointments associated with the calendar.
+        - lastModified: last modified appointment
       - Methods (Other than getters and setters)
         - addAppointment(AppointmentDetails appointment): Adds an appointment to the calendar.
-        - getAppointments(): Retrieves the list of appointments in the calendar.
-        - getTitle(): Returns the title of the calendar.
-        - getDescription(): Returns the description of the calendar.
+        - removeApprovedAppointment(Appointment appointment): Removes appointment from calendar.
         - showCalendar(): Displays appointments in the calendar.
       - Testing: Tested appointment management within a calendar, ensuring proper addition, deletion, and display.
 
-  - **AppointmentDetails.java**
-    - The AppointmentDetails class represents the details of an appointment. It includes methods for checking time slot availability and displaying appointment details.
-      - Fields
-        - appointmentTitle: Stores the title of the appointment.
-        - maxAttendees: Stores the maximum number of attendees.
-        - date: Stores the date of the appointment.
-        - startTime: Stores the start time of the appointment.
-        - endTime: Stores the end time of the appointment.
-        - approvedBookings: Number of approved bookings.
-        - lastModified: Stores the timestamp of the last modification.
-      - Methods (Other than getters and setters)
-        - isTimeSlotAvailable(String startTime, String endTime, String date): Checks if a time slot is available.
-        - showDetails(): Displays details of the appointment.
-      - Testing: Tested time slot availability checks and appointment details display.
 
   - **Menu.java**
     - The Menu class serves as the main class, providing a menu-driven interface for users. It includes methods for storing and reading user information, adding users, logging in, editing accounts, deleting accounts, and running role-specific menus for customers and sellers.
       - Fields
         - Static Strings: Constants for messages and file names.
-        - ArrayList<User> users: List of all users in the system.
         - ArrayList<Customer> customers: List of customer users.
         - ArrayList<Seller> sellers: List of seller users.
       - Methods (Other than getters and setters)
@@ -189,3 +176,19 @@
         - createSeller(String name, String username, String password): Creates a new seller and adds it to the system.
         - createCustomer(String name, String username, String password): Creates a new customer and adds it to the system.
       - Testing: Tested the initiation of the application and user interaction with the system.
+  
+   - **Appointment.java**
+      
+     - Fields
+        - appointmentTitle: Stores the title of the appointment.
+        - maxAttendees:  Stores the maximum number of attendees.
+        - date: Stores the date of the appointment.
+        - startTime:Stores the start time of the appointment.
+        - endTime: Stores the end time of the appointment.
+        - unapprovedBookings: Number of unapproved bookings.
+        - approvedBookings: Number of approved bookings.
+        - lastModified: Stores the timestamp of the last modification.
+      - Methods (Other than getters and setters)
+        - isTimeSlotAvailable(String startTime, String endTime, String date): Checks if a time slot is available.
+        - showDetails(): Displays details of the appointment.
+       - Testing: Tested time slot availability checks and appointment details display.
