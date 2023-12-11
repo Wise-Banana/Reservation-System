@@ -718,7 +718,7 @@ public class Menu extends Thread {
                                 String description = JOptionPane.showInputDialog(null, "What is the calendar description",
                                         "Description", JOptionPane.QUESTION_MESSAGE);
                                 currentUser.createCalendar(currentUser.getStores().get(storeNum), name, description);
-                                JOptionPane.showMessageDialog(null, SELLER_MSG, "Added Calendar " + name + " to Store " + store.getName(),
+                                JOptionPane.showMessageDialog(null, "Added Calendar " + name + " to Store " + store.getName(), "Success",
                                         JOptionPane.INFORMATION_MESSAGE);
                                 menu.writeFiles();
 
