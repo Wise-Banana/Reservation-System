@@ -5,14 +5,12 @@
 
 2. **How to compile and run the project**
    - To Compile the code, run these commands in the terminal
-     - javac User.java
+     - javac Appointment.java
+     - javac Cal.java
      - javac Customer.java
-     - javac Store.java
-     - javac Seller.java
-     - javac Calendar.java
-     - javac AppointmentDetails.java
      - javac Menu.java
-     - javac Application.java
+     - javac Seller.java
+     - javac Store.java
    - Run the main program
      - java Menu
    - This is the information you have to input when running the program
