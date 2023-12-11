@@ -415,7 +415,7 @@ public class Menu extends Thread {
                     JOptionPane.INFORMATION_MESSAGE);
 
             String cont = JOptionPane.showInputDialog(null, "Do you want to choose another store: (Y/N)");
-            if (cont.equals("N")) {
+            if (cont.equalsIgnoreCase("N")) {
                 break;
             }
         }
