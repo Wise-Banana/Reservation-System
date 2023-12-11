@@ -26,7 +26,8 @@ public class runTestCases {
 
         // Trims the output and verifies it is correct. 
         stuOut = stuOut.replace("\r\n", "\n");
-        assertEquals("Error message if output is incorrect, customize as needed", expected.trim(), stuOut.trim());
+        assertEquals("Error message if output is incorrect, customize as needed",
+                expected.trim(), stuOut.trim());
     }
 
     // Placeholder method for receiving input (replace with actual implementation)

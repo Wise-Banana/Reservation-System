@@ -19,10 +19,12 @@ import java.io.IOException;
 
 public class Seller {
     private static final String IMPORT_MSG = "Do you want to import the file? (Y/N)";
-    private static final String STORE_MSG = "Which store? Choose the store number separated by a comma: (EX: 1,1 or 1,2)";
+    private static final String STORE_MSG =
+            "Which store? Choose the store number separated by a comma: (EX: 1,1 or 1,2)";
 
     private static final String CUSTOMER_MSG = "Choose the customer number: ";
-    private static final String INVALID_MSG = "Invalid Response. Please enter either yes or no. Do you approve this appointment?:";
+    private static final String INVALID_MSG =
+            "Invalid Response. Please enter either yes or no. Do you approve this appointment?:";
     public static final String APT_MSG = "Choose the appointment number to move: ";
     private String name;
     private String username;
@@ -98,7 +100,8 @@ public class Seller {
         }
         String[] calendarChoices = new String[options3.size()];
         calendarChoices = options3.toArray(calendarChoices);
-        String calendarChoice = (String) JOptionPane.showInputDialog(null, "Choose the calendar:",
+        String calendarChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the calendar:",
                 "Calendar", JOptionPane.QUESTION_MESSAGE,
                 null, calendarChoices, calendarChoices[0]);
         int calendarNum = options3.indexOf(calendarChoice);
@@ -112,7 +115,8 @@ public class Seller {
         }
         String[] appointmentChoices = new String[options4.size()];
         appointmentChoices = options4.toArray(appointmentChoices);
-        String appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the appointment you wish to move the customer from:",
+        String appointmentChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the appointment you wish to move the customer from:",
                 "Appointment", JOptionPane.QUESTION_MESSAGE,
                 null, appointmentChoices, appointmentChoices[0]);
         int appointmentNum = options4.indexOf(appointmentChoice);
@@ -128,7 +132,8 @@ public class Seller {
         }
         String[] customerChoices = new String[options5.size()];
         customerChoices = options5.toArray(customerChoices);
-        String customerChoice = (String) JOptionPane.showInputDialog(null, "Choose the customer:",
+        String customerChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the customer:",
                 "Customer", JOptionPane.QUESTION_MESSAGE,
                 null, customerChoices, customerChoices[0]);
         int customerNum = options5.indexOf(customerChoice);
@@ -158,7 +163,8 @@ public class Seller {
         }
         appointmentChoices = new String[options4.size()];
         appointmentChoices = options4.toArray(appointmentChoices);
-        appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the appointment to move the customer to:",
+        appointmentChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the appointment to move the customer to:",
                 "Appointment", JOptionPane.QUESTION_MESSAGE,
                 null, appointmentChoices, appointmentChoices[0]);
         appointmentNum = options4.indexOf(appointmentChoice);
@@ -191,7 +197,8 @@ public class Seller {
 
         incr1 = 1;
         for (Appointment apptdets : actualCustomer.getApprovedAppointments()) {
-            JOptionPane.showMessageDialog(null, "This is appointment #" + incr1 + ": \n" + apptdets.showDetails() + "\n");
+            JOptionPane.showMessageDialog(null, "This is appointment #" + incr1 + ": \n" +
+            apptdets.showDetails() + "\n");
             incr1 += 1;
         }
 
@@ -256,7 +263,8 @@ public class Seller {
             Seller seller = new Seller("username", "password", "Alexander Hamilton");
             String importFile = JOptionPane.showInputDialog(null, IMPORT_MSG);
             if (importFile.equals("Y")) {
-                String filePath = JOptionPane.showInputDialog(null, "Please enter the file path: ");
+                String filePath = JOptionPane.showInputDialog(null,
+                        "Please enter the file path: ");
                 seller.importFile(filePath);
             } else if (importFile.equals("N")) {
             }
@@ -270,7 +278,8 @@ public class Seller {
     // Confirm the appointment
     public void confirmAppointment(Appointment appointment) {
         JOptionPane.showMessageDialog(null, appointment.showDetails());
-        String response = JOptionPane.showInputDialog(null, "Do you approve this appointment? Yes or No");
+        String response = JOptionPane.showInputDialog(null,
+                "Do you approve this appointment? Yes or No");
 
         while (!((response.equalsIgnoreCase("Yes")) || (response.equalsIgnoreCase("No")))) {
             response = JOptionPane.showInputDialog(null, INVALID_MSG);
@@ -311,7 +320,8 @@ public class Seller {
             }
         }
         if (!temp) {
-            JOptionPane.showMessageDialog(null, "Invalid Store entered. Calendar not created. PLease try again.");
+            JOptionPane.showMessageDialog(null,
+                    "Invalid Store entered. Calendar not created. PLease try again.");
         }
     }
 
@@ -329,7 +339,8 @@ public class Seller {
             }
         }
         if (!temp) {
-            JOptionPane.showMessageDialog(null, "Invalid Calendar entered. Calendar not changed. Please try again.");
+            JOptionPane.showMessageDialog(null,
+                    "Invalid Calendar entered. Calendar not changed. Please try again.");
         }
     }
 

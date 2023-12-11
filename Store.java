@@ -62,8 +62,9 @@ public class Store {
                 break;
             }
         }
-        if (!temp){
-            JOptionPane.showMessageDialog(null, "Invalid Calendar entered. Calendar not deleted. Please try again.");
+        if (!temp) {
+            JOptionPane.showMessageDialog(null,
+                    "Invalid Calendar entered. Calendar not deleted. Please try again.");
         }
     }
 

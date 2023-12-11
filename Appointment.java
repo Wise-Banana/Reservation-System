@@ -33,7 +33,7 @@ public class Appointment {
         this.unapprovedBookings = new ArrayList<>();
         this.approvedBookings = new ArrayList<>();
         this.lastModified = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
-        ; // Initialize with the current time
+        // Initialize with the current time
 
     }
 
@@ -49,13 +49,8 @@ public class Appointment {
     }
 
     // Check the time availability
-    public boolean isTimeSlotAvailable(String start, String end, String date) {
-        if (start.compareTo(endTime) >= 0 && end.compareTo(startTime) <= 0 && (date.equals(this.date))) {
-            return true;
-        }
-
-        return false;
-
+    public boolean isTimeSlotAvailable(String start, String end, String dateReq) {
+        return (start.compareTo(endTime) >= 0 && end.compareTo(startTime) <= 0 && (dateReq.equals(this.date)));
     }
 
     // Getter for the last modification timestamp

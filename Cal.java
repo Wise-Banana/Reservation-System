@@ -61,7 +61,8 @@ public class Cal {
     }
 
     public synchronized String showCalendar() {
-        StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " + this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n\n");
+        StringBuilder details = new StringBuilder("Title: " + this.getTitle() + "\nDescription: " +
+                this.getDescription() + "\nLast Modified: " + this.getLastModified() + "\n\n");
         for (Appointment appointment : this.appointments) {
             details.append(appointment.showDetails() + "\n");
         }

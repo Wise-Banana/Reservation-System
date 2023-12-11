@@ -103,7 +103,8 @@ public class Customer {
         }
         String[] calendarChoices = new String[options3.size()];
         calendarChoices = options3.toArray(calendarChoices);
-        String calendarChoice = (String) JOptionPane.showInputDialog(null, "Choose the calendar:",
+        String calendarChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the calendar:",
                 "Calendar", JOptionPane.QUESTION_MESSAGE,
                 null, calendarChoices, calendarChoices[0]);
         int calendarNum = options3.indexOf(calendarChoice);
@@ -117,7 +118,8 @@ public class Customer {
         }
         String[] appointmentChoices = new String[options4.size()];
         appointmentChoices = options4.toArray(appointmentChoices);
-        String appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the appointment:",
+        String appointmentChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the appointment:",
                 "Appointment", JOptionPane.QUESTION_MESSAGE,
                 null, appointmentChoices, appointmentChoices[0]);
         int appointmentNum = options4.indexOf(appointmentChoice);
@@ -129,14 +131,14 @@ public class Customer {
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
-    public void cancelSpecificAppointment(Appointment appointment, ArrayList<Seller> sellers ){
-        for (Appointment appt: unApprovedAppointments){
-            if (appt.equals(appointment)){
+    public void cancelSpecificAppointment(Appointment appointment, ArrayList<Seller> sellers) {
+        for (Appointment appt : unApprovedAppointments) {
+            if (appt.equals(appointment)) {
                 unApprovedAppointments.remove(appt);
             }
         }
-        for (Appointment appt: approvedAppointments){
-            if (appt.equals(appointment)){
+        for (Appointment appt : approvedAppointments) {
+            if (appt.equals(appointment)) {
                 approvedAppointments.remove(appt);
             }
         }
@@ -180,7 +182,8 @@ public class Customer {
         }
         String[] calendarChoices = new String[options3.size()];
         calendarChoices = options3.toArray(calendarChoices);
-        String calendarChoice = (String) JOptionPane.showInputDialog(null, "Choose the calendar:",
+        String calendarChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the calendar:",
                 "Calendar", JOptionPane.QUESTION_MESSAGE,
                 null, calendarChoices, calendarChoices[0]);
         int calendarNum = options3.indexOf(calendarChoice);
@@ -194,7 +197,8 @@ public class Customer {
         }
         String[] appointmentChoices = new String[options4.size()];
         appointmentChoices = options4.toArray(appointmentChoices);
-        String appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the appointment:",
+        String appointmentChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the appointment:",
                 "Appointment", JOptionPane.QUESTION_MESSAGE,
                 null, appointmentChoices, appointmentChoices[0]);
         int appointmentNum = options4.indexOf(appointmentChoice);
@@ -202,7 +206,8 @@ public class Customer {
 
         appointment.removeBooking(this);
 
-        JOptionPane.showMessageDialog(null, "Successfully cancelled appointment", "Success",
+        JOptionPane.showMessageDialog(null, "Successfully cancelled appointment",
+                "Success",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -249,7 +254,8 @@ public class Customer {
         }
         String[] calendarChoices = new String[options3.size()];
         calendarChoices = options3.toArray(calendarChoices);
-        String calendarChoice = (String) JOptionPane.showInputDialog(null, "Choose the calendar:",
+        String calendarChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the calendar:",
                 "Calendar", JOptionPane.QUESTION_MESSAGE,
                 null, calendarChoices, calendarChoices[0]);
         int calendarNum = options3.indexOf(calendarChoice);
@@ -263,7 +269,8 @@ public class Customer {
         }
         String[] appointmentChoices = new String[options4.size()];
         appointmentChoices = options4.toArray(appointmentChoices);
-        String appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the appointment:",
+        String appointmentChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the appointment:",
                 "Appointment", JOptionPane.QUESTION_MESSAGE,
                 null, appointmentChoices, appointmentChoices[0]);
         int appointmentNum = options4.indexOf(appointmentChoice);
@@ -327,7 +334,8 @@ public class Customer {
         }
         appointmentChoices = new String[options4.size()];
         appointmentChoices = options4.toArray(appointmentChoices);
-        appointmentChoice = (String) JOptionPane.showInputDialog(null, "Choose the appointment:",
+        appointmentChoice = (String) JOptionPane.showInputDialog(null,
+                "Choose the appointment:",
                 "Appointment", JOptionPane.QUESTION_MESSAGE,
                 null, appointmentChoices, appointmentChoices[0]);
         appointmentNum = options4.indexOf(appointmentChoice);
@@ -345,8 +353,10 @@ public class Customer {
             bw.write("Title,Description");
             for (Appointment appointment : approvedAppointments) {
                 bw.newLine();
-                bw.write(appointment.getAppointmentTitle() + "," + appointment.getMaxAttendees() + "," + appointment.getApprovedBookings() +
-                        "," + appointment.getStartTime() + "," + appointment.getEndTime() + "," + appointment.getLastModified());
+                bw.write(appointment.getAppointmentTitle() + "," + appointment.getMaxAttendees() + "," +
+                        appointment.getApprovedBookings() +
+                        "," + appointment.getStartTime() + "," + appointment.getEndTime() + "," +
+                        appointment.getLastModified());
             }
             JOptionPane.showMessageDialog(null, "Calendars exported to CSV successfully",
                     "Successful export", JOptionPane.INFORMATION_MESSAGE);
