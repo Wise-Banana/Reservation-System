@@ -1,4 +1,4 @@
-# CS180-Project-5
+# Reservation-System
 
 1. **Reservation System ReadMe**
    This reservation system is designed to facilitate appointment scheduling between customers and sellers. The system incorporates various classes to model users, sellers, customers, stores, calendars, and appointments. It also supports features such as appointment creation, rescheduling, and account management. Below is an overview of the key classes and their functionalities.
